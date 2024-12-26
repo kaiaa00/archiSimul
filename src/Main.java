@@ -16,9 +16,9 @@ public class Main extends Application {
     private double rectX = 50, rectY = 50;  // Position initiale du rectangle
     private double ovalX = 350, ovalY = 50; // Position initiale de l'ovale
     private  double cirX =200 ,cirY =50 ;   // position initiale du cercle
-    private  boolean moveR=true ;
-    private  boolean moveO=true ;
-    private  boolean moveC=true ;
+    private  boolean moveR=false ;
+    private  boolean moveO=false ;
+    private  boolean moveC=false ;
 
     @Override
     public void start(Stage primaryStage) {
