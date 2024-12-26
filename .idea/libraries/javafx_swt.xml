@@ -1,0 +1,16 @@
+<component name="libraryTable">
+  <library name="javafx-swt">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx-swt.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.base.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.controls.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.fxml.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.graphics.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.media.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.swing.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.web.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
