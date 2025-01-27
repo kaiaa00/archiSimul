@@ -9,8 +9,10 @@
       <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.media.jar!/" />
       <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.swing.jar!/" />
       <root url="jar://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib/javafx.web.jar!/" />
+      <root url="file://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
+    <jarDirectory url="file://$PROJECT_DIR$/../../../LocalApps/OpenJFX/lib" recursive="false" />
   </library>
 </component>
