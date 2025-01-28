@@ -1,6 +1,6 @@
-package app;
+package circuit;
 
-class Constante extends Composant {
+public class Constante extends Composant {
     private boolean valeur;
 
     public Constante(String nom, int x, int y, boolean valeur) {

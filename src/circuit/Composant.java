@@ -1,5 +1,5 @@
-package app;
-abstract class Composant {
+package circuit;
+public abstract class Composant {
     private String nom;
     private int x, y; 
 

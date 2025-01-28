@@ -1,4 +1,5 @@
-
+package ig;
+import circuit.*;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
@@ -60,21 +61,22 @@ public class MainInterface extends Application {
 
         // Ajouter un rectangle
         andButton.setOnAction(e -> {
-            Shape rect = new Shape("rectangle", 100, 100, 100, 50);
+            //PorteET porteET= new PorteET();
+            Shape rect = new Shape("and", 100, 100, 100, 50);
             shapes.add(rect);
             redrawCanvas(gc);
         });
 
         // Ajouter un ovale
         orButton.setOnAction(e -> {
-            Shape oval = new Shape("oval", 300, 100, 100, 50);
+            Shape oval = new Shape("or", 300, 200, 100, 50);
             shapes.add(oval);
             redrawCanvas(gc);
         });
 
         // Ajouter un cercle
         notButton.setOnAction(e -> {
-            Shape circle = new Shape("circle", 500, 100, 50, 50);
+            Shape circle = new Shape("not", 500, 300, 100, 50);
             shapes.add(circle);
             redrawCanvas(gc);
         });
@@ -84,7 +86,7 @@ public class MainInterface extends Application {
             double mouseX = e.getX();
             double mouseY = e.getY();
 
-            // Vérifier si un point rouge est cliqué
+            // Vérifier si un point est cliqué
             for (Shape shape : shapes) {
                 Point point = shape.getClickedPoint(mouseX, mouseY);
                 if (point != null) {
@@ -112,7 +114,8 @@ public class MainInterface extends Application {
             if (isDrawingLine) {
                 // Mise à jour de la ligne temporaire
                 redrawCanvas(gc);
-                gc.setStroke(Color.RED);
+               // gc.setStroke(Color.RED);
+                gc.setStroke(startPoint.color);
                 gc.setLineWidth(4);
                 gc.strokeLine(startPoint.x, startPoint.y, mouseX, mouseY);
             } else if (selectedShape != null) {
@@ -129,15 +132,15 @@ public class MainInterface extends Application {
                 for (Shape shape : shapes) {
                     Point endPoint = shape.getClickedPoint(e.getX(), e.getY());
                     if (endPoint != null && endPoint != startPoint) {
-                        lines.add(new Line(startPoint, endPoint));
+                        lines.add(new Line(startPoint, endPoint ,startPoint.color));
                          lineAdded=true ;
                         break;
                     }
                 }
                 if (!lineAdded && startPoint!=null)
                 {
-                    Point endPoint= new Point(e.getX(),e.getY());
-                    lines.add(new Line(startPoint,endPoint));
+                    Point endPoint= new Point(e.getX(),e.getY(),startPoint.color);
+                    lines.add(new Line(startPoint,endPoint,startPoint.color));
                 }
                 isDrawingLine = false;
                 startPoint = null;
@@ -158,9 +161,11 @@ public class MainInterface extends Application {
         }
 
         // Redessiner toutes les lignes
-        gc.setStroke(Color.RED);
-        gc.setLineWidth(4);
+
+
         for (Line line : lines) {
+            gc.setStroke(line.color);
+            gc.setLineWidth(4);
             gc.strokeLine(line.start.x, line.start.y, line.end.x, line.end.y);
         }
     }
@@ -194,24 +199,30 @@ public class MainInterface extends Application {
         public void draw(GraphicsContext gc) {
             gc.setStroke(Color.BLACK);
             gc.setLineWidth(3);
-
+            List<Point> points =getPoints();
             // Dessiner la forme
             switch (type) {
-                case "rectangle":
+                case "and" , "or" :
                     gc.strokeRect(x, y, width, height);
+                    gc.setFill(Color.RED);
+                    gc.fillOval(points.get(0).x - 3, points.get(0).y - 3, 6, 6);
+                    // Dessiner les points bleus
+                    gc.setFill(Color.BLUE);
+                    for (int i =1 ;i< points.size() - 1;i++ ) {
+                        gc.fillOval(points.get(i).x - 3, points.get(i).y - 3, 6, 6);
+                    }
                     break;
-                case "oval":
-                    gc.strokeOval(x, y, width, height);
+                case  "not" :
+                    gc.strokeRect(x, y, width, height);
+                    gc.setFill(Color.RED);
+                    gc.fillOval(points.getFirst().x - 3, points.getFirst().y - 3, 6, 6);
+                    // Dessiner les points bleus
+                    gc.setFill(Color.BLUE);
+                    gc.fillOval(points.getLast().x - 3, points.getLast().y - 3, 6, 6);
                     break;
-                case "circle" :
-                    gc.strokeOval(x, y, width, height);
             }
 
-            // Dessiner les points rouges
-            gc.setFill(Color.RED);
-            for (Point point : getPoints()) {
-                gc.fillOval(point.x - 3, point.y - 3, 6, 6);
-            }
+
         }
         // verifie si la souris est à l'interieur de la figure
         public boolean isInside(double mouseX, double mouseY) {
@@ -225,11 +236,14 @@ public class MainInterface extends Application {
         // obtenir les points rouges de la forme
         public List<Point> getPoints() {
             List<Point> points = new ArrayList<>();
-            points.add(new Point(x, y + height / 2)); // Gauche
-            points.add(new Point(x + width, y + height / 2)); // Droite
+            points.add(new Point(x + width, y + height / 2 ,Color.RED)); // Droite
+            points.add(new Point(x, y + height -8 ,Color.BLUE)); // GauchE
+            points.add(new Point(x , y + height/6,Color.BLUE)) ;  //GAUCHE
+            points.add(new Point(x ,  y + height / 2 ,Color.BLUE)); // Droite
+
             return points;
         }
-        // retourne le point rouge qui a ete clique
+        // retourne le point rouge / bleu  qui a ete clique
         public Point getClickedPoint(double mouseX, double mouseY) {
             for (Point point : getPoints()) {
                 if (point.isNear(mouseX, mouseY)) {
@@ -243,10 +257,12 @@ public class MainInterface extends Application {
     // Classe représentant un point
     private static class Point {
         double x, y; //
-
-        public Point(double x, double y) {
+        Color color ;
+        public Point(double x, double y ,Color color) {
             this.x = x;
             this.y = y;
+            this.color=color ;
+
         }
         //  verifie si une ligne est proche de ce point
 
@@ -259,10 +275,11 @@ public class MainInterface extends Application {
     // Classe représentant une ligne
     private static class Line {
         Point start, end; // points de depart et d'arrivée de la ligne
-
-        public Line(Point start, Point end) {
+        Color color ;
+        public Line(Point start, Point end ,Color color) {
             this.start = start;
             this.end = end;
+            this.color=color;
         }
     }
 }

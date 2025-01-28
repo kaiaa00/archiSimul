@@ -1,6 +1,6 @@
-package app;
+package circuit;
 
-class Circuit {
+public class Circuit {
     private Composant[] composants;
     private Fil[] fils;
     private int composantCount;

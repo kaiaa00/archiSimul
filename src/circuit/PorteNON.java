@@ -1,6 +1,6 @@
-package app;
+package circuit;
 
-class PorteNON extends Composant {
+public class PorteNON extends Composant {
     private Composant entree;
 
     public PorteNON(String nom, int x, int y, Composant entree) {

@@ -1,6 +1,6 @@
-package app;
+package circuit;
 
-class PorteET extends Composant {
+public class PorteET extends Composant {
     private Composant entree1;
     private Composant entree2;
 
