@@ -1,5 +1,4 @@
 package ig;
-import circuit.*;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
@@ -205,7 +204,7 @@ public class MainInterface extends Application {
                 case "and" , "or" :
                     gc.strokeRect(x, y, width, height);
                     gc.setFill(Color.RED);
-                    gc.fillOval(points.get(0).x - 3, points.get(0).y - 3, 6, 6);
+                    gc.fillOval(points.getFirst().x - 3, points.getFirst().y - 3, 6, 6);
                     // Dessiner les points bleus
                     gc.setFill(Color.BLUE);
                     for (int i =1 ;i< points.size() - 1;i++ ) {
