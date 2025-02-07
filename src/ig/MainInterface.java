@@ -1,4 +1,5 @@
 package ig;
+import circuit.* ;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
@@ -18,6 +19,7 @@ public class MainInterface extends Application {
 
     private final List<Shape> shapes = new ArrayList<>(); // Liste des formes
     private final List<Line> lines = new ArrayList<>(); // Liste des lignes
+    private List<Composant> composants=new ArrayList<>();
 
     private Point startPoint = null; // Point de départ pour dessiner une ligne
     private boolean isDrawingLine = false; // Mode dessin de ligne
@@ -28,6 +30,7 @@ public class MainInterface extends Application {
     public void start(Stage primaryStage) {
 
         // Les boutons
+        Button helpButton =new Button("help");
         Button andButton = new Button("And");
         Button orButton = new Button("Or");
         Button notButton = new Button("Not");
@@ -38,7 +41,7 @@ public class MainInterface extends Application {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         drawDottedBackground(gc, canvas);
 
-        HBox buttonBox = new HBox(5, andButton, orButton, notButton,simulateButton, cleanButton);
+        HBox buttonBox = new HBox(6, andButton, orButton, notButton,simulateButton, cleanButton ,helpButton);
         buttonBox.setPadding(new Insets(10));
         buttonBox.setAlignment(Pos.TOP_LEFT);
 
@@ -60,7 +63,7 @@ public class MainInterface extends Application {
 
         // Ajouter un rectangle
         andButton.setOnAction(e -> {
-            //PorteET porteET= new PorteET();
+
             Shape rect = new Shape("and", 100, 100, 100, 50);
             shapes.add(rect);
             redrawCanvas(gc);
