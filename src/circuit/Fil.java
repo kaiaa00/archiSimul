@@ -1,6 +1,6 @@
 package circuit;
 
-public class Fil {
+class Fil {
     private Composant source;
     private Composant destination;
     private boolean signal;
@@ -24,5 +24,8 @@ public class Fil {
 
     public boolean getSignal() {
         return signal;
+    }
+    public void setSignal(boolean s){
+        signal=s;
     }
 }
