@@ -1,42 +1,63 @@
 package ig;
 
 import circuit.*;
-import java.util.ArrayList;
+
 import java.util.List;
 
-public class Controller {
-    private final List<Composant> composants;
-    private final List<Fil> fils;
 
-    public Controller() {
-        this.composants = new ArrayList<>();
-        this.fils = new ArrayList<>();
+public class Controller {
+
+    private final View vue;
+    private final Circuit circuit;
+
+    public Controller(View vue, Circuit circuit) {
+        this.vue = vue;
+        this.circuit = circuit;
     }
 
-    public void ajouterComposant(Composant composant) {
-        composants.add(composant);
+    public void ajouterComposant(String nom) {
+        switch (nom) {
+            case "ET":
+                circuit.ajouterComposant(new PorteET("ET", 100, 100, new Constante("0", 0, 0, false), new Constante("0", 0, 0, false)));
+                break;
+            case "OU":
+                circuit.ajouterComposant(new PorteOU("OU", 300, 100, new Constante("0", 0, 0, false), new Constante("0", 0, 0, false)));
+                break;
+            case "NON":
+                circuit.ajouterComposant(new PorteNON("NON", 500, 100, new Constante("0", 0, 0, false)));
+                break;
+            default:
+                System.out.println("Composant inconnu : " + nom);
+        }
     }
 
     public void ajouterFil(Composant source, Composant destination) {
-        fils.add(new Fil(source, destination));
+        circuit.ajouterFil(new Fil(source, destination));
     }
 
     public List<Composant> getComposants() {
-        return composants;
+        return circuit.getComposants();
     }
 
+
+
     public List<Fil> getFils() {
-        return fils;
+        return circuit.getFils();
     }
 
     public void simulerCircuit() {
-        for (Fil fil : fils) {
-            fil.propager();
+        boolean resultatSimulation = circuit.simuler();
+        if (resultatSimulation) {
+            System.out.println("Simulation réussie !");
+        } else {
+            System.out.println("Simulation échouée.");
         }
     }
 
     public void resetCircuit() {
-        composants.clear();
-        fils.clear();
+
+        getFils().clear();
+        circuit.getComposants().clear();
+        vue.redrawCanvas();
     }
 }
