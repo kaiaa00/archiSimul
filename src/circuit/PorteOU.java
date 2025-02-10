@@ -9,7 +9,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-class PorteOU extends Composant {
+public class PorteOU extends Composant {
     private Composant entree1;
     private Composant entree2;
 /**

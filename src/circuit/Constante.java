@@ -1,6 +1,6 @@
 package circuit;
 
-class Constante extends Composant {
+public class Constante extends Composant {
     /**
     * Un composant constant représentant une valeur fixe (true ou false).
     * Une constante est caractérisée par :

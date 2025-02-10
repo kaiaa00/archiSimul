@@ -1,5 +1,5 @@
 package circuit;
-abstract class Composant {
+public abstract class Composant {
     private String nom;
     private int x, y; 
 
@@ -12,10 +12,18 @@ abstract class Composant {
     public String getNom() {
         return nom;
     }
-
+    public void setX(int x)
+    {
+        this.x=x;
+    }
+    public void setY(int y )
+    {
+        this.y=y;
+    }
     public int getX() {
         return x;
     }
+
 
     public int getY() {
         return y;

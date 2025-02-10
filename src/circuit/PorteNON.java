@@ -9,7 +9,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree() != null ;
  */
-class PorteNON extends Composant {
+public class PorteNON extends Composant {
     private Composant entree;
 /**
      * Initialise une nouvelle porte NON avec les caractéristiques spécifiées.

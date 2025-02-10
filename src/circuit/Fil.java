@@ -1,6 +1,6 @@
 package circuit;
 
-class Fil {
+public class Fil {
     private Composant source;
     private Composant destination;
     private boolean signal;
