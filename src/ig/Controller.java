@@ -45,6 +45,15 @@ public class Controller {
         return circuit.getFils();
     }
 
+
+    public boolean  evaluer_fil() {
+       for(Composant c :getComposants())
+          return c.evaluer();
+
+
+        return false;
+    }
+
     public void simulerCircuit() {
         boolean resultatSimulation = circuit.simuler();
         if (resultatSimulation) {
