@@ -7,7 +7,7 @@ package app;
  */
 abstract class Composant {
     private String nom;
-    private int x, y; 
+    private double x, y; 
     /**
      * Initialise un nouveau composant avec les caractéristiques spécifiées.
      * 
@@ -24,7 +24,7 @@ abstract class Composant {
      * @throws NullPointerException     si le nom est null
      */
 
-    public Composant(String nom, int x, int y) {
+    public Composant(String nom, double x, double y) {
         this.nom = nom;
         this.x = x;
         this.y = y;
@@ -47,7 +47,7 @@ abstract class Composant {
      * @pure
      */
 
-    public int getX() {
+    public double getX() {
         return x;
     }
     /**
@@ -57,8 +57,14 @@ abstract class Composant {
      * 
      * @pure
      */
-    public int getY() {
+    public double getY() {
         return y;
+    }
+    public double setX(double x){
+        this.x=x;
+    }
+    public double setY(double y){
+        this.y=y;
     }
     /**
     * Méthode abstraite qui évalue l'état logique du composant en fonction de ses entrées et retourne le résultat.
