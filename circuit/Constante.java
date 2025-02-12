@@ -27,7 +27,7 @@ class Constante extends Composant {
      * @ensures getX() == x;
      * @ensures getY() == y;
     */
-    public Constante(String nom, int x, int y, boolean valeur) {
+    public Constante(String nom, double x, double y, boolean valeur) {
         super(nom, x, y);
         this.valeur = valeur;
     }
