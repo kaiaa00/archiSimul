@@ -1,4 +1,4 @@
-package app;
+package circuit;
 import java.util.*;
 class Circuit {
     private ArrayList<Composant> composants;

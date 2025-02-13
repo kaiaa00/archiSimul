@@ -1,4 +1,4 @@
-package app;
+package circuit;
 /**
  * Une porte NON unaire qui hérite de la classe Composant.
  * Inverse la valeur d'entrée.Si l'entrée est 1 (true), la sortie sera 0 (false), et inversement( Un 1 devient un 0 et un 0 devient un 1)
