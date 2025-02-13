@@ -1,25 +1,26 @@
 package app;
-import jaa.awt.Color;
-class Fil {
-    private Composant source;
-    private Composant destination;
-    private boolean signal;
-    private Color filCouleur ;
 
-    public Fil(Composant source, Composant destination) {
+class Fil {
+    private ArrayList<Composant> source;
+    private ArrayList<Composant> destination;
+    private boolean signal;
+    
+
+    public Fil(ArrayList<Composant> source, ArrayList<Composant> destination) {
         this.source = source;
         this.destination = destination;
     }
 
+    /* Au début j'ai mis que chaque fil prend un composant source et un composant destination mais après on les a changé en liste pour considérer qu'on a un seul fil meme si il  a plusieurs composants sources liès
     public void propager() {
         signal = source.evaluer();
-    }
+    }*/
 
-    public Composant getSource() {
+    public ArrayList<Composant> getSource() {
         return source;
     }
 
-    public Composant getDestination() {
+    public ArrayList<Composant> getDestination() {
         return destination;
     }
 
@@ -29,10 +30,5 @@ class Fil {
     public void setSignal(boolean s){
         signal=s;
     }
-    public Color getfilCouleur(){
-        return filCouleur;
-    }
-    public void setfilCouleur(Color c){
-        this.filCouleur=c;
-    }
+   
 }
