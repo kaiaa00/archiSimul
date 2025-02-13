@@ -32,7 +32,11 @@ public class Controller {
     }
 
     public void ajouterFil(Composant source, Composant destination) {
+        if (isValidConnection(source, destination))   // pour virifier si la connection est valide si oui on ajoute le fil sinon pas d'ajout
+        {
         circuit.ajouterFil(new Fil(source, destination));
+        vue.redrawCanvas();
+    }
     }
 
     public List<Composant> getComposants() {
@@ -46,21 +50,17 @@ public class Controller {
     }
 
 
-    public boolean  evaluer_fil() {
-       for(Composant c :getComposants())
-          return c.evaluer();
+   /* public boolean  evaluer_fil() {
+       *for(Composant c :getComposants())
+         * return c.evaluer();
 
 
-        return false;
-    }
+       * return false;
+    }*/
 
-    public void simulerCircuit() {
-        boolean resultatSimulation = circuit.simuler();
-        if (resultatSimulation) {
-            System.out.println("Simulation réussie !");
-        } else {
-            System.out.println("Simulation échouée.");
-        }
+
+    public int  simulerCircuit() {
+       return circuit.simuler() ? 1 :0 ;
     }
 
     public void resetCircuit() {
@@ -69,4 +69,20 @@ public class Controller {
         circuit.getComposants().clear();
         vue.redrawCanvas();
     }
+    // ajouter pour verifier si les composants sont des constante ou des portes logique
+    private boolean isValidConnection(Composant source, Composant destination) {
+        if (source == destination) return false; // Un composant ne peut pas se connecter à lui-même
+
+        boolean sourceIsOutput = source instanceof PorteET || source instanceof PorteOU || source instanceof PorteNON;
+        boolean destIsOutput = destination instanceof PorteET || destination instanceof PorteOU || destination instanceof PorteNON;
+        boolean sourceIsInput = source instanceof Constante;
+        boolean destIsInput = destination instanceof Constante;
+
+        if (sourceIsInput && destIsOutput) return false; // ❌ Entrée vers Sortie interdit
+        if (sourceIsOutput && destIsOutput && source.evaluer() != destination.evaluer()) return false; // ❌ Deux sorties différentes interdites
+        if (sourceIsInput && destIsInput) return false; // ❌ Deux entrées ensemble interdites
+
+        return true;
+    }
+
 }
