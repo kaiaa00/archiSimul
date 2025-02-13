@@ -18,6 +18,7 @@ public class View extends Application {
     private Canvas canvas;
     private GraphicsContext gc;
     private boolean simulateEnabled = false;
+    private double Xmouse ,Ymouse ;
 
     @Override
     public void start(Stage primaryStage) {
@@ -134,7 +135,9 @@ public class View extends Application {
     }
 
     private Composant selectedComponent = null;
-    private double offsetX, offsetY;
+    private double offsetX, offsetY,startX,startY;
+    private boolean surPoint=false;
+
 
     private void gererPressionSouris(double x, double y) {
         for (Composant c : controller.getComposants()) {
@@ -145,6 +148,18 @@ public class View extends Application {
                 return;
             }
         }
+
+        // je verifie si la souris est sur un point point de composant
+        if (estSurLePoint(x, y, selectedComponent.getX() + 95, selectedComponent.getY() + 30) || // Point de sortie
+                estSurLePoint(x, y, selectedComponent.getX() - 5, selectedComponent.getY() + 30) ||  // Entrée unique pour NOT
+                estSurLePoint(x, y, selectedComponent.getX() - 5, selectedComponent.getY() + 45) ||  // Entrée 1 pour AND/OR
+                estSurLePoint(x, y, selectedComponent.getX() - 5, selectedComponent.getY() + 15)) {
+            // Entrée 2 pour AND/OR
+            startX=x;
+            startY=y;
+            surPoint=true;
+        }
+
     }
 
     private void gererGlisserSouris(double x, double y) {
@@ -152,9 +167,25 @@ public class View extends Application {
             selectedComponent.setX((int) (x - offsetX));
             selectedComponent.setY((int) (y - offsetY));
             redrawCanvas();
+            if (surPoint)
+            {
+                redrawCanvas();
+                if(!simulateEnabled)
+                {   controller.ajouterFil();
+                    gc.setStroke(Color.BLUE);
+                    gc.setLineWidth(4);
+                    gc.strokeLine(startX, startY, x, y);
+                }
+
+            }
         }
     }
-
+private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY)
+{
+    double rayon =5 ;
+    return (mouseX >= pointX - rayon && mouseX <= pointX + rayon&&
+            mouseY >= pointY - rayon && mouseY <= pointY + rayon);
+}
     private void gererRelachementSouris() {
         selectedComponent = null;
     }

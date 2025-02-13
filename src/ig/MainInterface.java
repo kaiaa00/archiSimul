@@ -1,9 +1,7 @@
-<<<<<<< HEAD
+
 package ig;
 import circuit.* ;
-=======
 
->>>>>>> parent of 63759d8 ( Fusion de la branche Interface_graphique)
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
@@ -67,12 +65,11 @@ public class MainInterface extends Application {
 
         // Ajouter un rectangle
         andButton.setOnAction(e -> {
-<<<<<<< HEAD
 
             Shape rect = new Shape("and", 100, 100, 100, 50);
-=======
-            Shape rect = new Shape("rectangle", 100, 100, 100, 50);
->>>>>>> parent of 63759d8 ( Fusion de la branche Interface_graphique)
+
+
+
             shapes.add(rect);
             redrawCanvas(gc);
         });
@@ -211,7 +208,7 @@ public class MainInterface extends Application {
             switch (type) {
                 case "rectangle":
                     gc.strokeRect(x, y, width, height);
-<<<<<<< HEAD
+
                     gc.setFill(Color.RED);
                     gc.fillOval(points.getFirst().x - 3, points.getFirst().y - 3, 6, 6);
                     // Dessiner les points bleus
@@ -219,8 +216,7 @@ public class MainInterface extends Application {
                     for (int i =1 ;i< points.size() - 1;i++ ) {
                         gc.fillOval(points.get(i).x - 3, points.get(i).y - 3, 6, 6);
                     }
-=======
->>>>>>> parent of 63759d8 ( Fusion de la branche Interface_graphique)
+
                     break;
                 case "oval":
                     gc.strokeOval(x, y, width, height);
