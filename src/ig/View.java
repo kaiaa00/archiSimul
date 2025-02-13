@@ -46,10 +46,10 @@ public class View extends Application {
         Scene scene = new Scene(root, 1000, 650);
         primaryStage.setTitle("Logisim - Clone");
         primaryStage.setScene(scene);
-
         primaryStage.show();
 
         GestionnairesEvenements(EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        /*  */
         redrawCanvas();
     }
 
@@ -114,23 +114,21 @@ public class View extends Application {
         // Dessiner les composants
         for (Composant c : controller.getComposants()) {
             if(c ==null) continue;
-            double x= c.getX();
-            double y=c.getY();
 
             gc.setFill(Color.WHITE);
             gc.setStroke(Color.BLACK);
             gc.setLineWidth(3);
-            gc.strokeRect(x, y, 100, 70);
+            gc.strokeRect(c.getX(), c.getY(), 100, 70);
 
             // les points de connexion
             gc.setFill(Color.RED);
-            gc.fillOval(x + 95, y + 30, 10, 10);
+            gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
             gc.setFill(Color.BLUE);
             if (c.getNom().equals("NON")) {
-                gc.fillOval(x - 5, y + 30, 10, 10);
+                gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
             } else {
-                gc.fillOval(x- 5, y + 45, 10, 10);
-                gc.fillOval(x - 5, y + 15, 10, 10);
+                gc.fillOval(c.getX()- 5, c.getY()+ 45, 10, 10);
+                gc.fillOval(c.getX() - 5, c.getY() + 15, 10, 10);
             }
         }
     }
