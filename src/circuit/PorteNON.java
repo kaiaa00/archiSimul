@@ -30,7 +30,7 @@ public class PorteNON extends Composant {
      * @throws NullPointerException     si le nom est null
      * @throws NullPointerException     si entree est null
      */
-    public PorteNON(String nom, int x, int y, Composant entree) {
+    public PorteNON(String nom, double x, double y, Composant entree) {
         super(nom, x, y);
         this.entree = entree;
     }

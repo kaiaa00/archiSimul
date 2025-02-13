@@ -32,7 +32,7 @@ public class PorteOU extends Composant {
      * @throws NullPointerException     si entree1 ou entree2 est null
      */
 
-    public PorteOU(String nom, int x, int y, Composant entree1, Composant entree2) {
+    public PorteOU(String nom, double x, double y, Composant entree1, Composant entree2) {
         super(nom, x, y);
         this.entree1 = entree1;
         this.entree2 = entree2;
