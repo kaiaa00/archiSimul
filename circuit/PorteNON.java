@@ -1,0 +1,49 @@
+package app;
+/**
+ * Une porte NON unaire qui hérite de la classe Composant.
+ * Inverse la valeur d'entrée.Si l'entrée est 1 (true), la sortie sera 0 (false), et inversement( Un 1 devient un 0 et un 0 devient un 1)
+ * Une PorteNON est caractérisée par :
+ * - Un nom et des coordonnées (hérités de Composant)
+ * - Un composants d'entrée : entree 
+ * 
+ * @invariant getNom() != null && !getNom().isBlank();
+ * @invariant getEntree() != null ;
+ */
+class PorteNON extends Composant {
+    private Composant entree;
+/**
+     * Initialise une nouvelle porte NON avec les caractéristiques spécifiées.
+     * 
+     * @param nom le nom du composant (non null et non vide)
+     * @param x   la coordonnée x du composant
+     * @param y   la coordonnée y du composant
+     * @param entree Le composant d'entrée (non null)
+     * 
+     * @requires nom != null;
+     * @requires !nom.isBlank();
+     * @requires entree !=null
+     * @ensures getNom().equals(nom);
+     * @ensures getX() == x;
+     * @ensures getY() == y;
+     * @ensures getEntree() == entree;
+     * 
+     * @throws NullPointerException     si le nom est null
+     * @throws NullPointerException     si entree est null
+     */
+    public PorteNON(String nom, double x, double y, Composant entree) {
+        super(nom, x, y);
+        this.entree = entree;
+    }
+    /** 
+     * Évalue la sortie de la porte NON.
+     * Retourne l'inverse de l'entrée : true si l'entrée est false, et false si l'entrée est true.
+     * 
+     * @return true si l'entrée est false, false si l'entrée est true
+     * 
+     * @pure
+     */
+    @Override
+    public boolean evaluer() {
+        return !entree.evaluer();
+    }
+}
