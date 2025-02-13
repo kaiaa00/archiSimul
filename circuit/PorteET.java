@@ -10,8 +10,8 @@ package app;
  * @invariant getEntree1() != null && getEntree2() != null;
  */
 class PorteET extends Composant {
-    private Composant entree1;
-    private Composant entree2;
+    private Fil entree1;
+    private Fil entree2;
  /**
      * Initialise une nouvelle porte ET avec les caractéristiques spécifiées.
      * 
@@ -32,7 +32,7 @@ class PorteET extends Composant {
      * @throws NullPointerException     si le nom est null
      * @throws NullPointerException     si entree1 ou entree2 est null
      */
-    public PorteET(String nom, double x, double y, Composant entree1, Composant entree2) {
+    public PorteET(String nom, double x, double y, Fil entree1, Fil entree2) {
         super(nom, x, y);
         this.entree1 = entree1;
         this.entree2 = entree2;
