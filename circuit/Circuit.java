@@ -1,6 +1,6 @@
 package app;
 import java.util.*;
-class Circuit {
+public class Circuit {
     private ArrayList<Composant> composants;
     private ArrayList<Fil> fils;
 
@@ -22,17 +22,7 @@ class Circuit {
             fils[i].propager();
         }
     }*/
-    public List<Composant> chercherSources(Fil filCible){
-        List<Composant> composantSources= new ArrayList<>();
-        Composant destinationCible= filCible.getDestination();
-        for (Fil f: fils){
-            if (f.getDestination().equals(destinationCible)){
-                composantSources.add(f.getSource());
-            }
-        }
-        return composantSources;
-    }
-
+   
     public void afficher() {
         for (int i = 0; i < composants.size(); i++) {
             Composant composant = composants.get(i);
