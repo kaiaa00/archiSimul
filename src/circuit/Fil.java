@@ -1,6 +1,9 @@
 package circuit;
 
-class git Fil {
+
+import java.util.ArrayList;
+
+class  Fil {
     private ArrayList<Composant> source;
     private ArrayList<Composant> destination;
     private boolean signal;

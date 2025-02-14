@@ -170,11 +170,23 @@ public class View extends Application {
             if (surPoint)
             {
                 redrawCanvas();
+                controller.ajouterFil();
                 if(!simulateEnabled)
-                {   controller.ajouterFil();
+                {
                     gc.setStroke(Color.BLUE);
                     gc.setLineWidth(4);
                     gc.strokeLine(startX, startY, x, y);
+                }
+
+                if(!controller.simulerCircuit())
+                {
+                    gc.setStroke(Color.RED);
+                    gc.setLineWidth(4);
+                    gc.strokeLine(startX, startY, x, y);
+                }
+                else {
+
+
                 }
 
             }
@@ -189,6 +201,7 @@ private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double
 }
     private void gererRelachementSouris() {
         selectedComponent = null;
+
     }
 
     public static void main(String[] args) {
