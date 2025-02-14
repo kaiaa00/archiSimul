@@ -180,6 +180,7 @@ public class View extends Application {
             }
         }
     }
+
 private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY)
 {
     double rayon =5 ;
