@@ -1,6 +1,6 @@
 package circuit;
 
-class Fil {
+class git Fil {
     private ArrayList<Composant> source;
     private ArrayList<Composant> destination;
     private boolean signal;
