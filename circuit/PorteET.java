@@ -47,6 +47,6 @@ class PorteET extends Composant {
      */
     @Override
     public boolean evaluer() {
-        return entree1.evaluer() && entree2.evaluer();
+        return entree1.getSignal() && entree2.getSignal();
     }
 }
