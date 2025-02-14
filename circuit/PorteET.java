@@ -9,7 +9,7 @@ package app;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-class PorteET extends Composant {
+public class PorteET extends Composant {
     private Fil entree1;
     private Fil entree2;
  /**
