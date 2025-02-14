@@ -9,8 +9,8 @@ package app;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree() != null ;
  */
-class PorteNON extends Composant {
-    private Composant entree;
+public class PorteNON extends Composant {
+    private Fil entree;
 /**
      * Initialise une nouvelle porte NON avec les caractéristiques spécifiées.
      * 
@@ -30,7 +30,7 @@ class PorteNON extends Composant {
      * @throws NullPointerException     si le nom est null
      * @throws NullPointerException     si entree est null
      */
-    public PorteNON(String nom, double x, double y, Composant entree) {
+    public PorteNON(String nom, double x, double y, Fil entree) {
         super(nom, x, y);
         this.entree = entree;
     }
@@ -44,6 +44,6 @@ class PorteNON extends Composant {
      */
     @Override
     public boolean evaluer() {
-        return !entree.evaluer();
+        return !entree.getSignal();
     }
 }
