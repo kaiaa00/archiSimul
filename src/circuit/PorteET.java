@@ -9,7 +9,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-class PorteET extends Composant {
+public class PorteET extends Composant {
     private Fil entree1;
     private Fil entree2;
  /**
@@ -47,6 +47,6 @@ class PorteET extends Composant {
      */
     @Override
     public boolean evaluer() {
-        return entree1.evaluer() && entree2.evaluer();
+        return entree1.getSignal() && entree2.getSignal();
     }
 }

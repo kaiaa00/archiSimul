@@ -1,9 +1,7 @@
-package circuit;
+package app;
+import java.util.*;
 
-
-import java.util.ArrayList;
-
-class  Fil {
+public class Fil {
     private ArrayList<Composant> source;
     private ArrayList<Composant> destination;
     private boolean signal;
