@@ -5,7 +5,7 @@ package app;
  * @invariant getNom() != null;
  * @invariant !getNom().isBlank();
  */
-abstract class Composant {
+public abstract class Composant {
     private String nom;
     private double x, y; 
     /**
