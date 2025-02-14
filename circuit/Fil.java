@@ -1,6 +1,6 @@
 package app;
 
-class Fil {
+public class Fil {
     private ArrayList<Composant> source;
     private ArrayList<Composant> destination;
     private boolean signal;
