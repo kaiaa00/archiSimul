@@ -1,5 +1,5 @@
 
-package ig;
+/*package ig;
 import circuit.* ;
 
 import javafx.application.Application;
@@ -15,9 +15,9 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;*/
 
-public class MainInterface extends Application {
+/*public class MainInterface extends Application {
 
     private final List<Shape> shapes = new ArrayList<>(); // Liste des formes
     private final List<Line> lines = new ArrayList<>(); // Liste des lignes
@@ -282,5 +282,5 @@ public class MainInterface extends Application {
             this.start = start;
             this.end = end;
         }
-    }
-}
+    }*/
+

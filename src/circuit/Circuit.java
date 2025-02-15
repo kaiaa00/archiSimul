@@ -1,4 +1,4 @@
-package app;
+package circuit;
 import java.util.*;
 public class Circuit {
     private ArrayList<Composant> composants;
@@ -22,7 +22,15 @@ public class Circuit {
             fils[i].propager();
         }
     }*/
-   
+   public ArrayList<Composant> getComposants()
+   {
+       return composants;
+   }
+
+    public ArrayList<Fil> getFils() {
+        return fils;
+    }
+
     public void afficher() {
         for (int i = 0; i < composants.size(); i++) {
             Composant composant = composants.get(i);
@@ -30,7 +38,7 @@ public class Circuit {
         }
         for (int i = 0; i < fils.size(); i++) {
             Fil fil = fils.get(i);
-            System.out.println("Fil de " + fil.getSource().getNom() + " à " + fil.getDestination().getNom());
+            System.out.println("Fil de " + fil.getSource().get(i).getNom() + " à " + fil.getDestination().get(i).getNom());
         }
     }
 }
