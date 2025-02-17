@@ -7,7 +7,7 @@
 
         //Initialiser tous les fils à I
         for(Fil f : fils){
-            f.setSignal(0); //Pour l'instant je n'ai pas initialisé à -1
+            f.setSignal(true); //Pour l'instant je n'ai pas initialisé à -1
         }
 
         while(i<MAX_ITERATIONS){
@@ -16,14 +16,15 @@
             //On vérifie pour chaque fil du circuit
             for(Fil f : fils){
                 boolean vs; //valeur de sortie du composant lié au fil
-                boolean valeurmax=0;
+                boolean valeurmax=false;
                 boolean v = fil.getSignal();
 
                     for(Composant c : f.getSource()){ //On parcourt les composants sources du fil
                          vs=c.evaluer();   //on calcule la valeur de sortie de ce composant en particulier, lié au fil
                     
-                        if(vs>valeurmax){
-                            valeurmax=vs;       //(v') -> la valeur maximale de toutes les valeurs de sorties possibles des composants liés au fil
+                        if(vs!=valeurmax){
+                            valeurmax=vs; //on a au moins une valeur true
+                            break;       //(v') -> la valeur maximale de toutes les valeurs de sorties possibles des composants liés au fil
                         }
                     }
                  //Comparer la valeur v de f au sup v' de tous les valeurs de sorties possibles
