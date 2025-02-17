@@ -37,7 +37,8 @@
             }
             i++;
         }
+        return false;
         //on a fini MAX itérations et les fils changent toujours de valeur donc le circuit est instable
-        throw new IllegalStateException("On a fini MAX_ITERATIONS : le circuit est instable");
+        //throw new IllegalStateException("On a fini MAX_ITERATIONS : le circuit est instable");
     }
 
