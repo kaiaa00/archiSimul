@@ -17,7 +17,7 @@
             for(Fil f : fils){
                 boolean vs; //valeur de sortie du composant lié au fil
                 boolean valeurmax=false;
-                boolean v = fil.getSignal();
+                boolean v = f.getSignal();
 
                     for(Composant c : f.getSource()){ //On parcourt les composants sources du fil
                          vs=c.evaluer();   //on calcule la valeur de sortie de ce composant en particulier, lié au fil
