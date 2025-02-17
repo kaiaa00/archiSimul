@@ -8,8 +8,14 @@ public class Fil {
     
 
     public Fil(ArrayList<Composant> source, ArrayList<Composant> destination) {
-        this.source = source;
-        this.destination = destination;
+        this.source = new ArrayList<>();
+        this.destination = new ArrayList<>();
+    }
+    public void ajouterSource(Composant c){
+        source.add(c);
+    }
+    public void ajouterDestination(Composant c){
+        destination.add(c);
     }
 
     /* Au début j'ai mis que chaque fil prend un composant source et un composant destination mais après on les a changé en liste pour considérer qu'on a un seul fil meme si il  a plusieurs composants sources liès
