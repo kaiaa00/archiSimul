@@ -1,4 +1,4 @@
-package app;
+package circuit;
 /**
  * Une porte OU binaire qui hérite de la classe Composant.
  * Retourne un 1 lorsqu'au moins une entrée est mise à 1.

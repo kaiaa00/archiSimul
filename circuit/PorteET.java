@@ -1,4 +1,4 @@
-package app;
+package circuit;
 /**
  * Une porte ET binaire qui hérite de la classe Composant.
  * Retourne une valeur haute lorsque les deux entrées ont une valeur haute.

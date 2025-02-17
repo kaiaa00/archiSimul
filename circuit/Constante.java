@@ -1,4 +1,4 @@
-package app;
+package circuit;
 
 class Constante extends Composant {
     /**

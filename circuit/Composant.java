@@ -1,4 +1,4 @@
-package app;
+package circuit;
 /**
  * Une classe abstraite Composant caractérisé par un nom et des coordonnées (x, y) dans le plan ArchSimul.
  * 
