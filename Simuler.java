@@ -1,6 +1,6 @@
     private static final int MAX_ITERATIONS=100;
 
-    public int simuler() {
+    public boolean simuler() {
         boolean b;
         int i=0; //nb d'itérations
 
