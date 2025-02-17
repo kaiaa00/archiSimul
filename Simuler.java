@@ -1,15 +1,13 @@
-public class Circuit{
-
     private static final int MAX_ITERATIONS=100;
 
-    public void simulerr(){
+    public int simuler() {
         boolean b;
         int i=0; //nb d'itérations
 
 
         //Initialiser tous les fils à I
         for(Fil f : fils){
-            f.setsignal(0);   // on pourrait ajouter une méthode dans la classe Fil pour fixer une valeur au fil
+            f.setSignal(0); //Pour l'instant je n'ai pas initialisé à -1
         }
 
         while(i<MAX_ITERATIONS){
@@ -17,15 +15,15 @@ public class Circuit{
 
             //On vérifie pour chaque fil du circuit
             for(Fil f : fils){
-                int vs; //valeur de sortie du composant lié au fil
-                int valeurmax=0;
-                int v = fil.getSignal();
+                boolean vs; //valeur de sortie du composant lié au fil
+                boolean valeurmax=0;
+                boolean v = fil.getSignal();
 
-                    for(Composant c : f.sources){ //On pourrait ajouter une méthode pour avoir toutes les sources du fil(les composants liés au fil)
+                    for(Composant c : f.getSource()){ //On parcourt les composants sources du fil
                          vs=c.evaluer();   //on calcule la valeur de sortie de ce composant en particulier, lié au fil
                     
                         if(vs>valeurmax){
-                            valeurmax=vs;       //c'est v' la valeur maximale de toutes les valeurs de sorties possibles des composants liés au fil
+                            valeurmax=vs;       //(v') -> la valeur maximale de toutes les valeurs de sorties possibles des composants liés au fil
                         }
                     }
                  //Comparer la valeur v de f au sup v' de tous les valeurs de sorties possibles
@@ -35,11 +33,11 @@ public class Circuit{
                 }
             }
             if(b==true){
-                return;
+                return true;
             }
             i++;
         }
-        //on a fini MAX itérations donc le circuit est instable
+        //on a fini MAX itérations et les fils changent toujours de valeur donc le circuit est instable
         throw new IllegalStateException("On a fini MAX_ITERATIONS : le circuit est instable");
     }
-}
+
