@@ -7,7 +7,7 @@ public class Fil {
     private boolean signal;
     
 
-    public Fil(ArrayList<Composant> source, ArrayList<Composant> destination) {
+    public Fil() {
         this.source = new ArrayList<>();
         this.destination = new ArrayList<>();
     }
