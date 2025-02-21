@@ -42,6 +42,10 @@ public class PorteNON extends Composant {
      * 
      * @pure
      */
+    public Fil getEntree() {
+        return entree;
+    }
+
     @Override
     public boolean evaluer() {
         return !entree.getSignal();

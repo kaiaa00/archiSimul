@@ -1,5 +1,5 @@
 
-/*package ig;
+package ig;
 import circuit.* ;
 
 import javafx.application.Application;
@@ -15,13 +15,13 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
-import java.util.List;*/
+import java.util.List;
 
-/*public class MainInterface extends Application {
+public class MainInterface extends Application {
 
     private final List<Shape> shapes = new ArrayList<>(); // Liste des formes
     private final List<Line> lines = new ArrayList<>(); // Liste des lignes
-    private List<Composant> composants=new ArrayList<>();
+   // private List<Composant> composants=new ArrayList<>();
 
     private Point startPoint = null; // Point de départ pour dessiner une ligne
     private boolean isDrawingLine = false; // Mode dessin de ligne
@@ -210,11 +210,11 @@ import java.util.List;*/
                     gc.strokeRect(x, y, width, height);
 
                     gc.setFill(Color.RED);
-                    gc.fillOval(points.getFirst().x - 3, points.getFirst().y - 3, 6, 6);
+                    gc.fillOval(getPoints().getFirst().x - 3, getPoints().getFirst().y - 3, 6, 6);
                     // Dessiner les points bleus
                     gc.setFill(Color.BLUE);
-                    for (int i =1 ;i< points.size() - 1;i++ ) {
-                        gc.fillOval(points.get(i).x - 3, points.get(i).y - 3, 6, 6);
+                    for (int i =1 ;i< getPoints().size() - 1;i++ ) {
+                        gc.fillOval(getPoints().get(i).x - 3, getPoints().get(i).y - 3, 6, 6);
                     }
 
                     break;
@@ -282,5 +282,5 @@ import java.util.List;*/
             this.start = start;
             this.end = end;
         }
-    }*/
+    }}
 
