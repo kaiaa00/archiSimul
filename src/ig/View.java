@@ -231,7 +231,7 @@ public  void dessinerCanvas()
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 30) ||  // Entrée unique pour NOT
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 45) ||  // Entrée 1 pour AND/OR
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 15) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6)
+                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6)            //sortie de la constante
             )
             {
 
@@ -244,14 +244,27 @@ public  void dessinerCanvas()
             }
 
             // Vérifie si la souris est sur un composant  pour pouvoir le deplacer
-
-                if (x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
+            if(c instanceof Constante)
+            {
+                if (x >= c.getX() && x <= c.getX() + 20 && y >= c.getY() && y <= c.getY() + 20) {
                     composantSelect = c;
                     offsetX = x - c.getX();
                     offsetY = y - c.getY();
                     surPoint = false;
                     return; // On sort dès qu'on trouve un composant
                 }
+            }
+                else
+            {
+                if(x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
+                    composantSelect = c;
+                    offsetX = x - c.getX();
+                    offsetY = y - c.getY();
+                    surPoint = false;
+                    return; // On sort dès qu'on trouve un composant
+                }
+            }
+
 
 
         }
@@ -302,7 +315,7 @@ public  void dessinerCanvas()
     // pour verifier si la souris est sur un point
     private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY)
     {
-        double rayon =10;
+        double rayon =5;
         return (mouseX >= pointX - rayon && mouseX <= pointX + rayon&&
                 mouseY >= pointY - rayon && mouseY <= pointY + rayon);
     }
@@ -310,11 +323,17 @@ public  void dessinerCanvas()
 // pour trouver un composant cible
     private Composant trouverComposantCible(double mouseX, double mouseY) {
         for (Composant c : controller.getComposants()) {
-            if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30) ||  // Point de sortie
-                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30) ||   // Entrée unique (NOT)
-                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45) ||   // Entrée 1 (AND/OR)
-                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15)) {   // Entrée 2 (AND/OR)
-                return c;
+            if (c instanceof Constante) {
+                if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6))
+                    return c;
+            }
+            else {
+                if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30) ||  // Point de sortie
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30) ||   // Entrée unique (NOT)
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45) ||   // Entrée 1 (AND/OR)
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15)) {   // Entrée 2 (AND/OR)
+                    return c;
+                }
             }
         }
         return null;
