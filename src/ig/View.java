@@ -15,7 +15,10 @@ import javafx.stage.Stage;
 import java.util.HashMap;
 import java.util.Map;
 
-
+/*
+  tout part des constante, par exemple si la constante a la valeur true ,le fil qui part de ce constant se vert claire et  la valeur d'entrer du composant sera la valeur de sortie de la constante
+  dans la classe fil je dois avoir les des setters
+ */
 public class View extends Application {
     private ControllerView  controller;
     private Canvas canvas;
@@ -60,7 +63,6 @@ public class View extends Application {
         primaryStage.show();
 
         GestionnairesEvenements(ConstanteButton,EtButton, OuButton, NonButton, SimulateButton, ResetButton);
-
         redrawCanvas();
     }
 
@@ -272,7 +274,13 @@ public  void dessinerCanvas()
  //
     private void gererGlisserSouris(double x, double y) {
 
-
+        //deplacer le composant avec la souris
+        if (!surPoint && composantSelect != null)
+        {
+            composantSelect.setX(x - offsetX);
+            composantSelect.setY(y - offsetY);
+            redrawCanvas();
+        }
         //dessiner une ligne
             if (surPoint) {
                 redrawCanvas();
@@ -280,13 +288,6 @@ public  void dessinerCanvas()
                 gc.setLineWidth(3);
                 gc.strokeLine(posX, posY,x,y);
 
-            }
-        //deplacer le composant avec la souris
-            if (!surPoint && composantSelect != null)
-            {
-                composantSelect.setX(x - offsetX);
-                composantSelect.setY(y - offsetY);
-                redrawCanvas();
             }
 
         }
