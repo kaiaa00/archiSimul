@@ -45,8 +45,8 @@ public class Fil {
             destinations.append(", ");
         }
 
-        System.out.println("Fil de [" + (sources.length() > 0 ? sources : "Aucune source") + 
-                       "] vers [" + (destinations.length() > 0 ? destinations : "Aucune destination") + 
+        System.out.println("Fil de [" + (sources.size() > 0 ? sources : "Aucune source") + 
+                       "] vers [" + (destinations.size() > 0 ? destinations : "Aucune destination") + 
                        "] son Signal: " + getsignal());
     }
 }
