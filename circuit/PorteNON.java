@@ -46,7 +46,7 @@ public class PorteNON extends Composant {
      * @pure
      */
     @Override
-    public boolean evaluer() {
+    public QuBool evaluer() {
         QuBool a=entree.getSignal();
         if (a==QuBool.ERROR || b==QuBool.NOTHING){
             return QuBool.ERROR;
