@@ -4,12 +4,13 @@ import java.util.*;
 public class Fil {
     private ArrayList<Composant> source;
     private ArrayList<Composant> destination;
-    private boolean signal;
+    private QuBool signal;
     
 
     public Fil() {
         this.source = new ArrayList<>();
         this.destination = new ArrayList<>();
+        this.signal=QuBool.NOTHING;
     }
     public void ajouterSource(Composant c){
         source.add(c);
@@ -17,12 +18,6 @@ public class Fil {
     public void ajouterDestination(Composant c){
         destination.add(c);
     }
-
-    /* Au début j'ai mis que chaque fil prend un composant source et un composant destination mais après on les a changé en liste pour considérer qu'on a un seul fil meme si il  a plusieurs composants sources liès
-    public void propager() {
-        signal = source.evaluer();
-    }*/
-
     public ArrayList<Composant> getSource() {
         return source;
     }
@@ -31,11 +26,28 @@ public class Fil {
         return destination;
     }
 
-    public boolean getSignal() {
+    public QuBool getSignal() {
         return signal;
     }
-    public void setSignal(boolean s){
+    public void setSignal(QuBool s){
         signal=s;
     }
-   
+    public void afficherFil() {
+        StringBuilder sources = new StringBuilder();
+        for (Composant c : source) {
+            sources.append(c.getNom());
+            sources.append(", ");
+        }
+
+        StringBuilder destinations = new StringBuilder();
+        for (Composant c : destination) {
+            destinations.append(c.getNom());
+            destinations.append(", ");
+        }
+
+        System.out.println("Fil de [" + (sources.length() > 0 ? sources : "Aucune source") + 
+                       "] vers [" + (destinations.length() > 0 ? destinations : "Aucune destination") + 
+                       "] son Signal: " + getsignal());
+    }
 }
+
