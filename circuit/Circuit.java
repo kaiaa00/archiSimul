@@ -82,7 +82,7 @@ public class Circuit {
     public void afficher() {
         System.out.println("Composants du circuit :");
         for (Composant composant : composants) {
-            System.out.printf("Composant: %s (x: %.2f, y: %.2f)", 
+            System.out.printf("Composant: %s (x: %.2f, y: %.2f)%n", 
                           composant.getNom(), composant.getX(), composant.getY());
         }
 
