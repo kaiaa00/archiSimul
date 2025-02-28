@@ -43,7 +43,7 @@ public class Circuit {
             //On vérifie pour chaque fil du circuit
             for(Fil f : fils){
                 QuBool vs; //valeur de sortie du composant lié au fil
-                QuBool valeurmax==QuBool.NOTHING;
+                QuBool valeurmax=QuBool.NOTHING;
                 QuBool v = f.getSignal();
 
                     for(Composant c : f.getSource()){ //On parcourt les composants sources du fil
