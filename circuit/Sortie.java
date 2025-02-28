@@ -6,10 +6,10 @@ public class Sortie extends Composant {
     private Fil entree
     
     public Constante(String nom, double x, double y, Fil entree) {
+        super(nom, x, y);
         if (entree == null) {
         throw new NullPointerException("Le fil d'entrée ne peut pas être null");
         }
-        super(nom, x, y);
         this.entree=entree;
         
     }
