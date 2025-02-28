@@ -74,6 +74,13 @@ public class Circuit {
             fil.afficherFil();  // Appel de la méthode `afficherFil()` de la classe Fil
         }
     }
-   
-   
+
+
+    public ArrayList<Composant> getComposants() {
+        return composants;
+    }
+
+    public ArrayList<Fil> getFils() {
+        return fils;
+    }
 }

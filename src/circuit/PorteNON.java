@@ -31,24 +31,23 @@ public class PorteNON extends Composant {
      * @throws NullPointerException     si entree est null
      */
     public PorteNON(String nom, double x, double y, Fil entree) {
+        super(nom, x, y);
         if (entree == null) {
         throw new NullPointerException("Le fil d'entrée ne peut pas être null");
         }
-        super(nom, x, y);
         this.entree = entree;
     }
-    /** 
+    /**
      * Évalue la sortie de la porte NON.
      * Retourne l'inverse de l'entrée : true si l'entrée est false, et false si l'entrée est true.
-     * 
+     *
      * @return true si l'entrée est false, false si l'entrée est true
-     * 
      * @pure
      */
     @Override
-    public boolean evaluer() {
+    public QuBool evaluer() {
         QuBool a=entree.getSignal();
-        if (a==QuBool.ERROR || b==QuBool.NOTHING){
+        if (a==QuBool.ERROR ){
             return QuBool.ERROR;
         }
         if (a==QuBool.TRUE){
@@ -58,6 +57,7 @@ public class PorteNON extends Composant {
             return QuBool.TRUE;
         }
 
+        return a;
     }
 }
 

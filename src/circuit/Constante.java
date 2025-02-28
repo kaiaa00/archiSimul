@@ -22,7 +22,7 @@ public class Constante extends Composant {
      * @param nom    le nom du composant (non null et non vide)
      * @param x      la coordonnée x du composant
      * @param y      la coordonnée y du composant
-     * @param valeur la valeur booléenne fixe du composant
+
      * 
      * @requires nom != null;
      * @requires !nom.isBlank();
@@ -33,13 +33,13 @@ public class Constante extends Composant {
     public Constante(String nom, double x, double y, boolean val_user) {
         super(nom, x, y);
         this.valeur_user=val_user;
-        if (valeur_user==true){
+        if (valeur_user){
             this.valeur=QuBool.TRUE;
         }
         else{
             this.valeur=QuBool.FALSE;
         }
-        this.valeur = valeur;
+
     }
 
     /**

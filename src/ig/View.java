@@ -133,17 +133,31 @@ public  void dessinerCanvas()
         for (Composant c : controller.getComposants()) {
             if (c instanceof Constante) {
                 // Récupérer la valeur de la constante
-                boolean valeur = c.evaluer();
+                QuBool valeur = c.evaluer();
+
+                // Changer la couleur du texte en blanc
+
+                //le point de sorti vert ;
 
                 // Choisir la couleur de fond en fonction de la valeur
-                if (valeur) {
+                if (valeur == QuBool.TRUE) {
                     gc.setFill(Color.LIGHTGREEN);
                     gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
                     gc.setFill(Color.LIGHTGREEN); // Vert clair pour la valeur 1
-                } else {
+                    gc.setFill(Color.WHITE);  // Couleur du texte en blanc
+                    gc.setFont(new Font("Arial", 15));  // Taille de police pour le texte
+
+                    // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
+                    gc.fillText(( "1" ), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
+                } else  {
                     gc.setFill(Color.DARKGREEN);
                     gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
                     gc.setFill(Color.DARKGREEN);  // Vert foncé pour la valeur 0
+                    gc.setFill(Color.WHITE);  // Couleur du texte en blanc
+                    gc.setFont(new Font("Arial", 15));  // Taille de police pour le texte
+
+                    // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
+                    gc.fillText(("0"), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
                 }
 
                 // Dessiner un carré autour de la constante avec un côté de 10
@@ -152,14 +166,6 @@ public  void dessinerCanvas()
 
                 gc.fillOval(c.getX() + 8, c.getY() + 3, 1, 1);
                 gc.fillRect(c.getX(), c.getY(), 20, 20);  // Remplir le carré avec la couleur de fond
-
-                // Changer la couleur du texte en blanc
-                gc.setFill(Color.WHITE);  // Couleur du texte en blanc
-                gc.setFont(new Font("Arial", 15));  // Taille de police pour le texte
-
-                // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
-                gc.fillText((valeur ? "1" : "0"), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
-                 //le point de sorti vert ;
 
 
             } else {
@@ -194,21 +200,14 @@ public  void dessinerCanvas()
  // pour determiner la couleur du fil
     private Color determinerCouleur(Fil fil)
     {
-        if(!simulateActive)
-        {
-            return  Color.BLUE ;  // si la simulation est desactivée
-        }
-        else
-        {
-            if(controller.simulerCircuit())   // si le circuit est stable , ca renvoie true
-            {
+        if (fil.getSignal()==QuBool.NOTHING)
+            return Color.BLUE;
+        if (fil.getSignal()==QuBool.FALSE)
+            return Color.DARKGREEN;
+        if (fil.getSignal()==QuBool.TRUE)
+            return Color.LIGHTGREEN;
 
-                return fil.getSignal() ? Color.LIGHTGREEN :Color.DARKGREEN ;
-            }
-
-            return Color.RED ;   // circuit non stable
-        }
-
+        return Color.RED;
     }
   // gestion des clics souris pour dessiner des lignes et deplacer les composants
     private void gererPressionSouris(double x, double y) {
