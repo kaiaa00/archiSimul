@@ -1,6 +1,8 @@
 package circuit;
+import java.util.*;
 
-class Constante extends Composant {
+
+public class Constante extends Composant {
     /**
     * Un composant constant représentant une valeur fixe (true ou false).
     * Une constante est caractérisée par :
@@ -10,7 +12,8 @@ class Constante extends Composant {
     * @invariant getNom() != null && !getNom().isBlank();
     */
 
-    private boolean valeur;
+    private boolean valeur_user;
+    private QuBool valeur;
 
 
     /**
@@ -27,21 +30,29 @@ class Constante extends Composant {
      * @ensures getX() == x;
      * @ensures getY() == y;
     */
-    public Constante(String nom, double x, double y, boolean valeur) {
+    public Constante(String nom, double x, double y, boolean val_user) {
         super(nom, x, y);
+        this.valeur_user=val_user;
+        if (valeur_user==true){
+            this.valeur=QuBool.TRUE;
+        }
+        else{
+            this.valeur=QuBool.FALSE;
+        }
         this.valeur = valeur;
     }
 
     /**
      * retourne toujours la valeur fixe de la constante
      * 
-     * @return la valeur booléenne de la constante
+     * @return la valeur de la constante
      * 
      * @pure
      */
 
     @Override
-    public boolean evaluer() {
+    public QuBool evaluer() {
         return valeur;
     }
 }
+
