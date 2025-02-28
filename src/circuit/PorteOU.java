@@ -43,8 +43,9 @@ public class PorteOU extends Composant {
     /**
      * Retourne l'état logique de la porte OU.
      * Une porte OU retourne true si au moins une des deux entrées est true.
-     *
+     * 
      * @return true si une des deux entrées est actives (true), false si les deux entrées sont pas actives.
+     * 
      * @pure
      */
     @Override

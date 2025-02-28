@@ -37,17 +37,18 @@ public class PorteNON extends Composant {
         }
         this.entree = entree;
     }
-    /**
+    /** 
      * Évalue la sortie de la porte NON.
      * Retourne l'inverse de l'entrée : true si l'entrée est false, et false si l'entrée est true.
-     *
+     * 
      * @return true si l'entrée est false, false si l'entrée est true
+     * 
      * @pure
      */
     @Override
     public QuBool evaluer() {
         QuBool a=entree.getSignal();
-        if (a==QuBool.ERROR ){
+        if (a==QuBool.ERROR || b==QuBool.NOTHING){
             return QuBool.ERROR;
         }
         if (a==QuBool.TRUE){
@@ -57,7 +58,6 @@ public class PorteNON extends Composant {
             return QuBool.TRUE;
         }
 
-        return a;
     }
 }
 

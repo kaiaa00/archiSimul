@@ -1,11 +1,11 @@
 package circuit;
-
+import java.util.*;
 
 
 public class Sortie extends Composant {
-    private Fil entree;
+    private Fil entree
     
-    public Sortie (String nom, double x, double y, Fil entree) {
+    public Constante(String nom, double x, double y, Fil entree) {
         super(nom, x, y);
         if (entree == null) {
         throw new NullPointerException("Le fil d'entrée ne peut pas être null");
@@ -14,7 +14,7 @@ public class Sortie extends Composant {
         
     }
 
-
+    
     public QuBool evaluer() {
         return entree.getSignal();
     }
