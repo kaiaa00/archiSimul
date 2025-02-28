@@ -33,16 +33,12 @@ public class PorteOU extends Composant {
      */
 
     public PorteOU(String nom, double x, double y, Fil entree1, Fil entree2) {
+        if (entree1 == null || entree2 == null) {
+        throw new NullPointerException("Les fils d'entrée ne peuvent pas être null");
+        }
         super(nom, x, y);
         this.entree1 = entree1;
         this.entree2 = entree2;
-    }
-    public Fil getEntree1() {
-        return entree1;
-    }
-    public Fil getEntree2()
-    {
-        return entree2;
     }
     /**
      * Retourne l'état logique de la porte OU.
@@ -54,6 +50,24 @@ public class PorteOU extends Composant {
      */
     @Override
     public boolean evaluer() {
-        return entree1.getSignal() || entree2.getSignal();
+        QuBool a=entree1.getSignal();
+        QuBool b=entree2.getSignal();
+        if(a==QuBool.ERROR && b==QuBool.ERROR){
+            return QuBool.ERROR;
+        }
+        if(a==QuBool.TRUE || b==QuBool.TRUE){
+            return QuBool.TRUE;
+        }
+        if (a==QuBool.NOTHING){
+            return b;
+        }
+        if (b==QuBool.NOTHING){
+            return a;
+        }
+        else{
+            return QuBool.FALSE;
+        }
+
+
     }
 }

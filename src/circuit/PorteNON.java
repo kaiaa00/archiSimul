@@ -31,6 +31,9 @@ public class PorteNON extends Composant {
      * @throws NullPointerException     si entree est null
      */
     public PorteNON(String nom, double x, double y, Fil entree) {
+        if (entree == null) {
+        throw new NullPointerException("Le fil d'entrée ne peut pas être null");
+        }
         super(nom, x, y);
         this.entree = entree;
     }
@@ -42,12 +45,20 @@ public class PorteNON extends Composant {
      * 
      * @pure
      */
-    public Fil getEntree() {
-        return entree;
-    }
-
     @Override
     public boolean evaluer() {
-        return !entree.getSignal();
+        QuBool a=entree.getSignal();
+        if (a==QuBool.ERROR || b==QuBool.NOTHING){
+            return QuBool.ERROR;
+        }
+        if (a==QuBool.TRUE){
+            return QuBool.FALSE;
+        }
+        if(a==QuBool.FALSE){
+            return QuBool.TRUE;
+        }
+
     }
 }
+
+

@@ -19,15 +19,6 @@ public class Circuit {
     public void ajouterFil(Fil fil) {
         fils.add(fil);
     }
-
-    public ArrayList<Fil> getFils() {
-        return fils;
-    }
-
-    public ArrayList<Composant> getComposants() {
-        return composants;
-    }
-
     public boolean simuler() {
         boolean b;
         int i=0; //nb d'itérations
@@ -71,17 +62,18 @@ public class Circuit {
         //throw new IllegalStateException("On a fini MAX_ITERATIONS : le circuit est instable");
     }
 
-
-
-
     public void afficher() {
-        for (int i = 0; i < composants.size(); i++) {
-            Composant composant = composants.get(i);
-            System.out.println("Composant " + composant.getNom() + " à la position (" + composant.getX() + ", " + composant.getY() + ")");
+        System.out.println("Composants du circuit :");
+        for (Composant composant : composants) {
+            System.out.printf("Composant: %s (x: %.2f, y: %.2f)", 
+                          composant.getNom(), composant.getX(), composant.getY());
         }
-        for (int i = 0; i < fils.size(); i++) {
-            Fil fil = fils.get(i);
-            System.out.println("Fil de " + fil.getSource().get(i).getNom() + " à " + fil.getDestination().get(i).getNom());
+
+        System.out.println("Fils du circuit :");
+        for (Fil fil : fils) {
+            fil.afficherFil();  // Appel de la méthode `afficherFil()` de la classe Fil
         }
     }
+   
+   
 }
