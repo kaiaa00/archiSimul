@@ -31,10 +31,10 @@ public class PorteNON extends Composant {
      * @throws NullPointerException     si entree est null
      */
     public PorteNON(String nom, double x, double y, Fil entree) {
+        super(nom, x, y);
         if (entree == null) {
         throw new NullPointerException("Le fil d'entrée ne peut pas être null");
         }
-        super(nom, x, y);
         this.entree = entree;
     }
     /** 
