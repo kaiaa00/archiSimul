@@ -34,10 +34,10 @@ public class PorteET extends Composant {
      * @throws NullPointerException     si entree1 ou entree2 est null
      */
     public PorteET(String nom, double x, double y, Fil entree1, Fil entree2) {
+        super(nom, x, y);
         if (entree1 == null || entree2 == null) {
         throw new NullPointerException("Les fils d'entrée ne peuvent pas être null");
         }
-        super(nom, x, y);
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
