@@ -55,7 +55,7 @@ public class Circuit {
                         else if(vs==QuBool.TRUE && valeurmax!=Qubool.FALSE){  //ensuite true emporte le sup s'il n'est pas comparé à false
                             valeurmax=QuBool.TRUE;
                         }
-                        else if(vs==QuBool.FALSE && valeurmax!=Qubool.TRUE){ // ensuite false emporte le sup s'il n'est pas comparé à true
+                        else if(vs==QuBBooFSE && valeurmax!=Qubool.TRUE){ // ensuite false emporte le sup s'il n'est pas comparé à true
                             valeurmax=QuBool.FALSE;
                         }
                         else if(valeurmax!=QuBool.NOTHING){
