@@ -2,7 +2,7 @@ package circuit;
 import java.util.*;
 
 
-public class sortie extends Composant {
+public class Sortie extends Composant {
     private Fil entree
     
     public Constante(String nom, double x, double y, Fil entree) {
