@@ -19,6 +19,14 @@ public class Circuit {
     public void ajouterFil(Fil fil) {
         fils.add(fil);
     }
+
+    public ArrayList<Composant> getComposants(){
+        return composants;
+    }
+
+    public ArrayList<Fil> getFils(){
+        return fils;
+    }
     public boolean simuler() {
         boolean b;
         int i=0; //nb d'itérations
