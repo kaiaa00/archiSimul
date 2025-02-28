@@ -49,7 +49,7 @@ public class PorteOU extends Composant {
      * @pure
      */
     @Override
-    public boolean evaluer() {
+    public QuBool evaluer() {
         QuBool a=entree1.getSignal();
         QuBool b=entree2.getSignal();
         if(a==QuBool.ERROR && b==QuBool.ERROR){
