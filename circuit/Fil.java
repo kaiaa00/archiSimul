@@ -2,8 +2,8 @@ package circuit;
 import java.util.*;
 
 public class Fil {
-    private ArrayList<Composant> source;
-    private ArrayList<Composant> destination;
+    private List<Composant> source;
+    private List<Composant> destination;
     private QuBool signal;
     
 
@@ -18,11 +18,11 @@ public class Fil {
     public void ajouterDestination(Composant c){
         destination.add(c);
     }
-    public ArrayList<Composant> getSource() {
+    public List<Composant> getSource() {
         return source;
     }
 
-    public ArrayList<Composant> getDestination() {
+    public List<Composant> getDestination() {
         return destination;
     }
 
@@ -45,9 +45,9 @@ public class Fil {
             destinations.append(", ");
         }
 
-        System.out.println("Fil de [" + (sources.size() > 0 ? sources : "Aucune source") + 
-                       "] vers [" + (destinations.size() > 0 ? destinations : "Aucune destination") + 
-                       "] son Signal: " + getsignal());
+        System.out.println("Fil de [" + (sources.isEmpty() ? "Aucune source" : sources) + 
+                       "] vers [" + (destinations.isEmpty() ? "Aucune destination" : destinations) + 
+                       "] son Signal: " + getSignal());
     }
 }
 
