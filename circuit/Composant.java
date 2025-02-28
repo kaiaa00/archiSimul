@@ -25,6 +25,12 @@ public abstract class Composant {
      */
 
     public Composant(String nom, double x, double y) {
+         if (nom == null) {
+            throw new NullPointerException("Le nom ne peut pas être null");
+        }
+        if (nom.isBlank()) {
+            throw new IllegalArgumentException("Le nom ne peut pas être vide ou blanc");
+        }
         this.nom = nom;
         this.x = x;
         this.y = y;
@@ -73,7 +79,7 @@ public abstract class Composant {
     * 
     * @pure
     */
-    public abstract boolean evaluer();
+    public abstract QuBool evaluer();
     
 
 }
