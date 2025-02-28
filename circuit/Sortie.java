@@ -14,7 +14,7 @@ public class Sortie extends Composant {
         
     }
 
-    
+    @Override
     public QuBool evaluer() {
         return entree.getSignal();
     }
