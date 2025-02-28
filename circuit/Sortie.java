@@ -3,7 +3,7 @@ import java.util.*;
 
 
 public class Sortie extends Composant {
-    private Fil entree
+    private Fil entree;
     
     public Sortie(String nom, double x, double y, Fil entree) {
         super(nom, x, y);
