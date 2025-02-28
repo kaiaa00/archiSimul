@@ -15,10 +15,6 @@ import javafx.stage.Stage;
 import java.util.HashMap;
 import java.util.Map;
 
-/*
-  tout part des constante, par exemple si la constante a la valeur true ,le fil qui part de ce constant se vert claire et  la valeur d'entrer du composant sera la valeur de sortie de la constante
-  dans la classe fil je dois avoir les des setters
- */
 public class View extends Application {
     private ControllerView  controller;
     private Canvas canvas;
@@ -98,6 +94,7 @@ public class View extends Application {
         SimulateButton.setOnAction(e -> {
             simulateActive = !simulateActive;
             redrawCanvas();
+
         });
 
         ResetButton.setOnAction(e -> {
@@ -140,8 +137,12 @@ public  void dessinerCanvas()
 
                 // Choisir la couleur de fond en fonction de la valeur
                 if (valeur) {
+                    gc.setFill(Color.LIGHTGREEN);
+                    gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
                     gc.setFill(Color.LIGHTGREEN); // Vert clair pour la valeur 1
                 } else {
+                    gc.setFill(Color.DARKGREEN);
+                    gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
                     gc.setFill(Color.DARKGREEN);  // Vert foncé pour la valeur 0
                 }
 
@@ -159,8 +160,7 @@ public  void dessinerCanvas()
                 // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
                 gc.fillText((valeur ? "1" : "0"), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
                  //le point de sorti vert ;
-                gc.setFill(Color.GREEN);
-                gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
+
 
             } else {
                 gc.setFill(Color.WHITE);
@@ -187,20 +187,9 @@ public  void dessinerCanvas()
             Color c =fils.get(l);
             gc.setStroke(c);
             gc.setLineWidth(3);
-            gc.strokeLine(l.getStartX(),l.getStartY(),l.getEndX(),l.getEndY());
+            gc.strokeLine(l.startX(),l.startY(),l.endX(),l.endY());
         }
-       /* //dessiner les fils avec couleurs
-        for (Fil f : controller.getFils()) {
-            Color couleur = determinerCouleur(f);
-            gc.setStroke(couleur);
-            gc.setLineWidth(3);
-            for (Composant source : f.getSource()) {
-                for (Composant destination : f.getDestination()) {
-                    gc.strokeLine(source.getX() + 95, source.getY() + 30, destination.getX() - 5, destination.getY() + 30);
-                }
-            }
-        }
-*/
+
     }
  // pour determiner la couleur du fil
     private Color determinerCouleur(Fil fil)
@@ -209,23 +198,19 @@ public  void dessinerCanvas()
         {
             return  Color.BLUE ;  // si la simulation est desactivée
         }
-        boolean signal = false;
-        if(controller.simulerCircuit())   // si le circuit est stable , ca renvoie true
+        else
         {
-            for(Composant source :fil.getSource())
+            if(controller.simulerCircuit())   // si le circuit est stable , ca renvoie true
             {
-                if(source.evaluer())
-                {
-                    signal=true;
-                    break;
-                }
+
+                return fil.getSignal() ? Color.LIGHTGREEN :Color.DARKGREEN ;
             }
-            return signal ? Color.LIGHTGREEN :Color.DARKGREEN ;
+
+            return Color.RED ;   // circuit non stable
         }
 
-        return Color.RED ;   // circuit non stable
     }
-  // gestion des clics souris  pour dessiner des lignes et deplacer les composants
+  // gestion des clics souris pour dessiner des lignes et deplacer les composants
     private void gererPressionSouris(double x, double y) {
         for (Composant c : controller.getComposants()) {
             // Vérifie si la souris est sur un point de connexion (avant de sélectionner le composant)
@@ -295,9 +280,8 @@ public  void dessinerCanvas()
     private void gererRelachementSouris(double x, double y) {
         if (surPoint ) {
             Composant cible = trouverComposantCible(x, y);  // pour finaliser la ligne
-            if (cible==null || composantSelect == null)
-                   return;
-            Fil f = new Fil(composantSelect.evaluer());  // on creer un fil
+            Fil f = new Fil();  // on creer un fil
+            f.setSignal(composantSelect.evaluer());
             f.ajouterSource(composantSelect);
             f.ajouterDestination(cible);
             controller.ajouterFil(f);
@@ -339,24 +323,11 @@ public  void dessinerCanvas()
         }
         return null;
     }
-// cette class permet de dessiner une ligne
-    private  static class LineData{
-        private  final double startX, startY, endX, endY;
 
-        public LineData(double startX, double startY, double endX, double endY) {
-            this.startX = startX;
-            this.startY = startY;
-            this.endX = endX;
-            this.endY = endY;
-        }
+    // cette class permet de dessiner une ligne
+        private record LineData(double startX, double startY, double endX, double endY) {
 
-        // Getters
-        public double getStartX() { return startX; }
-        public double getStartY() { return startY; }
-        public double getEndX() { return endX; }
-        public double getEndY() { return endY; }
-
-        }
+    }
 
 
     public static void main(String[] args) {

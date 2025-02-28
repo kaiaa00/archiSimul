@@ -73,12 +73,7 @@ public class Circuit {
 
 
 
-    /*public void simuler() {
-        for (int i = 0; i < filCount; i++) {
-            fils[i].propager();
-        }
-    }*/
-   
+
     public void afficher() {
         for (int i = 0; i < composants.size(); i++) {
             Composant composant = composants.get(i);

@@ -7,10 +7,10 @@ public class Fil {
     private boolean signal;
     
 
-    public Fil(boolean s) {
+    public Fil() {
         this.source = new ArrayList<>();
         this.destination = new ArrayList<>();
-        this.signal=s;
+
     }
     public void ajouterSource(Composant c){
         source.add(c);

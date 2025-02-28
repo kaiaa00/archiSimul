@@ -23,13 +23,13 @@ public class ControllerView {
         Composant composant  ;
         switch (nom) {
             case "ET":
-                composant = new PorteET("ET", 100, 100,new Fil(true),new Fil(true) );
+                composant = new PorteET("ET", 100, 100,new Fil(),new Fil() );
                 break;
             case "OU":
-                composant = new PorteOU("OU", 150, 100,new Fil(true),new Fil(false) );
+                composant = new PorteOU("OU", 150, 100,new Fil(),new Fil() );
                 break;
             case "NON":
-             composant=new PorteNON("NON", 500, 100,new Fil(false));
+             composant=new PorteNON("NON", 500, 100,new Fil());
                 break;
 
             default:
@@ -64,19 +64,14 @@ public class ControllerView {
     }
 
 
-
-    public ArrayList<Fil> getFils() {
-        return circuit.getFils();
-    }
-
     public boolean simulerCircuit() {
        return circuit.simuler();
     }
 
     public void resetCircuit() {
 
-        circuit.getFils().clear();
-        circuit.getComposants().clear();
+        circuit.getFils().removeLast();
+        circuit.getComposants().removeLast();
 
         vue.redrawCanvas();
     }
