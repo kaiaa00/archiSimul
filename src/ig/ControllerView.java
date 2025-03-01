@@ -40,8 +40,12 @@ public class ControllerView {
         vue.redrawCanvas();
     }
 
-
-
+public void  ajouterSortie()
+{
+    Composant s =new Sortie("Sortie" ,50,70,new Fil()) ;
+    circuit.ajouterComposant(s);
+    vue.redrawCanvas();
+}
     public  void ajouterConstant()
   {
       boolean nouvelleValeur= val;
@@ -64,8 +68,8 @@ public class ControllerView {
     }
 
 
-    public boolean simulerCircuit() {
-       return circuit.simuler();
+    public void simulerCircuit() {
+        circuit.simuler();
     }
 
     public void resetCircuit() {

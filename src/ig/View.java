@@ -36,6 +36,7 @@ public class View extends Application {
 
         //  les  Boutons
         Button ConstanteButton = StyledButton("CONSTANTE");
+        Button SortieButton=StyledButton("Sortie");
         Button EtButton = StyledButton("AND");
         Button OuButton = StyledButton("OR");
         Button NonButton = StyledButton("NOT");
@@ -43,7 +44,7 @@ public class View extends Application {
         Button ResetButton = StyledButton("RESET");
         Button helpButton = StyledButton("HELP");
 
-        HBox buttonBox = new HBox(15,ConstanteButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
+        HBox buttonBox = new HBox(15,ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
         buttonBox.setPadding(new Insets(15));
         buttonBox.setAlignment(Pos.CENTER);
         buttonBox.setStyle("-fx-background-color: #2C3E50;");
@@ -58,7 +59,7 @@ public class View extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        GestionnairesEvenements(ConstanteButton,EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        GestionnairesEvenements(ConstanteButton, SortieButton,EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         redrawCanvas();
     }
 
@@ -73,8 +74,11 @@ public class View extends Application {
     }
 // si un bouton composant a ete cliqué , on va creer directement une instance de ce composant
 
-    private void GestionnairesEvenements(Button ConstanteButton ,Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
-        ConstanteButton.setOnAction(e -> controller.ajouterConstant());
+    private void GestionnairesEvenements(Button ConstanteButton,Button SortieButton ,Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
+        ConstanteButton.setOnAction(e -> {
+            controller.ajouterConstant();
+            redrawCanvas();
+        });
 
         EtButton.setOnAction(e -> {
             controller.ajouterComposant("ET");
@@ -90,9 +94,13 @@ public class View extends Application {
             controller.ajouterComposant("NON");
             redrawCanvas();
         });
-
+        SortieButton.setOnAction(e->{
+            controller.ajouterSortie();
+            redrawCanvas();
+        });
         SimulateButton.setOnAction(e -> {
             simulateActive = !simulateActive;
+            controller.simulerCircuit();
             redrawCanvas();
 
         });
@@ -134,41 +142,65 @@ public  void dessinerCanvas()
             if (c instanceof Constante) {
                 // Récupérer la valeur de la constante
                 QuBool valeur = c.evaluer();
+                // Définir la couleur du carré en fonction de la valeur
+                Color couleurValeur = (valeur == QuBool.TRUE) ? Color.LIGHTGREEN : Color.DARKGREEN;
 
-                // Changer la couleur du texte en blanc
+                // Dessiner le carré rempli avec la couleur correspondante
+                gc.setFill(couleurValeur);
+                gc.fillRect(c.getX(), c.getY(), 20, 20);  // Remplir le carré
 
-                //le point de sorti vert ;
-
-                // Choisir la couleur de fond en fonction de la valeur
-                if (valeur == QuBool.TRUE) {
-                    gc.setFill(Color.LIGHTGREEN);
-                    gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
-                    gc.setFill(Color.LIGHTGREEN); // Vert clair pour la valeur 1
-                    gc.setFill(Color.WHITE);  // Couleur du texte en blanc
-                    gc.setFont(new Font("Arial", 15));  // Taille de police pour le texte
-
-                    // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
-                    gc.fillText(( "1" ), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
-                } else  {
-                    gc.setFill(Color.DARKGREEN);
-                    gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
-                    gc.setFill(Color.DARKGREEN);  // Vert foncé pour la valeur 0
-                    gc.setFill(Color.WHITE);  // Couleur du texte en blanc
-                    gc.setFont(new Font("Arial", 15));  // Taille de police pour le texte
-
-                    // Afficher la valeur à l'intérieur du carré (centrée dans le carré)
-                    gc.fillText(("0"), c.getX() + 4, c.getY() + 16);  // Centrer le texte dans le carré
-                }
-
-                // Dessiner un carré autour de la constante avec un côté de 10
+                // Dessiner le contour du carré en noir
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
+                gc.strokeRect(c.getX(), c.getY(), 20, 20);
 
-                gc.fillOval(c.getX() + 8, c.getY() + 3, 1, 1);
-                gc.fillRect(c.getX(), c.getY(), 20, 20);  // Remplir le carré avec la couleur de fond
+                // Dessiner l'ovale de l'état
+                gc.setFill(couleurValeur);
+                gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
 
+                // Dessiner le texte au centre du carré
+                gc.setFill(Color.WHITE);  // Couleur du texte en blanc
+                gc.setFont(new Font("Arial", 15));
+                gc.fillText((valeur == QuBool.TRUE) ? "1" : "0", c.getX() + 7, c.getY() + 16);
+            }
+            else if(c instanceof Sortie)
+            {
+                QuBool val = c.evaluer();
+                Color C ;
+                if (val == QuBool.TRUE)
+                      C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
 
-            } else {
+                gc.setFill(C); // Couleur de remplissage
+                gc.fillOval(c.getX() +5, c.getY()+5, 15, 15);
+
+                gc.setStroke(Color.BLACK); // Couleur du contour
+                gc.setLineWidth(3);
+                gc.strokeOval(c.getX(), c.getY(),25, 25 );
+
+                String texte = "";
+                if (C == Color.BLUE) {
+                    texte = "X";
+                } else if (C == Color.RED) {
+                    texte = "E";
+                } else if (C == Color.LIGHTGREEN) {
+                    texte = "1";
+                } else {
+                    texte = "0";
+                }
+
+                // Dessiner le texte au centre du cercle
+                gc.setFill(Color.WHITE); // Texte en blanc pour un bon contraste
+                gc.setFont(new Font("Arial", 15)); // Taille du texte
+                gc.fillText(texte, c.getX() + 10, c.getY() + 20); // Centrage approximatif
+            }
+
+            else {
                 gc.setFill(Color.WHITE);
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
@@ -199,15 +231,17 @@ public  void dessinerCanvas()
     }
  // pour determiner la couleur du fil
     private Color determinerCouleur(Fil fil)
+    {   if(simulateActive)
     {
-        if (fil.getSignal()==QuBool.NOTHING)
-            return Color.BLUE;
         if (fil.getSignal()==QuBool.FALSE)
             return Color.DARKGREEN;
         if (fil.getSignal()==QuBool.TRUE)
             return Color.LIGHTGREEN;
+        if (fil.getSignal()==QuBool.ERROR)
+            return Color.RED;
+    }
 
-        return Color.RED;
+    return Color.BLUE;
     }
   // gestion des clics souris pour dessiner des lignes et deplacer les composants
     private void gererPressionSouris(double x, double y) {
