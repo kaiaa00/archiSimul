@@ -1,6 +1,6 @@
 private static final int MAX_ITERATIONS=100;
 
-    public boolean simuler() {
+    public void simuler() {
         boolean b;
         int i=0; //nb d'itérations
 
@@ -25,14 +25,15 @@ private static final int MAX_ITERATIONS=100;
                             valeurmax=QuBool.ERROR; //error emporte dans le sup avec n'importe quel QuBool nothing<0<err et nothing<1<err
                             break;
                         }
-                        else if(vs==QuBool.TRUE && valeurmax!=Qubool.FALSE){  //ensuite true emporte le sup s'il n'est pas comparé à false
+                        else if(vs==QuBool.TRUE && valeurmax!=QuBool.FALSE){  //ensuite true emporte le sup s'il n'est pas comparé à false
                             valeurmax=QuBool.TRUE;
                         }
-                        else if(vs==QuBool.FALSE && valeurmax!=Qubool.TRUE){ // ensuite false emporte le sup s'il n'est pas comparé à true
+                        else if(vs==QuBool.FALSE && valeurmax!=QuBool.TRUE){ // ensuite false emporte le sup s'il n'est pas comparé à true
                             valeurmax=QuBool.FALSE;
                         }
                         else if(valeurmax!=QuBool.NOTHING){
                             valeurmax=QuBool.ERROR;//true_false donne une erreur
+                            break;
                         }
                         //sinon valeurmax=nothing
                      }
