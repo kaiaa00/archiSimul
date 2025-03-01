@@ -56,7 +56,7 @@ public class PorteET extends Composant {
         if (a==QuBool.ERROR || b==QuBool.ERROR){
             return QuBool.ERROR;
         }
-        if(b==QuBool.FALSE){
+        if(b==QuBool.FALSE || a==QuBool.FALSE ){
             return QuBool.FALSE;
         }
         if(a==QuBool.NOTHING || b==QuBool.NOTHING){
