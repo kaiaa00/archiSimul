@@ -52,11 +52,11 @@ public class PorteNON extends Composant {
         if (a==QuBool.ERROR || a==QuBool.NOTHING){
             return QuBool.ERROR;
         }
-        if (a==QuBool.TRUE){
-            return QuBool.FALSE;
+        if (a==QuBool.FALSE){
+            return QuBool.TRUE;
         }
         else{
-            return QuBool.TRUE;
+            return QuBool.FALSE;
         }
 
     }
