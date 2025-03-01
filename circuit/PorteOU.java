@@ -52,17 +52,14 @@ public class PorteOU extends Composant {
     public QuBool evaluer() {
         QuBool a=entree1.getSignal();
         QuBool b=entree2.getSignal();
-        if(a==QuBool.ERROR && b==QuBool.ERROR){
+        if(a==QuBool.ERROR || b==QuBool.ERROR){
+            return QuBool.ERROR;
+        }
+        if (a==QuBool.FALSE && b==QuBool.NOTHING){
             return QuBool.ERROR;
         }
         if(a==QuBool.TRUE || b==QuBool.TRUE){
             return QuBool.TRUE;
-        }
-        if (a==QuBool.NOTHING){
-            return b;
-        }
-        if (b==QuBool.NOTHING){
-            return a;
         }
         else{
             return QuBool.FALSE;
