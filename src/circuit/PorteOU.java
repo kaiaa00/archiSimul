@@ -40,6 +40,22 @@ public class PorteOU extends Composant {
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
+    public void setEntree1(Fil f1)
+    {
+        this.entree1=f1;
+
+    }
+    public void setEntree2(Fil f2)
+    {
+        this.entree2=f2;
+    }
+    public Fil getEntree1() {
+        return this.entree1;
+    }
+
+    public Fil getEntree2() {
+        return this.entree2;
+    }
     /**
      * Retourne l'état logique de la porte OU.
      * Une porte OU retourne true si au moins une des deux entrées est true.

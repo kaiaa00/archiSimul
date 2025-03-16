@@ -63,10 +63,12 @@ public class Circuit {
                         valeurmax=QuBool.ERROR;//true_false donne une erreur
                     }
                     //sinon valeurmax=nothing
+
                 }
                 //Comparer la valeur v de f au sup v' de tous les valeurs de sorties possibles
                 if(v!=valeurmax){
                     f.setSignal(valeurmax);
+
                     b=false; //le circuit n'est pour le moment pas stable
                 }
             }

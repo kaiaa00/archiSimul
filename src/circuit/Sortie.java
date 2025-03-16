@@ -14,6 +14,10 @@ public class Sortie extends Composant {
         
     }
 
+    public void setEntree(Fil entree) {
+        this.entree = entree;
+    }
+
     @Override
     public QuBool evaluer() {
         return entree.getSignal();

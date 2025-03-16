@@ -1,8 +1,6 @@
 package ig;
 
 import circuit.*;
-
-
 import java.util.ArrayList;
 
 
@@ -21,15 +19,17 @@ public class ControllerView {
 
     public void ajouterComposant(String nom) {
         Composant composant  ;
+        Fil f1 =new Fil();
+        Fil f2 =new Fil();
         switch (nom) {
             case "ET":
-                composant = new PorteET("ET", 100, 100,new Fil(),new Fil() );
+                composant = new PorteET("ET", 100, 100,f1,f2);
                 break;
             case "OU":
-                composant = new PorteOU("OU", 150, 100,new Fil(),new Fil() );
+                composant = new PorteOU("OU", 150, 100,f1,f2 );
                 break;
             case "NON":
-             composant=new PorteNON("NON", 500, 100,new Fil());
+             composant=new PorteNON("NON", 500, 100,f1);
                 break;
 
             default:
@@ -42,7 +42,8 @@ public class ControllerView {
 
 public void  ajouterSortie()
 {
-    Composant s =new Sortie("Sortie" ,50,70,new Fil()) ;
+    Fil f2 =new Fil();
+    Composant s =new Sortie("Sortie" ,50,70,f2) ;
     circuit.ajouterComposant(s);
     vue.redrawCanvas();
 }
@@ -58,7 +59,7 @@ public void  ajouterSortie()
     public void ajouterFil(Fil f ) {
 
         circuit.ajouterFil(f);
-      
+
         vue.redrawCanvas();
     }
 
@@ -67,15 +68,18 @@ public void  ajouterSortie()
         return circuit.getComposants();
     }
 
-
+public  ArrayList<Fil> getfils()
+{
+    return  circuit.getFils();
+}
     public void simulerCircuit() {
         circuit.simuler();
     }
 
     public void resetCircuit() {
 
-        circuit.getFils().removeLast();
-        circuit.getComposants().removeLast();
+        circuit.getFils().clear();
+        circuit.getComposants().clear();
 
         vue.redrawCanvas();
     }

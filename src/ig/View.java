@@ -100,7 +100,6 @@ public class View extends Application {
         });
         SimulateButton.setOnAction(e -> {
             simulateActive = !simulateActive;
-            controller.simulerCircuit();
             redrawCanvas();
 
         });
@@ -219,6 +218,7 @@ public  void dessinerCanvas()
             }
 
         }
+
  // afficher les lignes stocker dans le map
         for (LineData l : fils.keySet())
         {
@@ -230,28 +230,34 @@ public  void dessinerCanvas()
 
     }
  // pour determiner la couleur du fil
-    private Color determinerCouleur(Fil fil)
-    {   if(simulateActive)
-    {
-        if (fil.getSignal()==QuBool.FALSE)
-            return Color.DARKGREEN;
-        if (fil.getSignal()==QuBool.TRUE)
-            return Color.LIGHTGREEN;
-        if (fil.getSignal()==QuBool.ERROR)
-            return Color.RED;
-    }
+ private Color determinerCouleur(Fil fil) {
 
-    return Color.BLUE;
-    }
+        if (simulateActive) {
+            controller.simulerCircuit();
+            for (Fil f : controller.getfils()) {
+                  if(f.equals(fil)) {
+                      System.out.println(fil.getSignal());
+                      return switch (fil.getSignal()) {
+                          case FALSE -> Color.DARKGREEN;
+                          case TRUE -> Color.LIGHTGREEN;
+                          case ERROR -> Color.RED;
+                          default -> Color.BLUE;
+                      };
+                  }
+            }
+
+     }
+     return Color.BLUE;
+ }
   // gestion des clics souris pour dessiner des lignes et deplacer les composants
     private void gererPressionSouris(double x, double y) {
         for (Composant c : controller.getComposants()) {
             // Vérifie si la souris est sur un point de connexion (avant de sélectionner le composant)
-            if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30) || // Point de sortie
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 30) ||  // Entrée unique pour NOT
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 45) ||  // Entrée 1 pour AND/OR
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 15) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6)            //sortie de la constante
+            if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30,5) || // Point de sortie
+                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 30,5) ||  // Entrée unique pour NOT
+                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 45,5) ||  // Entrée 1 pour AND/OR
+                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 15,5) ||   // Entrée 2 pour AND/OR
+                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6,5)            //sortie de la constante
             )
             {
 
@@ -310,53 +316,101 @@ public  void dessinerCanvas()
 
         }
         // gerer le rechalement de la souris
-    private void gererRelachementSouris(double x, double y) {
-        if (surPoint ) {
-            Composant cible = trouverComposantCible(x, y);  // pour finaliser la ligne
-            Fil f = new Fil();  // on creer un fil
-            f.setSignal(composantSelect.evaluer());
-            f.ajouterSource(composantSelect);
-            f.ajouterDestination(cible);
-            controller.ajouterFil(f);
-            fils.put(new LineData(posX, posY,x,y) , determinerCouleur(f));  // on ajoute les coordonnée du fil avec sa couleur dans le map
+        private void gererRelachementSouris(double x, double y) {
+            if (surPoint) {
+                Composant cible = trouverComposantCible(x, y);  // Trouver le composant cible
+                Fil fil=new Fil();
+                    if (cible != null) {
+                        if (cible instanceof PorteET et) {
+                            if ( et.getEntree1().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty()){
+                                fil = ((PorteET) cible).getEntree1();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
+                            else if ( et.getEntree2().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty())
+                            {   fil = ((PorteET) cible).getEntree2();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                               fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
+                        } else if (cible instanceof PorteOU ou) {
+                            if ( ou.getEntree1().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
+                                fil = ((PorteOU) cible).getEntree1();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
+                            else if ( ou.getEntree2().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty())
+                            {   fil = ((PorteOU) cible).getEntree2();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                               fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
+                        } else if (cible instanceof PorteNON non) {
+                            if (non.getEntree().getSource().isEmpty() && non.getEntree().getDestination().isEmpty()){
+                                fil = ((PorteNON) cible).getEntree();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
 
+                        }
+
+
+                    }
+                   else {
+                        fil.ajouterSource(composantSelect);
+                        controller.ajouterFil(fil);
+                        fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                    }
+
+            }
             // Nettoyage du fil temporaire
             posX = -1;
             posY = -1;
+
+
+            // Désélectionner le composant sélectionné et le point de connexion cliqué
+            composantSelect = null;
+            surPoint = false;
+            redrawCanvas(); // Toujours redessiner après le relâchement
         }
 
-// on deselectionne le composant  selectionné et le point de connexion cliqué
-        composantSelect = null;
-        surPoint = false;
-        redrawCanvas(); //  Toujours redessiner après le relâchement
-    }
     // pour verifier si la souris est sur un point
-    private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY)
+    private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY,double rayon)
     {
-        double rayon =5;
+
         return (mouseX >= pointX - rayon && mouseX <= pointX + rayon&&
                 mouseY >= pointY - rayon && mouseY <= pointY + rayon);
     }
 
-// pour trouver un composant cible
+    // pour trouver un composant cible
     private Composant trouverComposantCible(double mouseX, double mouseY) {
+        double rayon = 10; // Tolérance pour cliquer sur un point de connexion
+
         for (Composant c : controller.getComposants()) {
+            // Vérifier chaque point de connexion possible
             if (c instanceof Constante) {
-                if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6))
+                if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6, rayon)) {
                     return c;
-            }
-            else {
-                if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30) ||  // Point de sortie
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30) ||   // Entrée unique (NOT)
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45) ||   // Entrée 1 (AND/OR)
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15)) {   // Entrée 2 (AND/OR)
+                }
+            } else {
+                if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon) || // Sortie
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||  // Entrée unique (NOT)
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||  // Entrée 1 (AND/OR)
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15, rayon)) {  // Entrée 2 (AND/OR)
                     return c;
                 }
             }
         }
         return null;
     }
-
     // cette class permet de dessiner une ligne
         private record LineData(double startX, double startY, double endX, double endY) {
 

@@ -49,5 +49,7 @@ public class Fil {
                        "] vers [" + (destinations.isEmpty() ? "Aucune destination" : destinations) + 
                        "] son Signal: " + getSignal());
     }
+
+
 }
 
