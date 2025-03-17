@@ -10,13 +10,11 @@ import javafx.stage.FileChooser;
 
 public class serializercirc {
     public void sauvegardercircuit(Stage fenetreprincipale){
-//un fichier Jfilechoose a été crée pour permettre a l'utilisateur de sauvegarder son fichier a l'endoit voulu//
+//un fichier filechoose a été crée pour permettre a l'utilisateur de sauvegarder son fichier a l'endoit voulu//
     FileChooser fichchoix = new FileChooser();
     fichchoix.setTitle("sauvegarde du fichier");
     //le show permet d'afficher la boite de sauvegarde en attendant la selection du user//
 
-    //**int userselect =fichchoix.showSaveDialog(null);
-    // **if(userselect == JFileChooser.APPROVED_OPTION){
         //récupère le ficher après que le user ait cliqué sur save//
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Fichiers Circuit", "*.circ"));
         //definition de k'extention de fichier par défault
