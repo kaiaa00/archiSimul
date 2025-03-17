@@ -23,7 +23,7 @@ public class View extends Application {
     private Composant composantSelect = null;  // le composant qui a ete cliqué
     private double offsetX, offsetY; // pour le deplacement des composants sur canvas
     private boolean surPoint=false;  // le point de connexion qui a ete cliqué
-     Map<LineData ,Color> fils =new HashMap<>(); // pour recuperer les coordonnees de la ligne qui est entrain d'etre tracée ainsi que sa couleur
+    Map<LineData ,Color> fils =new HashMap<>(); // pour recuperer les coordonnees de la ligne qui est entrain d'etre tracée ainsi que sa couleur
 
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
@@ -164,7 +164,7 @@ public  void dessinerCanvas()
             }
             else if(c instanceof Sortie)
             {
-                QuBool val = c.evaluer();
+                QuBool val = ((Sortie) c).getEntree().getSignal();
                 Color C ;
                 if (val == QuBool.TRUE)
                       C=Color.LIGHTGREEN;
@@ -175,12 +175,13 @@ public  void dessinerCanvas()
                 else
                     C=Color.RED ;
 
-                gc.setFill(C); // Couleur de remplissage
-                gc.fillOval(c.getX() +5, c.getY()+5, 15, 15);
-
                 gc.setStroke(Color.BLACK); // Couleur du contour
                 gc.setLineWidth(3);
                 gc.strokeOval(c.getX(), c.getY(),25, 25 );
+
+                gc.setFill(C); // Couleur de remplissage
+                gc.fillOval(c.getX() +5, c.getY()+5, 15, 15);
+                gc.fillOval(c.getX()-5,c.getY()+7,10,10);
 
                 String texte = "";
                 if (C == Color.BLUE) {
@@ -232,11 +233,11 @@ public  void dessinerCanvas()
  // pour determiner la couleur du fil
  private Color determinerCouleur(Fil fil) {
 
-        if (simulateActive) {
-            controller.simulerCircuit();
+       if (simulateActive) {
+         controller.simulerCircuit();
             for (Fil f : controller.getfils()) {
                   if(f.equals(fil)) {
-                      System.out.println(fil.getSignal());
+                    System.out.println(fil.getSignal());
                       return switch (fil.getSignal()) {
                           case FALSE -> Color.DARKGREEN;
                           case TRUE -> Color.LIGHTGREEN;
@@ -246,7 +247,7 @@ public  void dessinerCanvas()
                   }
             }
 
-     }
+    }
      return Color.BLUE;
  }
   // gestion des clics souris pour dessiner des lignes et deplacer les composants
@@ -362,7 +363,17 @@ public  void dessinerCanvas()
 
                         }
 
-
+                        else if (cible instanceof Sortie sortie)
+                        {
+                            if (sortie.getEntree().getSource().isEmpty() && sortie.getEntree().getDestination().isEmpty())
+                            {
+                                fil=((Sortie)cible).getEntree();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                            }
+                        }
                     }
                    else {
                         fil.ajouterSource(composantSelect);

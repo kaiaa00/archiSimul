@@ -37,11 +37,7 @@ public class PorteNON extends Composant {
         }
         this.entree = entree;
     }
-    public void setEntree(Fil f1)
-    {
-        this.entree=f1;
 
-    }
     public  Fil getEntree()
     {
         return this.entree;

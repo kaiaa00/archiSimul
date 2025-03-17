@@ -50,15 +50,6 @@ public class PorteET extends Composant {
         return this.entree2;
     }
 
-    public void setEntree1(Fil f1)
-    {
-        this.entree1=f1;
-
-    }
-    public void setEntree2(Fil f2)
-    {
-        this.entree2=f2;
-    }
     /**
      * Retourne l'état logique de la porte ET.
      * Une porte ET retourne true si et seulement si ses deux entrées sont true.

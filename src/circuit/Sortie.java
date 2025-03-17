@@ -18,6 +18,12 @@ public class Sortie extends Composant {
         this.entree = entree;
     }
 
+    public Fil getEntree()
+    {
+        return  this.entree;
+    }
+
+
     @Override
     public QuBool evaluer() {
         return entree.getSignal();
