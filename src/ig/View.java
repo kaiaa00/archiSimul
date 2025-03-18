@@ -3,6 +3,7 @@ package ig;
 import circuit.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
+import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -12,9 +13,11 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import java.util.HashMap;
-import java.util.Map;
+import javafx.util.Pair;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 public class View extends Application {
     private ControllerView  controller;
     private Canvas canvas;
@@ -23,7 +26,6 @@ public class View extends Application {
     private Composant composantSelect = null;  // le composant qui a ete cliqué
     private double offsetX, offsetY; // pour le deplacement des composants sur canvas
     private boolean surPoint=false;  // le point de connexion qui a ete cliqué
-    Map<LineData ,Color> fils =new HashMap<>(); // pour recuperer les coordonnees de la ligne qui est entrain d'etre tracée ainsi que sa couleur
 
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
@@ -99,6 +101,7 @@ public class View extends Application {
             redrawCanvas();
         });
         SimulateButton.setOnAction(e -> {
+            controller.simulerCircuit();
             simulateActive = !simulateActive;
             redrawCanvas();
 
@@ -106,7 +109,6 @@ public class View extends Application {
 
         ResetButton.setOnAction(e -> {
             controller.resetCircuit();
-            fils.clear();
             redrawCanvas();
         });
       // la gestion  de  la souris
@@ -164,7 +166,7 @@ public  void dessinerCanvas()
             }
             else if(c instanceof Sortie)
             {
-                QuBool val = ((Sortie) c).getEntree().getSignal();
+                QuBool val = c.evaluer();
                 Color C ;
                 if (val == QuBool.TRUE)
                       C=Color.LIGHTGREEN;
@@ -180,7 +182,7 @@ public  void dessinerCanvas()
                 gc.strokeOval(c.getX(), c.getY(),25, 25 );
 
                 gc.setFill(C); // Couleur de remplissage
-                gc.fillOval(c.getX() +5, c.getY()+5, 15, 15);
+                gc.fillOval(c.getX()+5, c.getY()+5, 15, 15);
                 gc.fillOval(c.getX()-5,c.getY()+7,10,10);
 
                 String texte = "";
@@ -199,34 +201,145 @@ public  void dessinerCanvas()
                 gc.setFont(new Font("Arial", 15)); // Taille du texte
                 gc.fillText(texte, c.getX() + 10, c.getY() + 20); // Centrage approximatif
             }
+            else if (c instanceof PorteOU)
+            {
 
-            else {
-                gc.setFill(Color.WHITE);
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
-                gc.strokeRect(c.getX(), c.getY(), 100, 70);
+                gc.strokeRoundRect(c.getX(),c.getY(),100,70,10,40);
 
-                // les points de connexion
-                gc.setFill(Color.RED);
+                QuBool val = c.evaluer();
+                Color C ;
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
                 gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
-                gc.setFill(Color.BLUE);
-                if (c.getNom().equals("NON")) {
-                    gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
-                } else {
-                    gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
-                    gc.fillOval(c.getX() - 5, c.getY() + 15, 10, 10);
-                }
+
+                val=((PorteOU) c).getEntree1().getSignal();
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
+
+                val=((PorteOU) c).getEntree2().getSignal();
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+            }
+
+            else if (c instanceof PorteET et)
+            {
+
+                gc.setStroke(Color.BLACK);
+                gc.setLineWidth(3);
+                gc.strokeRoundRect(c.getX(),c.getY(),100,70,40,40);
+
+                QuBool val = c.evaluer();
+                Color C ;
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+
+                val=((PorteET) c).getEntree1().getSignal();
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
+
+                val=((PorteET) c).getEntree2().getSignal();
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+            }
+
+            else  if (c instanceof PorteNON){
+
+                gc.setStroke(Color.BLACK);
+                gc.setLineWidth(3);
+                gc.strokeRoundRect(c.getX(),c.getY(),100,70,50,50);
+
+                QuBool val = c.evaluer();
+                Color C ;
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+
+                val=((PorteNON) c).getEntree().getSignal();
+                if (val == QuBool.TRUE)
+                    C=Color.LIGHTGREEN;
+                else  if (val == QuBool.FALSE)
+                    C=Color.DARKGREEN;
+                else  if (val == QuBool.NOTHING)
+                    C = Color.BLUE;
+                else
+                    C=Color.RED ;
+                gc.setFill(C);
+                gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
+
             }
 
         }
 
- // afficher les lignes stocker dans le map
-        for (LineData l : fils.keySet())
+      //Dessiner les fils
+        for (Fil  fil : controller.getfils())
         {
-            Color c =fils.get(l);
-            gc.setStroke(c);
+            Color couleur =determinerCouleur(fil);
+            gc.setStroke(couleur);
             gc.setLineWidth(3);
-            gc.strokeLine(l.startX(),l.startY(),l.endX(),l.endY());
+
+            //trouver les points de connexion actuels
+            Point2D sourcePoint =trouverPointSortie(fil.getSource());
+            Point2D destPoint = trouverPointEntree(fil.getDestination());
+            if (sourcePoint != null && destPoint != null) {
+                gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
+                        destPoint.getX(), destPoint.getY());
+            }
         }
 
     }
@@ -237,7 +350,6 @@ public  void dessinerCanvas()
          controller.simulerCircuit();
             for (Fil f : controller.getfils()) {
                   if(f.equals(fil)) {
-                    System.out.println(fil.getSignal());
                       return switch (fil.getSignal()) {
                           case FALSE -> Color.DARKGREEN;
                           case TRUE -> Color.LIGHTGREEN;
@@ -258,8 +370,10 @@ public  void dessinerCanvas()
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 30,5) ||  // Entrée unique pour NOT
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 45,5) ||  // Entrée 1 pour AND/OR
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 15,5) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6,5)            //sortie de la constante
+                    estSurLePoint(x,y,c.getX()+15 ,c.getY()+6,5) ||          //sortie de la constante
+                    estSurLePoint(x,y,c.getX()-5,c.getY()+7,5)
             )
+
             {
 
                 composantSelect = c;
@@ -328,14 +442,14 @@ public  void dessinerCanvas()
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                             }
                             else if ( et.getEntree2().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty())
                             {   fil = ((PorteET) cible).getEntree2();
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                               fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+                              ;
                             }
                         } else if (cible instanceof PorteOU ou) {
                             if ( ou.getEntree1().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
@@ -343,14 +457,14 @@ public  void dessinerCanvas()
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                             }
                             else if ( ou.getEntree2().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty())
                             {   fil = ((PorteOU) cible).getEntree2();
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                               fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                             }
                         } else if (cible instanceof PorteNON non) {
                             if (non.getEntree().getSource().isEmpty() && non.getEntree().getDestination().isEmpty()){
@@ -358,7 +472,7 @@ public  void dessinerCanvas()
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                             }
 
                         }
@@ -371,14 +485,14 @@ public  void dessinerCanvas()
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                                fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                             }
                         }
                     }
                    else {
                         fil.ajouterSource(composantSelect);
                         controller.ajouterFil(fil);
-                        fils.put(new LineData(posX, posY, x, y), determinerCouleur(fil));
+
                     }
 
             }
@@ -394,11 +508,10 @@ public  void dessinerCanvas()
         }
 
     // pour verifier si la souris est sur un point
-    private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY,double rayon)
-    {
+    private  boolean estSurLePoint(double mouseX ,double mouseY,double pointX,double pointY,double rayon) {
 
-        return (mouseX >= pointX - rayon && mouseX <= pointX + rayon&&
-                mouseY >= pointY - rayon && mouseY <= pointY + rayon);
+        return Math.abs(mouseX - pointX) <= rayon && Math.abs(mouseY - pointY) <= rayon;
+
     }
 
     // pour trouver un composant cible
@@ -415,21 +528,48 @@ public  void dessinerCanvas()
                 if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon) || // Sortie
                         estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||  // Entrée unique (NOT)
                         estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||  // Entrée 1 (AND/OR)
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15, rayon)) {  // Entrée 2 (AND/OR)
+                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15, rayon)||
+                        estSurLePoint(mouseX,mouseY,c.getX()-5,c.getY()+7,rayon)) {  // Entrée 2 (AND/OR)
                     return c;
                 }
             }
         }
         return null;
     }
-    // cette class permet de dessiner une ligne
-        private record LineData(double startX, double startY, double endX, double endY) {
-
+    private Point2D trouverPointSortie(List<Composant> sources) {
+        if (!sources.isEmpty()) {
+            Composant src = sources.get(0);
+            if (src instanceof PorteET || src instanceof PorteOU) {
+                return new Point2D(src.getX() + 95, src.getY() + 30);
+            } else if (src instanceof PorteNON) {
+                return new Point2D(src.getX() + 95, src.getY() + 30);
+            } else if (src instanceof Constante) {
+                return new Point2D(src.getX() + 20, src.getY() + 10);
+            }
+        }
+        return null;
     }
 
-
+    private Point2D trouverPointEntree(List<Composant> destinations) {
+        if (!destinations.isEmpty()) {
+            Composant dest = destinations.get(0);
+            if (dest instanceof PorteET || dest instanceof PorteOU) {
+                // Logique pour choisir entre entree1/entree2 si nécessaire
+                return new Point2D(dest.getX() - 5, dest.getY() + 30);
+            } else if (dest instanceof PorteNON) {
+                return new Point2D(dest.getX() - 5, dest.getY() + 30);
+            }
+            else if (dest instanceof Sortie)
+            {
+                return new Point2D(dest.getX()-5,dest.getY()+7);
+            }
+        }
+        return null;
+    }
     public static void main(String[] args) {
         launch(args);
     }
+
+
 }
 
