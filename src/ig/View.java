@@ -26,6 +26,7 @@ public class View extends Application {
     private Composant composantSelect = null;  // le composant qui a ete cliqué
     private double offsetX, offsetY; // pour le deplacement des composants sur canvas
     private boolean surPoint=false;  // le point de connexion qui a ete cliqué
+   private boolean entree1=false;
 
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
@@ -540,9 +541,9 @@ public  void dessinerCanvas()
         if (!sources.isEmpty()) {
             Composant src = sources.get(0);
             if (src instanceof PorteET || src instanceof PorteOU) {
-                return new Point2D(src.getX() + 95, src.getY() + 30);
+                return new Point2D(src.getX() + 100, src.getY() + 35);
             } else if (src instanceof PorteNON) {
-                return new Point2D(src.getX() + 95, src.getY() + 30);
+                return new Point2D(src.getX() + 100, src.getY() + 35);
             } else if (src instanceof Constante) {
                 return new Point2D(src.getX() + 20, src.getY() + 10);
             }
@@ -554,14 +555,19 @@ public  void dessinerCanvas()
         if (!destinations.isEmpty()) {
             Composant dest = destinations.get(0);
             if (dest instanceof PorteET || dest instanceof PorteOU) {
-                // Logique pour choisir entre entree1/entree2 si nécessaire
-                return new Point2D(dest.getX() - 5, dest.getY() + 30);
+                if(entree1)
+
+                    return new Point2D(dest.getX() - 5, dest.getY() + 15);
+                else {
+                    entree1=true;
+                    return new Point2D(dest.getX() - 5, dest.getY() + 40);
+                }
             } else if (dest instanceof PorteNON) {
-                return new Point2D(dest.getX() - 5, dest.getY() + 30);
+                return new Point2D(dest.getX() - 5, dest.getY() + 35);
             }
             else if (dest instanceof Sortie)
             {
-                return new Point2D(dest.getX()-5,dest.getY()+7);
+                return new Point2D(dest.getX()-5,dest.getY()+10);
             }
         }
         return null;
