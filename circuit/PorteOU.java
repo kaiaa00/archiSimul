@@ -58,19 +58,12 @@ public class PorteOU extends Composant {
         if(a==QuBool.TRUE || b==QuBool.TRUE){
             return QuBool.TRUE;
         }
-        if (a==QuBool.FALSE && b==QuBool.NOTHING){
-            return QuBool.ERROR;
-        }
-        if (a==QuBool.NOTHING && b==QuBool.FALSE){
-            return QuBool.ERROR;
-        }
         if (a==QuBool.NOTHING && b==QuBool.NOTHING){
-            return QuBool.ERROR;
+            return QuBool.NOTHING;
         }
         else{
             return QuBool.FALSE;
         }
-
 
     }
 }
