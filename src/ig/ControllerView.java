@@ -1,6 +1,9 @@
 package ig;
 
 import circuit.*;
+import javafx.scene.paint.Color;
+
+
 import java.util.ArrayList;
 
 
@@ -37,7 +40,7 @@ public class ControllerView {
         }
         circuit.ajouterComposant(composant);
 
-        vue.redrawCanvas();
+        vue.redessinerCanvas();
     }
 
 public void  ajouterSortie()
@@ -45,7 +48,7 @@ public void  ajouterSortie()
     Fil f2 =new Fil();
     Composant s =new Sortie("Sortie" ,50,70,f2) ;
     circuit.ajouterComposant(s);
-    vue.redrawCanvas();
+    vue.redessinerCanvas();
 }
     public  void ajouterConstant()
   {
@@ -54,13 +57,13 @@ public void  ajouterSortie()
       Composant constante =new Constante("CONSTANTE", 20,20,nouvelleValeur);
       circuit.ajouterComposant(constante);
 
-      vue.redrawCanvas();
+      vue.redessinerCanvas();
   }
     public void ajouterFil(Fil f ) {
 
         circuit.ajouterFil(f);
 
-        vue.redrawCanvas();
+        vue.redessinerCanvas();
     }
 
 
@@ -68,7 +71,7 @@ public void  ajouterSortie()
         return circuit.getComposants();
     }
 
-public  ArrayList<Fil> getfils()
+public  ArrayList<Fil> getFils()
 {
     return  circuit.getFils();
 }
@@ -80,9 +83,32 @@ public  ArrayList<Fil> getfils()
 
         circuit.getFils().clear();
         circuit.getComposants().clear();
-
-        vue.redrawCanvas();
+        vue.redessinerCanvas();
     }
-
+    public void deleteComposant()
+    {
+        circuit.getFils().removeLast();
+    }
+    public void deleteFil()
+    {
+        circuit.getFils().removeLast();
+    }
+    public  Color getCouleurComp(Composant c)
+    {
+        return switch (c.evaluer()) {
+            case FALSE -> Color.DARKGREEN;
+            case TRUE -> Color.LIGHTGREEN;
+            case ERROR -> Color.RED;
+            default -> Color.BLUE;
+        };
+    }
+    public Color getCouleur(Fil fil) {
+        return switch (fil.getSignal()) {
+                    case FALSE -> Color.DARKGREEN;
+                    case TRUE -> Color.LIGHTGREEN;
+                    case ERROR -> Color.RED;
+                    default -> Color.BLUE;
+                };
+            }
 
 }
