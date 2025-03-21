@@ -18,7 +18,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.util.List;
-
+/*  j'ai toujours le probleme des fils (PorteET/PorteNON)
+* et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
 public class View extends Application {
     private ControllerView controller;
     private Canvas canvas;
