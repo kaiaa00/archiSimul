@@ -14,7 +14,7 @@ public class Constante extends Composant {
 
     private boolean valeur_user;
     private QuBool valeur;
-
+   private  Fil sortie ;
 
     /**
      * Initialise une nouvelle constante avec les caractéristiques spécifiées.
@@ -30,7 +30,7 @@ public class Constante extends Composant {
      * @ensures getX() == x;
      * @ensures getY() == y;
     */
-    public Constante(String nom, double x, double y, boolean val_user) {
+    public Constante(String nom, double x, double y, boolean val_user,Fil sortie) {
         super(nom, x, y);
         this.valeur_user=val_user;
         if (valeur_user){
@@ -39,9 +39,12 @@ public class Constante extends Composant {
         else{
             this.valeur=QuBool.FALSE;
         }
-
+      this.sortie=sortie;
     }
-
+public Fil getSortie()
+{
+    return sortie;
+}
     /**
      * retourne toujours la valeur fixe de la constante
      * 
@@ -52,6 +55,7 @@ public class Constante extends Composant {
 
     @Override
     public QuBool evaluer() {
+        sortie.setSignal(valeur);
         return valeur;
     }
 }

@@ -9,6 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -37,7 +40,7 @@ public class View extends Application {
 
         //  les  Boutons
         Button ConstanteButton = StyledButton("CONSTANTE");
-        Button SortieButton = StyledButton("Sortie");
+        Button SortieButton = StyledButton("OUTPUT");
         Button EtButton = StyledButton("AND");
         Button OuButton = StyledButton("OR");
         Button NonButton = StyledButton("NOT");
@@ -59,6 +62,28 @@ public class View extends Application {
         primaryStage.setTitle("Logisim - Clone");
         primaryStage.setScene(scene);
         primaryStage.show();
+       // ajout des racourcis
+
+        KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN); //
+        KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
+        KeyCombination afficherMessage = new KeyCodeCombination(KeyCode.M, KeyCombination.CONTROL_DOWN);
+        KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN); // CTRL + D
+
+        // Ajouter un écouteur d'événements clavier
+        //Gestionnire d'évènement
+        scene.setOnKeyPressed(event -> {
+            if (fermerApp.match(event))
+                primaryStage.close();
+             else if (pleinEcran.match(event))
+                primaryStage.setFullScreen(!primaryStage.isFullScreen());
+             else if (afficherMessage.match(event)) {
+                System.out.println("CTRL + M : Affichage d'un message");
+            } else if (supprimerElement.match(event)) {
+                System.out.println("CTRL + D : Suppression de l'élément");
+                // Ici, tu peux ajouter la logique pour supprimer un élément
+                //tu peux appeler une méthode pour supprimer l'élément actuellement sélectionné
+            }
+        });
 
         GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         redessinerCanvas();
@@ -137,17 +162,17 @@ public class View extends Application {
     public void redessinerCanvas() {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         dessinerCanvas();
+        Color  colorlFil;
+        Color colorComp;
 
         // Dessiner les composants
         for (Composant c : controller.getComposants()) {
+            colorComp = controller.getCouleurComp(c);
+
             if (c instanceof Constante) {
-                // Récupérer la valeur de la constante
-                QuBool valeur = c.evaluer();
-                // Définir la couleur du carré en fonction de la valeur
-                Color couleurValeur = (valeur == QuBool.TRUE) ? Color.LIGHTGREEN : Color.DARKGREEN;
 
                 // Dessiner le carré rempli avec la couleur correspondante
-                gc.setFill(couleurValeur);
+                gc.setFill(colorComp);
                 gc.fillRect(c.getX(), c.getY(), 20, 20);  // Remplir le carré
 
                 // Dessiner le contour du carré en noir
@@ -156,39 +181,29 @@ public class View extends Application {
                 gc.strokeRect(c.getX(), c.getY(), 20, 20);
 
                 // Dessiner l'ovale de l'état
-                gc.setFill(couleurValeur);
+                gc.setFill(colorComp);
                 gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
 
                 // Dessiner le texte au centre du carré
                 gc.setFill(Color.WHITE);  // Couleur du texte en blanc
                 gc.setFont(new Font("Arial", 15));
-                gc.fillText((valeur == QuBool.TRUE) ? "1" : "0", c.getX() + 7, c.getY() + 16);
+                gc.fillText((colorComp == Color.LIGHTGREEN) ? "1" : "0", c.getX() + 7, c.getY() + 16);
             } else if (c instanceof Sortie) {
-                QuBool val = c.evaluer();
-                Color C;
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
 
                 gc.setStroke(Color.BLACK); // Couleur du contour
                 gc.setLineWidth(3);
                 gc.strokeOval(c.getX(), c.getY(), 25, 25);
 
-                gc.setFill(C); // Couleur de remplissage
+                gc.setFill(colorComp); // Couleur de remplissage
                 gc.fillOval(c.getX() + 5, c.getY() + 5, 15, 15);
                 gc.fillOval(c.getX() - 5, c.getY() + 7, 10, 10);
 
-                String texte = "";
-                if (C == Color.BLUE) {
+                String texte ;
+                if (colorComp == Color.BLUE) {
                     texte = "X";
-                } else if (C == Color.RED) {
+                } else if (colorComp == Color.RED) {
                     texte = "E";
-                } else if (C == Color.LIGHTGREEN) {
+                } else if (colorComp == Color.LIGHTGREEN) {
                     texte = "1";
                 } else {
                     texte = "0";
@@ -198,125 +213,73 @@ public class View extends Application {
                 gc.setFill(Color.WHITE); // Texte en blanc pour un bon contraste
                 gc.setFont(new Font("Arial", 15)); // Taille du texte
                 gc.fillText(texte, c.getX() + 10, c.getY() + 20); // Centrage approximatif
-            } else if (c instanceof PorteOU) {
-
-                gc.setStroke(Color.BLACK);
-                gc.setLineWidth(3);
-                gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 10, 40);
-
-                QuBool val = c.evaluer();
-                Color C;
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
-
-                val = ((PorteOU) c).getEntree1().getSignal();
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
-
-                val = ((PorteOU) c).getEntree2().getSignal();
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
-            } else if (c instanceof PorteET et) {
-
+            } else {
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 40, 40);
+                switch (c) {
+                    case PorteOU ou -> {
 
-                QuBool val = c.evaluer();
-                Color C;
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+                        gc.setStroke(Color.BLACK);
+                        gc.setLineWidth(3);
+                        gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 40, 350);
 
-                val = ((PorteET) c).getEntree1().getSignal();
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
 
-                val = ((PorteET) c).getEntree2().getSignal();
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
-            } else if (c instanceof PorteNON) {
+                        gc.setFill(colorComp);
+                        gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
-                gc.setStroke(Color.BLACK);
-                gc.setLineWidth(3);
-                gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 50, 50);
+                        colorlFil = controller.getCouleur(ou.getEntree1());
 
-                QuBool val = c.evaluer();
-                Color C;
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+                        gc.setFill(colorlFil);
+                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
 
-                val = ((PorteNON) c).getEntree().getSignal();
-                if (val == QuBool.TRUE)
-                    C = Color.LIGHTGREEN;
-                else if (val == QuBool.FALSE)
-                    C = Color.DARKGREEN;
-                else if (val == QuBool.NOTHING)
-                    C = Color.BLUE;
-                else
-                    C = Color.RED;
-                gc.setFill(C);
-                gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
+                        colorlFil = controller.getCouleur(ou.getEntree2());
+
+                        gc.setFill(colorlFil);
+                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+                    }
+                    case PorteET et -> {
+
+                        gc.setStroke(Color.BLACK);
+                        gc.setLineWidth(3);
+                        gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 60, 60);
+
+
+                        gc.setFill(colorComp);
+                        gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+
+                        Color val = controller.getCouleur(et.getEntree1());
+
+                        gc.setFill(val);
+                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
+
+                        val = controller.getCouleur(et.getEntree2());
+
+                        gc.setFill(val);
+                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+                    }
+                    case PorteNON non -> {
+
+                        gc.setStroke(Color.BLACK);
+                        gc.setLineWidth(3);
+                        gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 50, 50);
+
+
+                        gc.setFill(colorComp);
+                        gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
+
+                        Color val = controller.getCouleur(non.getEntree());
+
+                        gc.setFill(val);
+                        gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
+
+                    }
+                    default -> {
+                    }
+                }
 
             }
-
         }
-
         //Dessiner les fils
         for (Fil fil : controller.getFils()) {
             Color couleur = determinerCouleur(fil);
@@ -339,16 +302,9 @@ public class View extends Application {
 
         if (simulateActive) {
             controller.simulerCircuit();
-            for (Fil f : controller.getFils()) {
-                if (f.equals(fil)) {
-                    return switch (fil.getSignal()) {
-                        case FALSE -> Color.DARKGREEN;
-                        case TRUE -> Color.LIGHTGREEN;
-                        case ERROR -> Color.RED;
-                        default -> Color.BLUE;
-                    };
-                }
-            }
+            for (Fil f : controller.getFils())
+                if (f.equals(fil))
+                    return controller.getCouleur(f);
 
         }
         return Color.BLUE;
@@ -383,7 +339,18 @@ public class View extends Application {
                     surPoint = false;
                     return; // On sort dès qu'on trouve un composant
                 }
-            } else {
+            }
+            else if (c instanceof Sortie)
+            {
+                if (x >= c.getX() && x <= c.getX() + 25 && y >= c.getY() && y <= c.getY() + 25) {
+                    composantSelect = c;
+                    offsetX = x - c.getX();
+                    offsetY = y - c.getY();
+                    surPoint = false;
+                    return; // On sort dès qu'on trouve un composant
+                }
+            }
+            else {
                 if (x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
                     composantSelect = c;
                     offsetX = x - c.getX();
@@ -417,56 +384,70 @@ public class View extends Application {
 
     }
 
-    // gerer le rechalement de la souris
+    // gérer le relâchement de la souris
     private void gererRelachementSouris(double x, double y) {
         if (surPoint) {
             Composant cible = trouverComposantCible(x, y);  // Trouver le composant cible
             Fil fil = new Fil();
             if (cible != null) {
-                if (cible instanceof PorteET et) {
-                    if (et.getEntree1().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty()) {
-                        fil = ((PorteET) cible).getEntree1();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
+                switch (cible) {
+                    case PorteET et -> {
+                        if (et.getEntree1().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty()) {
+                            fil = ((PorteET) cible).getEntree1();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
 
-                    } else if (et.getEntree2().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty()) {
-                        fil = ((PorteET) cible).getEntree2();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
-                        ;
+                        } else if (et.getEntree2().getSource().isEmpty() && et.getEntree2().getDestination().isEmpty()) {
+                            fil = ((PorteET) cible).getEntree2();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
+
+                        }
                     }
-                } else if (cible instanceof PorteOU ou) {
-                    if (ou.getEntree1().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
-                        fil = ((PorteOU) cible).getEntree1();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
+                    case PorteOU ou -> {
+                        if (ou.getEntree1().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
+                            fil = ((PorteOU) cible).getEntree1();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
 
-                    } else if (ou.getEntree2().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
-                        fil = ((PorteOU) cible).getEntree2();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
+                        } else if (ou.getEntree2().getSource().isEmpty() && ou.getEntree2().getDestination().isEmpty()) {
+                            fil = ((PorteOU) cible).getEntree2();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
 
+                        }
                     }
-                } else if (cible instanceof PorteNON non) {
-                    if (non.getEntree().getSource().isEmpty() && non.getEntree().getDestination().isEmpty()) {
-                        fil = ((PorteNON) cible).getEntree();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
+                    case PorteNON non -> {
+                        if (non.getEntree().getSource().isEmpty() && non.getEntree().getDestination().isEmpty()) {
+                            fil = ((PorteNON) cible).getEntree();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
 
+                        }
                     }
+                    case Sortie sortie -> {
+                        if (sortie.getEntree().getSource().isEmpty() && sortie.getEntree().getDestination().isEmpty()) {
+                            fil = ((Sortie) cible).getEntree();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
 
-                } else if (cible instanceof Sortie sortie) {
-                    if (sortie.getEntree().getSource().isEmpty() && sortie.getEntree().getDestination().isEmpty()) {
-                        fil = ((Sortie) cible).getEntree();
-                        fil.ajouterSource(composantSelect);
-                        fil.ajouterDestination(cible);
-                        controller.ajouterFil(fil);
-
+                        }
+                    }
+                    case Constante c -> {
+                        if (c.getSortie().getSource().isEmpty() && c.getSortie().getDestination().isEmpty()) {
+                            fil = ((Constante) cible).getSortie();
+                            fil.ajouterSource(composantSelect);
+                            fil.ajouterDestination(cible);
+                            controller.ajouterFil(fil);
+                        }
+                    }
+                    default -> {
                     }
                 }
             } else {
@@ -519,7 +500,7 @@ public class View extends Application {
 
     private Point2D trouverPointSortie(List<Composant> sources) {
         if (!sources.isEmpty()) {
-            Composant src = sources.get(0);
+            Composant src = sources.getFirst();
             if (src instanceof PorteET || src instanceof PorteOU) {
                 return new Point2D(src.getX() + 100, src.getY() + 35);
             } else if (src instanceof PorteNON) {
@@ -527,13 +508,17 @@ public class View extends Application {
             } else if (src instanceof Constante) {
                 return new Point2D(src.getX() + 20, src.getY() + 10);
             }
+            else if (src instanceof Sortie)
+            {
+                return new Point2D(src.getX() - 5, src.getY() + 10);
+            }
         }
         return null;
     }
 
     private Point2D trouverPointEntree(List<Composant> destinations) {
         if (!destinations.isEmpty()) {
-            Composant dest = destinations.get(0);
+            Composant dest = destinations.getFirst();
             if (dest instanceof PorteET || dest instanceof PorteOU) {
                 if (entree1)
 
@@ -546,6 +531,10 @@ public class View extends Application {
                 return new Point2D(dest.getX() - 5, dest.getY() + 35);
             } else if (dest instanceof Sortie) {
                 return new Point2D(dest.getX() - 5, dest.getY() + 10);
+            }
+            else if(dest instanceof Constante)
+            {
+                return new Point2D(dest.getX() +20, dest.getY() + 10);
             }
         }
         return null;
