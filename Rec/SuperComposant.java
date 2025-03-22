@@ -1,7 +1,6 @@
 package app;
-import app.*;
+import circuit.*;
 import java.util.*;
-import circuit.* ;
 public class SuperComposant extends Composant {
     private Circuit circuit; 
     private List<Constante> entrees; 
