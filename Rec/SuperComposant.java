@@ -1,6 +1,11 @@
 package app;
-import circuit.*;
+import circuit.Composant;
+import circuit.Circuit;
+import circuit.Constante;
+import circuit.Sortie;
+import circuit.QuBool;
 import java.util.*;
+
 public class SuperComposant extends Composant {
     private Circuit circuit; 
     private List<Constante> entrees; 
@@ -11,20 +16,20 @@ public class SuperComposant extends Composant {
     public SuperComposant(String nom, int x, int y, Circuit circuit) {
         super(nom, x, y); 
         this.circuit = circuit;
-	initialiserSorties();
-	initialiserEntrees();
+	    initialiserSorties();
+	    initialiserEntrees();
     }
 
     @Override
     public QuBool evaluer(){
-    	circuit.simuler(); 
-
+    	circuit.simuler();
         for (Composant composant : circuit.getComposants()) {
     	    if (composant instanceof Sortie) {
         	    Sortie sortie = (Sortie) composant;
             	    return sortie.evaluer();
     	    }
     	}
+        throw new IllegalStateException("Le circuit a au moins une sortie.");
     }
 
     public Circuit getCircuit() {
@@ -40,8 +45,8 @@ public class SuperComposant extends Composant {
     }
 
     public void initialiserSorties(){
-	sorties = new ArrayList<>();
-	for (Composant composant : circuit.getComposants()) {
+	    sorties = new ArrayList<>();
+	    for (Composant composant : circuit.getComposants()) {
             if (composant instanceof Sortie)
                 sorties.add((Sortie) composant);
         }
