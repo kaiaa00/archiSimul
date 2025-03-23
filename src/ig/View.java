@@ -17,7 +17,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 /*  j'ai toujours le probleme des fils (PorteET/PorteNON)
 * et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
 public class View extends Application {
@@ -29,7 +32,7 @@ public class View extends Application {
     private double offsetX, offsetY; // pour le deplacement des composants sur canvas
     private boolean surPoint = false;  // le point de connexion qui a ete cliqué
     private boolean entree1 = false;
-
+    private Map<Fil,Point2D>filsSansDes=new HashMap<>();
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
     @Override
@@ -39,7 +42,7 @@ public class View extends Application {
         gc = canvas.getGraphicsContext2D();
         dessinerCanvas();
 
-        //  les  Boutons
+        //  les Boutons
         Button ConstanteButton = StyledButton("CONSTANTE");
         Button SortieButton = StyledButton("OUTPUT");
         Button EtButton = StyledButton("AND");
@@ -60,7 +63,7 @@ public class View extends Application {
         root.setStyle("-fx-background-color: #34495E;");
 
         Scene scene = new Scene(root, 1000, 650);
-        primaryStage.setTitle("Logisim - Clone");
+        primaryStage.setTitle("Logisim 2.0");
         primaryStage.setScene(scene);
         primaryStage.show();
        // ajout des racourcis
@@ -136,13 +139,13 @@ public class View extends Application {
             controller.resetCircuit();
             redessinerCanvas();
         });
-        // la gestion  de  la souris
+        // la gestion de la souris
         canvas.setOnMousePressed(e -> gererPressionSouris(e.getX(), e.getY()));
-        canvas.setOnMouseDragged(e -> gererGlisserSouris(e.getX(), e.getY()));
-        canvas.setOnMouseReleased(e -> gererRelachementSouris(e.getX(), e.getY()));
+        canvas.setOnMouseDragged(e -> glisserSouris(e.getX(), e.getY()));
+        canvas.setOnMouseReleased(e -> relachementSouris(e.getX(), e.getY()));
     }
 
-    // methode pour personaliser le canvas
+    // methode pour personnaliser le canvas
     public void dessinerCanvas() {
         // Fond du canvas
         gc.setFill(Color.WHITE);
@@ -289,11 +292,19 @@ public class View extends Application {
 
             //trouver les points de connexion actuels
             Point2D sourcePoint = trouverPointSortie(fil.getSource());
-            Point2D destPoint = trouverPointEntree(fil.getDestination());
-            if (sourcePoint != null && destPoint != null) {
-                gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
-                        destPoint.getX(), destPoint.getY());
+            Point2D destPoint;
+            if (!fil.getDestination().isEmpty())
+            {
+                destPoint=trouverPointEntree(fil.getDestination().getFirst());
             }
+            else
+                destPoint=filsSansDes.get(fil);
+
+
+            if (sourcePoint != null &&  destPoint != null)
+              gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
+                        destPoint.getX(), destPoint.getY());
+
         }
 
     }
@@ -366,9 +377,9 @@ public class View extends Application {
     }
 
     //
-    private void gererGlisserSouris(double x, double y) {
+    private void glisserSouris(double x, double y) {
 
-        //deplacer le composant avec la souris
+        //déplacer le composant avec la souris
         if (!surPoint && composantSelect != null) {
             composantSelect.setX(x - offsetX);
             composantSelect.setY(y - offsetY);
@@ -386,7 +397,7 @@ public class View extends Application {
     }
 
     // gérer le relâchement de la souris
-    private void gererRelachementSouris(double x, double y) {
+    private void relachementSouris(double x, double y) {
         if (surPoint) {
             Composant cible = trouverComposantCible(x, y);  // Trouver le composant cible
             Fil fil = new Fil();
@@ -451,9 +462,11 @@ public class View extends Application {
                     default -> {
                     }
                 }
+
             } else {
                 fil.ajouterSource(composantSelect);
                 controller.ajouterFil(fil);
+                filsSansDes.put(fil,new Point2D(x,y));
 
             }
 
@@ -517,9 +530,7 @@ public class View extends Application {
         return null;
     }
 
-    private Point2D trouverPointEntree(List<Composant> destinations) {
-        if (!destinations.isEmpty()) {
-            Composant dest = destinations.getFirst();
+    private Point2D trouverPointEntree(Composant dest) {
             if (dest instanceof PorteET || dest instanceof PorteOU) {
                 if (entree1)
 
@@ -537,8 +548,8 @@ public class View extends Application {
             {
                 return new Point2D(dest.getX() +20, dest.getY() + 10);
             }
-        }
-        return null;
+        return null ;
+
     }
 
     public static void main(String[] args) {

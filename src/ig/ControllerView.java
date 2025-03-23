@@ -94,6 +94,10 @@ public  ArrayList<Fil> getFils()
     {
         circuit.getFils().removeLast();
     }
+    public  void deleteComposant(Composant c)
+    {
+
+    }
     public  Color getCouleurComp(Composant c)
     {
         return switch (c.evaluer()) {
@@ -102,6 +106,10 @@ public  ArrayList<Fil> getFils()
             case ERROR -> Color.RED;
             default -> Color.BLUE;
         };
+    }
+    public  Circuit getCircuit()
+    {
+         return this.circuit;
     }
     public Color getCouleur(Fil fil) {
         return switch (fil.getSignal()) {
