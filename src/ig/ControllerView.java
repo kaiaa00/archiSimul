@@ -86,17 +86,14 @@ public  ArrayList<Fil> getFils()
         circuit.getComposants().clear();
         vue.redessinerCanvas();
     }
-    public void deleteComposant()
-    {
-        circuit.getFils().removeLast();
-    }
-    public void deleteFil()
-    {
-        circuit.getFils().removeLast();
-    }
+
+   public  void  deleteFil(Fil f)
+   {
+       getFils().remove(f);
+   }
     public  void deleteComposant(Composant c)
     {
-
+        getComposants().remove(c);
     }
     public  Color getCouleurComp(Composant c)
     {

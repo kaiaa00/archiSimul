@@ -21,18 +21,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/*  j'ai toujours le probleme des fils (PorteET/PorteNON)
-* et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
+//je dois trouver un moyen de faire : que le composant source prend aussi la valeur du composant dest,
+// je dois trouver un moyen pour qu'un fil parte à chaque point de connexion
 public class View extends Application {
     private ControllerView controller;
     private Canvas canvas;
     private GraphicsContext gc;
-    private boolean simulateActive = false; // pour savoir si le bouton de simulation a etait activé
+    private boolean simulateActive = false; // pour savoir si le bouton de simulation a été activé
     private Composant composantSelect = null;  // le composant qui a ete cliqué
-    private double offsetX, offsetY; // pour le deplacement des composants sur canvas
+    private double offsetX, offsetY; // pour le déplacement des composants sur canvas
     private boolean surPoint = false;  // le point de connexion qui a ete cliqué
-    private boolean entree1 = false;
-    private Map<Fil,Point2D>filsSansDes=new HashMap<>();
+    private final Map<Fil,Point2D>filsSansDes=new HashMap<>();
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
     @Override
@@ -66,15 +65,15 @@ public class View extends Application {
         primaryStage.setTitle("Logisim 2.0");
         primaryStage.setScene(scene);
         primaryStage.show();
-       // ajout des racourcis
 
-        KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN); //
+        // ajout des raccourcis
+        KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
         KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
         KeyCombination afficherMessage = new KeyCodeCombination(KeyCode.M, KeyCombination.CONTROL_DOWN);
-        KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN); // CTRL + D
+        KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN);
 
         // Ajouter un écouteur d'événements clavier
-        //Gestionnire d'évènement
+        //Gestionnaire d'évènement
         scene.setOnKeyPressed(event -> {
             if (fermerApp.match(event))
                 primaryStage.close();
@@ -84,8 +83,8 @@ public class View extends Application {
                 System.out.println("CTRL + M : Affichage d'un message");
             } else if (supprimerElement.match(event)) {
                 System.out.println("CTRL + D : Suppression de l'élément");
-                // Ici, tu peux ajouter la logique pour supprimer un élément
-                //tu peux appeler une méthode pour supprimer l'élément actuellement sélectionné
+                // Ici, tu peux ajouter la logique pour supprimer un élément,
+                //tu peux appeler une méthode pour supprimer l'élément actuellement sélectionné.
             }
         });
 
@@ -102,7 +101,7 @@ public class View extends Application {
         button.setOnMouseExited(e -> button.setStyle("-fx-background-color: #3498DB; -fx-text-fill: white; -fx-padding: 10px 15px; -fx-background-radius: 5;"));
         return button;
     }
-// si un bouton composant a ete cliqué , on va creer directement une instance de ce composant
+// si un bouton composant a été cliqué, on va créer directement une instance de ce composant
 
     private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
         ConstanteButton.setOnAction(e -> {
@@ -140,7 +139,7 @@ public class View extends Application {
             redessinerCanvas();
         });
         // la gestion de la souris
-        canvas.setOnMousePressed(e -> gererPressionSouris(e.getX(), e.getY()));
+        canvas.setOnMousePressed(e -> pressionSouris(e.getX(), e.getY()));
         canvas.setOnMouseDragged(e -> glisserSouris(e.getX(), e.getY()));
         canvas.setOnMouseReleased(e -> relachementSouris(e.getX(), e.getY()));
     }
@@ -166,7 +165,7 @@ public class View extends Application {
     public void redessinerCanvas() {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         dessinerCanvas();
-        Color  colorlFil;
+        Color  filColour;
         Color colorComp;
 
         // Dessiner les composants
@@ -232,14 +231,14 @@ public class View extends Application {
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
-                        colorlFil = controller.getCouleur(ou.getEntree1());
+                        filColour = controller.getCouleur(ou.getEntree1());
 
-                        gc.setFill(colorlFil);
+                        gc.setFill(filColour);
                         gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
 
-                        colorlFil = controller.getCouleur(ou.getEntree2());
+                        filColour = controller.getCouleur(ou.getEntree2());
 
-                        gc.setFill(colorlFil);
+                        gc.setFill(filColour);
                         gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
                     }
                     case PorteET et -> {
@@ -295,7 +294,8 @@ public class View extends Application {
             Point2D destPoint;
             if (!fil.getDestination().isEmpty())
             {
-                destPoint=trouverPointEntree(fil.getDestination().getFirst());
+                Composant dest =fil.getDestination().getFirst();
+                destPoint=trouverPointEntree(dest,fil);
             }
             else
                 destPoint=filsSansDes.get(fil);
@@ -322,8 +322,8 @@ public class View extends Application {
         return Color.BLUE;
     }
 
-    // gestion des clics souris pour dessiner des lignes et deplacer les composants
-    private void gererPressionSouris(double x, double y) {
+    // gestion des clics souris pour dessiner des lignes et déplacer les composants
+    private void pressionSouris(double x, double y) {
         for (Composant c : controller.getComposants()) {
             // Vérifie si la souris est sur un point de connexion (avant de sélectionner le composant)
             if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
@@ -342,7 +342,7 @@ public class View extends Application {
                 return; // On sort dès qu'on trouve un point
             }
 
-            // Vérifie si la souris est sur un composant  pour pouvoir le deplacer
+            // Vérifie si la souris est sur un composant pour pouvoir le déplacer
             if (c instanceof Constante) {
                 if (x >= c.getX() && x <= c.getX() + 20 && y >= c.getY() && y <= c.getY() + 20) {
                     composantSelect = c;
@@ -530,24 +530,38 @@ public class View extends Application {
         return null;
     }
 
-    private Point2D trouverPointEntree(Composant dest) {
-            if (dest instanceof PorteET || dest instanceof PorteOU) {
-                if (entree1)
-
+    private Point2D trouverPointEntree(Composant dest ,Fil fil) {
+        switch (dest) {
+            case null -> {
+                return null;
+            }
+            case PorteET et -> {
+                if (fil == et.getEntree1())
                     return new Point2D(dest.getX() - 5, dest.getY() + 15);
-                else {
-                    entree1 = true;
-                    return new Point2D(dest.getX() - 5, dest.getY() + 40);
+                else if (fil == et.getEntree2()) {
+                    return new Point2D(dest.getX() - 5, dest.getY() + 50);
                 }
-            } else if (dest instanceof PorteNON) {
-                return new Point2D(dest.getX() - 5, dest.getY() + 35);
-            } else if (dest instanceof Sortie) {
-                return new Point2D(dest.getX() - 5, dest.getY() + 10);
             }
-            else if(dest instanceof Constante)
-            {
-                return new Point2D(dest.getX() +20, dest.getY() + 10);
+            case PorteOU ou ->{
+                if (fil == ou.getEntree1())
+                    return new Point2D(dest.getX() - 5, dest.getY() + 15);
+                else if (fil == ou.getEntree2()) {
+                    return new Point2D(dest.getX() - 5, dest.getY() + 50);
+                }
             }
+            case PorteNON non -> {
+                return new Point2D(non.getX() - 5, non.getY() + 35);
+            }
+            case Sortie sortie -> {
+                return new Point2D(sortie.getX() - 5, sortie.getY() + 10);
+            }
+            case Constante sortie -> {
+                return new Point2D(sortie.getX() + 20, sortie.getY() + 10);
+            }
+            default -> {
+            }
+        }
+
         return null ;
 
     }
