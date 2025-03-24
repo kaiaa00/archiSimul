@@ -77,9 +77,9 @@ public class View extends Application {
         scene.setOnKeyPressed(event -> {
             if (fermerApp.match(event))
                 primaryStage.close();
-             else if (pleinEcran.match(event))
+            else if (pleinEcran.match(event))
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
-             else if (afficherMessage.match(event)) {
+            else if (afficherMessage.match(event)) {
                 System.out.println("CTRL + M : Affichage d'un message");
             } else if (supprimerElement.match(event)) {
                 System.out.println("CTRL + D : Suppression de l'élément");
@@ -302,7 +302,7 @@ public class View extends Application {
 
 
             if (sourcePoint != null &&  destPoint != null)
-              gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
+                gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
                         destPoint.getX(), destPoint.getY());
 
         }
@@ -328,7 +328,7 @@ public class View extends Application {
             // Vérifie si la souris est sur un point de connexion (avant de sélectionner le composant)
             if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 45, 5) ||  // Entrée 1 pour AND/OR
+                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 15, 5) ||   // Entrée 2 pour AND/OR
                     estSurLePoint(x, y, c.getX() + 15, c.getY() + 6, 5) ||          //sortie de la constante
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)
