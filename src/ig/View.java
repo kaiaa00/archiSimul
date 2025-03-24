@@ -37,28 +37,27 @@ public class View extends Application {
     @Override
     public void start(Stage primaryStage) {
         controller = new ControllerView(this, new Circuit());
-        canvas = new Canvas(900, 600);
+        canvas = new Canvas(700, 700);
         gc = canvas.getGraphicsContext2D();
         dessinerCanvas();
 
         //  les Boutons
-        Button ConstanteButton = StyledButton("CONSTANTE");
+        Button ConstanteButton = StyledButton("CONSTANT");
         Button SortieButton = StyledButton("OUTPUT");
         Button EtButton = StyledButton("AND");
         Button OuButton = StyledButton("OR");
         Button NonButton = StyledButton("NOT");
         Button SimulateButton = StyledButton("SIMULATE");
         Button ResetButton = StyledButton("RESET");
-        Button helpButton = StyledButton("HELP");
 
-        HBox buttonBox = new HBox(15, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
+        HBox buttonBox = new HBox(15, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         buttonBox.setPadding(new Insets(15));
-        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.setAlignment(Pos.CENTER_RIGHT);
         buttonBox.setStyle("-fx-background-color: #2C3E50;");
 
         BorderPane root = new BorderPane();
         root.setTop(buttonBox);
-        root.setCenter(canvas);
+        root.setRight(canvas);
         root.setStyle("-fx-background-color: #34495E;");
 
         Scene scene = new Scene(root, 1000, 650);
@@ -565,10 +564,8 @@ public class View extends Application {
         return null ;
 
     }
-
     public static void main(String[] args) {
         launch(args);
     }
-
 
 }
