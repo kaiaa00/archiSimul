@@ -16,6 +16,8 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import java.util.Arrays;
+
 
 import java.util.HashMap;
 import java.util.List;
@@ -112,8 +114,10 @@ public class View extends Application {
             TreeItem<String>gate3=new TreeItem<>("NOT Gate");
             TreeItem<String>gate4=new TreeItem<>("XOR Gate");
             TreeItem<String>gate5=new TreeItem<>("NAND Gate");
-        gates.getChildren().addAll(gate1,gate2,gate3,gate4,gate5);
+       // gates.getChildren().addAll(gate1, gate2, gate3, gate4, gate5);
 
+
+       gates.getChildren().addAll(Arrays.asList(gate1, gate2, gate3, gate4, gate5));
         TreeItem<String>wiring=new TreeItem<>("Wiring");
         TreeItem<String>arithmetic=new TreeItem<>("Arithmetic");
             TreeItem<String>somm=new TreeItem<>(" + Adder");
@@ -121,10 +125,14 @@ public class View extends Application {
             TreeItem<String>multi=new TreeItem<>(" x Multiplier");
             TreeItem<String> div=new TreeItem<>(" ± Negator");
             TreeItem<String > neg=new TreeItem<>(" ÷ Divider");
-        arithmetic.getChildren().addAll(somm,soust,multi,div,neg);
+
+              //  arithmetic.getChildren().addAll(somm,soust,multi,div,neg);
+        arithmetic.getChildren().addAll(Arrays.asList(somm, soust, multi, div, neg));
 
         TreeItem<String>memory=new TreeItem<>("Memory");
-  rootV.getChildren().addAll(main,wiring,gates,arithmetic,memory);
+
+               // rootV.getChildren().addAll(main,wiring,gates,arithmetic,memory);
+        rootV.getChildren().addAll(Arrays.asList(main, wiring, gates, arithmetic, memory));
  TreeView<String> treeL=new TreeView<>(rootV);
  treeL.setShowRoot(true);
  treeL.setPrefWidth(230);
