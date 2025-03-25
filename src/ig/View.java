@@ -16,12 +16,8 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import java.util.Arrays;
 
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 //je dois trouver un moyen de faire : que le composant source prend aussi la valeur du composant dest,
 // je dois trouver un moyen pour qu'un fil parte à chaque point de connexion
@@ -62,7 +58,7 @@ public class View extends Application {
         MenuItem exitItem = new MenuItem("Exit");
         fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
 
-        Menu projetMenu =StyleMenu("Projet");
+        Menu projetMenu =StyleMenu("Project");
         MenuItem addCircuit=new MenuItem("Add Circuit");
         MenuItem rmCircuit=new MenuItem("Remove Circuit");
         projetMenu.getItems().addAll(addCircuit,rmCircuit);
@@ -72,27 +68,23 @@ public class View extends Application {
         MenuItem userGuideItem = new MenuItem("User Guide");
         helpMenu.getItems().addAll(tutorialItem,userGuideItem);
 
-        menuBar.setStyle("-fx-background-color: #2C3E50; -fx-border-color: #1A252F;-fx-padding: 8px ");
         menuBar.getMenus().addAll(fileMenu,projetMenu,helpMenu);
 
 
 
-        menuBar.setStyle("-fx-background-color: transparent;");
-        menuBar.setOnMouseEntered(e -> menuBar.setStyle("-fx-background-color: transparent;"));
-        menuBar.setOnMouseExited(e -> menuBar.setStyle("-fx-background-color: transparent;"));
 
 
         HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         buttonBox.setPadding(new Insets(20,100,15,0));
         buttonBox.setAlignment(Pos.TOP_RIGHT);
-        buttonBox.setStyle("-fx-background-color: #2C3E50;");
+
 
 
 
         HBox topToolbar = new HBox(15);
         topToolbar.setAlignment(Pos.CENTER_LEFT);
         topToolbar.setPadding(new Insets(5, 10, 5, 10));
-        topToolbar.setStyle("-fx-background-color: #2C3E50;"); // Fond sombre
+
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -109,93 +101,47 @@ public class View extends Application {
 
         TreeItem<String>main=new TreeItem<>("Main");
         TreeItem<String>gates=new TreeItem<>("Gates");
-            TreeItem<String>gate1= new TreeItem<>("AND Gate");
-            TreeItem<String>gate2=new TreeItem<>("OR Gate");
-            TreeItem<String>gate3=new TreeItem<>("NOT Gate");
-            TreeItem<String>gate4=new TreeItem<>("XOR Gate");
-            TreeItem<String>gate5=new TreeItem<>("NAND Gate");
-       // gates.getChildren().addAll(gate1, gate2, gate3, gate4, gate5);
+        TreeItem<String>gate1= new TreeItem<>("AND Gate");
+        TreeItem<String>gate2=new TreeItem<>("OR Gate");
+        TreeItem<String>gate3=new TreeItem<>("NOT Gate");
+        TreeItem<String>gate4=new TreeItem<>("XOR Gate");
+        TreeItem<String>gate5=new TreeItem<>("NAND Gate");
+        gates.getChildren().addAll(Arrays.asList(gate1,gate2,gate3,gate4,gate5));
 
-
-       gates.getChildren().addAll(Arrays.asList(gate1, gate2, gate3, gate4, gate5));
         TreeItem<String>wiring=new TreeItem<>("Wiring");
         TreeItem<String>arithmetic=new TreeItem<>("Arithmetic");
-            TreeItem<String>somm=new TreeItem<>(" + Adder");
-            TreeItem<String>soust=new TreeItem<>(" - Subtractor");
-            TreeItem<String>multi=new TreeItem<>(" x Multiplier");
-            TreeItem<String> div=new TreeItem<>(" ± Negator");
-            TreeItem<String > neg=new TreeItem<>(" ÷ Divider");
-
-              //  arithmetic.getChildren().addAll(somm,soust,multi,div,neg);
-        arithmetic.getChildren().addAll(Arrays.asList(somm, soust, multi, div, neg));
+        TreeItem<String>somm=new TreeItem<>(" + Adder");
+        TreeItem<String>soust=new TreeItem<>(" - Subtractor");
+        TreeItem<String>multi=new TreeItem<>(" x Multiplier");
+        TreeItem<String> div=new TreeItem<>(" ± Negator");
+        TreeItem<String > neg=new TreeItem<>(" ÷ Divider");
+        arithmetic.getChildren().addAll(Arrays.asList(somm,soust,multi,div,neg));
 
         TreeItem<String>memory=new TreeItem<>("Memory");
+        rootV.getChildren().addAll(Arrays.asList(main,wiring,gates,arithmetic,memory));
 
-               // rootV.getChildren().addAll(main,wiring,gates,arithmetic,memory);
-        rootV.getChildren().addAll(Arrays.asList(main, wiring, gates, arithmetic, memory));
- TreeView<String> treeL=new TreeView<>(rootV);
- treeL.setShowRoot(true);
- treeL.setPrefWidth(230);
- treeL.setStyle("""
-            -fx-background-color: #2C3E50;
-            -fx-border-radius: 10px;
-            -fx-border-color: #1A252F;
-            -fx-font-family: Arial;
-            -fx-font-size: 14px;
-        """);
-
-        treeL.setCellFactory(tv -> new TreeCell<>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                    setStyle("");
-                } else {
-                    setText(item);
-                    setFont(Font.font("Arial", 14));
-                    setStyle("-fx-text-fill: #2C3E50; -fx-padding: 5px;");
-
-                    // Effet de survol
-                    setOnMouseEntered(e -> setStyle("""
-                        -fx-background-color: #2980B9;
-                        -fx-background-radius: 5px;
-                        -fx-text-fill: #2C3E50;
-                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.7), 8, 0, 0, 2);
-                    """));
-                    setOnMouseExited(e -> setStyle("-fx-text-fill:#2C3E50; -fx-padding: 5px;"));
-                }
-            }
-        });
-
-VBox libraryBox=new VBox();
-libraryBox.getChildren().addAll(treeL);
+        TreeView<String> treeL = getStringTreeView(rootV);
+        VBox libraryBox=new VBox();
+        libraryBox.getChildren().addAll(treeL);
         libraryBox.setPadding(new javafx.geometry.Insets(20));
         libraryBox.setSpacing(10);
-        libraryBox.setStyle("""
-            -fx-background-color: #34495E;
-            -fx-border-radius: 10px;
-            -fx-padding: 15px;
-            -fx-border-color: #2C3E50;
-        """);
 
 
 
 
-
-
-        // 5️⃣ Organisation principale
+        // Organisation principale
         BorderPane root = new BorderPane();
         root.setTop(topToolbar);
         root.setRight(canvas);
         root.setLeft(libraryBox);
-        root.setStyle("-fx-background-color: #34495E;");
-        BorderPane.setMargin(canvas, new Insets(0, 50, 0, 0));
+        BorderPane.setMargin(canvas, new Insets(20, 50, 0, 0));
 
         Scene scene = new Scene(root, 1000, 650);
         primaryStage.setTitle("Logisim 2.0");
         primaryStage.setScene(scene);
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("styles.css")).toExternalForm());
         primaryStage.show();
+
         // ajout des raccourcis
         KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
         KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
@@ -213,8 +159,7 @@ libraryBox.getChildren().addAll(treeL);
                 System.out.println("CTRL + M : Affichage d'un message");
             } else if (supprimerElement.match(event)) {
                 System.out.println("CTRL + D : Suppression de l'élément");
-                // Ici, tu peux ajouter la logique pour supprimer un élément,
-                //tu peux appeler une méthode pour supprimer l'élément actuellement sélectionné.
+
             }
         });
 
@@ -222,22 +167,48 @@ libraryBox.getChildren().addAll(treeL);
         redessinerCanvas();
     }
 
-    // methode pour styliser les boutons
+    private static TreeView<String> getStringTreeView(TreeItem<String> rootV) {
+        TreeView<String> treeL = new TreeView<>(rootV);
+        treeL.setShowRoot(true);
+        treeL.setPrefWidth(230);
+
+        treeL.setCellFactory(tv -> new TreeCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    setFont(Font.font("Arial", 14));
+                    setStyle("-fx-text-fill: #2C3E50; -fx-padding: 5px;");
+
+                    // Effet de survol
+                    setOnMouseEntered(e -> setStyle("-fx-background-color: #2980B9; -fx-background-radius: 5px; -fx-text-fill: #2C3E50; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.7), 8, 0, 0, 2);"));
+                    setOnMouseExited(e -> setStyle("-fx-text-fill:#2C3E50; -fx-padding: 5px;"));
+                }
+            }
+        });
+        return treeL;
+    }
+
+    // Methode pour styliser les boutons
     private Button StyledButton(String text) {
         Button button = new Button(text);
         button.setFont(new Font("Arial", 14));
-        button.setStyle("-fx-background-color: #3498DB; -fx-text-fill: white; -fx-padding: 15px 20px; -fx-background-radius: 10;");
-        button.setOnMouseEntered(e -> button.setStyle("-fx-background-color: #2980B9; -fx-text-fill: white; -fx-padding: 10px 15px; -fx-background-radius: 5;"));
-        button.setOnMouseExited(e -> button.setStyle("-fx-background-color: #3498DB; -fx-text-fill: white; -fx-padding: 10px 15px; -fx-background-radius: 5;"));
+        button.setOnMouseEntered(e -> button.setStyle(" -fx-padding: 10px 15px; -fx-background-radius: 5;"));
+        button.setOnMouseExited(e -> button.setStyle(" -fx-padding: 10px 15px; -fx-background-radius: 5;"));
         return button;
     }
-    private Menu StyleMenu(String text)
-    {
-        Menu menu =new Menu(text);
-        menu.setStyle("-fx-text-fill: white;-fx-font-family: Arial ;-fx-font-size: 14px;-fx-background-color: #3498DB;-fx-padding: 7px 13px; -fx-background-radius: 6; " );
-        return menu;
+// Methode pour styler le menu
+    private Menu StyleMenu(String text) {
+        Menu menu= new Menu(text);
+        menu.setStyle(" -fx-padding: 7px 13px; -fx-background-radius: 6;");
+        return menu ;
     }
-// si un bouton composant a été cliqué, on va créer directement une instance de ce composant
+
+
 
     private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
         ConstanteButton.setOnAction(e -> {
@@ -274,13 +245,13 @@ libraryBox.getChildren().addAll(treeL);
             controller.resetCircuit();
             redessinerCanvas();
         });
-        // la gestion de la souris
+
         canvas.setOnMousePressed(e -> pressionSouris(e.getX(), e.getY()));
         canvas.setOnMouseDragged(e -> glisserSouris(e.getX(), e.getY()));
         canvas.setOnMouseReleased(e -> relachementSouris(e.getX(), e.getY()));
     }
 
-    // methode pour personnaliser le canvas
+
     public void dessinerCanvas() {
         // Fond du canvas
         gc.setFill(Color.WHITE);
@@ -297,7 +268,7 @@ libraryBox.getChildren().addAll(treeL);
         }
     }
 
-    // pour redessiner le canvas
+
     public void redessinerCanvas() {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         dessinerCanvas();
@@ -310,30 +281,29 @@ libraryBox.getChildren().addAll(treeL);
 
             if (c instanceof Constante) {
 
-                // Dessiner le carré rempli avec la couleur correspondante
-                gc.setFill(colorComp);
-                gc.fillRect(c.getX(), c.getY(), 20, 20);  // Remplir le carré
 
-                // Dessiner le contour du carré en noir
+                gc.setFill(colorComp);
+                gc.fillRect(c.getX(), c.getY(), 20, 20);
+
+
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeRect(c.getX(), c.getY(), 20, 20);
 
-                // Dessiner l'ovale de l'état
                 gc.setFill(colorComp);
                 gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
 
-                // Dessiner le texte au centre du carré
-                gc.setFill(Color.WHITE);  // Couleur du texte en blanc
+
+                gc.setFill(Color.WHITE);
                 gc.setFont(new Font("Arial", 15));
                 gc.fillText((colorComp == Color.LIGHTGREEN) ? "1" : "0", c.getX() + 7, c.getY() + 16);
             } else if (c instanceof Sortie) {
 
-                gc.setStroke(Color.BLACK); // Couleur du contour
+                gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeOval(c.getX(), c.getY(), 25, 25);
 
-                gc.setFill(colorComp); // Couleur de remplissage
+                gc.setFill(colorComp);
                 gc.fillOval(c.getX() + 5, c.getY() + 5, 15, 15);
                 gc.fillOval(c.getX() - 5, c.getY() + 7, 10, 10);
 
@@ -348,10 +318,10 @@ libraryBox.getChildren().addAll(treeL);
                     texte = "0";
                 }
 
-                // Dessiner le texte au centre du cercle
-                gc.setFill(Color.WHITE); // Texte en blanc pour un bon contraste
-                gc.setFont(new Font("Arial", 15)); // Taille du texte
-                gc.fillText(texte, c.getX() + 10, c.getY() + 20); // Centrage approximatif
+
+                gc.setFill(Color.WHITE);
+                gc.setFont(new Font("Arial", 15));
+                gc.fillText(texte, c.getX() + 10, c.getY() + 20);
             } else {
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
@@ -369,13 +339,7 @@ libraryBox.getChildren().addAll(treeL);
 
                         filColour = controller.getCouleur(ou.getEntree1());
 
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
-
-                        filColour = controller.getCouleur(ou.getEntree2());
-
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+                        dessinerPoint(filColour, c, ou.getEntree2());
                     }
                     case PorteET et -> {
 
@@ -389,13 +353,7 @@ libraryBox.getChildren().addAll(treeL);
 
                         Color val = controller.getCouleur(et.getEntree1());
 
-                        gc.setFill(val);
-                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
-
-                        val = controller.getCouleur(et.getEntree2());
-
-                        gc.setFill(val);
-                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+                        dessinerPoint(val, c, et.getEntree2());
                     }
                     case PorteNON non -> {
 
@@ -425,7 +383,6 @@ libraryBox.getChildren().addAll(treeL);
             gc.setStroke(couleur);
             gc.setLineWidth(3);
 
-            //trouver les points de connexion actuels
             Point2D sourcePoint = trouverPointSortie(fil.getSource());
             Point2D destPoint;
             if (!fil.getDestination().isEmpty())
@@ -445,6 +402,16 @@ libraryBox.getChildren().addAll(treeL);
 
     }
 
+    private void dessinerPoint(Color filColour, Composant c, Fil entree2) {
+        gc.setFill(filColour);
+        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
+
+        filColour = controller.getCouleur(entree2);
+
+        gc.setFill(filColour);
+        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
+    }
+
     // pour determiner la couleur du fil
     private Color determinerCouleur(Fil fil) {
 
@@ -458,10 +425,9 @@ libraryBox.getChildren().addAll(treeL);
         return Color.BLUE;
     }
 
-    // gestion des clics souris pour dessiner des lignes et déplacer les composants
+
     private void pressionSouris(double x, double y) {
         for (Composant c : controller.getComposants()) {
-            // Vérifie si la souris est sur un point de connexion (avant de sélectionner le composant)
             if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
@@ -471,14 +437,12 @@ libraryBox.getChildren().addAll(treeL);
             ) {
 
                 composantSelect = c;
-                surPoint = true;  // un point de connexion a ete cliqué
-                // la position de la souris , le point ou la ligne va commencer
+                surPoint = true;
                 posX = x;
                 posY = y;
-                return; // On sort dès qu'on trouve un point
+                return;
             }
 
-            // Vérifie si la souris est sur un composant pour pouvoir le déplacer
             if (c instanceof Constante) {
                 if (x >= c.getX() && x <= c.getX() + 20 && y >= c.getY() && y <= c.getY() + 20) {
                     composantSelect = c;
@@ -706,3 +670,4 @@ libraryBox.getChildren().addAll(treeL);
     }
 
 }
+
