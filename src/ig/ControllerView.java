@@ -55,7 +55,7 @@ public void  ajouterSortie()
       Fil f2 =new Fil();
       boolean nouvelleValeur= val;
       val =!val;
-      Composant constante =new Constante("CONSTANTE", 20,20,nouvelleValeur,f2);
+      Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
       circuit.ajouterComposant(constante);
 
       vue.redessinerCanvas();
