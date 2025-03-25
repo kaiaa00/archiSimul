@@ -22,7 +22,7 @@ import java.util.*;
 //je dois trouver un moyen de faire : que le composant source prend aussi la valeur du composant dest,
 // je dois trouver un moyen pour qu'un fil parte à chaque point de connexion
 public class View extends Application {
-    private ControllerView controller;
+    private static ControllerView controller;
     private Canvas canvas;
     private GraphicsContext gc;
     private boolean simulateActive = false; // pour savoir si le bouton de simulation a été activé
@@ -56,6 +56,7 @@ public class View extends Application {
         MenuItem saveItem=new MenuItem("Save");
         MenuItem importItem = new MenuItem("Import");
         MenuItem exitItem = new MenuItem("Exit");
+        exitItem.setOnAction(e->System.exit(0));
         fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
 
         Menu projetMenu =StyleMenu("Project");
@@ -126,9 +127,6 @@ public class View extends Application {
         libraryBox.setPadding(new javafx.geometry.Insets(20));
         libraryBox.setSpacing(10);
 
-
-
-
         // Organisation principale
         BorderPane root = new BorderPane();
         root.setTop(topToolbar);
@@ -167,6 +165,7 @@ public class View extends Application {
         redessinerCanvas();
     }
 
+
     private static TreeView<String> getStringTreeView(TreeItem<String> rootV) {
         TreeView<String> treeL = new TreeView<>(rootV);
         treeL.setShowRoot(true);
@@ -187,6 +186,13 @@ public class View extends Application {
                     // Effet de survol
                     setOnMouseEntered(e -> setStyle("-fx-background-color: #2980B9; -fx-background-radius: 5px; -fx-text-fill: #2C3E50; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.7), 8, 0, 0, 2);"));
                     setOnMouseExited(e -> setStyle("-fx-text-fill:#2C3E50; -fx-padding: 5px;"));
+                    setOnMouseClicked(e -> {
+                        switch (item) {
+                            case "AND Gate" -> controller.ajouterComposant("ET");
+                            case "OR Gate" -> controller.ajouterComposant("OU");
+                            case "NOT Gate" -> controller.ajouterComposant("NON");
+                        }
+                        });
                 }
             }
         });
