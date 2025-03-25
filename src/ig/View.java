@@ -2,13 +2,14 @@ package ig;
 
 import circuit.*;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
@@ -37,7 +38,7 @@ public class View extends Application {
     @Override
     public void start(Stage primaryStage) {
         controller = new ControllerView(this, new Circuit());
-        canvas = new Canvas(700, 700);
+        canvas = new Canvas(800, 800);
         gc = canvas.getGraphicsContext2D();
         dessinerCanvas();
 
@@ -49,22 +50,83 @@ public class View extends Application {
         Button NonButton = StyledButton("NOT");
         Button SimulateButton = StyledButton("SIMULATE");
         Button ResetButton = StyledButton("RESET");
+        // barre de Menu
+        MenuBar menuBar = new MenuBar();
 
-        HBox buttonBox = new HBox(15, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
-        buttonBox.setPadding(new Insets(15));
-        buttonBox.setAlignment(Pos.CENTER_RIGHT);
+        Menu fileMenu =StyleMenu("File");
+        MenuItem newItem=new MenuItem("New");
+        MenuItem openItem=new MenuItem("Open");
+        MenuItem saveItem=new MenuItem("Save");
+        MenuItem importItem = new MenuItem("Import");
+        MenuItem exitItem = new MenuItem("Exit");
+        fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
+
+        Menu projetMenu =StyleMenu("Projet");
+        MenuItem addCircuit=new MenuItem("Add Circuit");
+        MenuItem rmCircuit=new MenuItem("Remove Circuit");
+        projetMenu.getItems().addAll(addCircuit,rmCircuit);
+
+        Menu helpMenu=StyleMenu("Help");
+        MenuItem tutorialItem = new MenuItem("Tutorial");
+        MenuItem userGuideItem = new MenuItem("User Guide");
+        helpMenu.getItems().addAll(tutorialItem,userGuideItem);
+
+        menuBar.setStyle("-fx-background-color: #2C3E50; -fx-border-color: #1A252F;-fx-padding: 8px ");
+        menuBar.getMenus().addAll(fileMenu,projetMenu,helpMenu);
+
+
+
+        menuBar.setStyle("-fx-background-color: transparent;");
+        menuBar.setOnMouseEntered(e -> menuBar.setStyle("-fx-background-color: transparent;"));
+        menuBar.setOnMouseExited(e -> menuBar.setStyle("-fx-background-color: transparent;"));
+
+
+        HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        buttonBox.setPadding(new Insets(20,100,15,0));
+        buttonBox.setAlignment(Pos.TOP_RIGHT);
         buttonBox.setStyle("-fx-background-color: #2C3E50;");
 
+
+
+        HBox topToolbar = new HBox(15);
+        topToolbar.setAlignment(Pos.CENTER_LEFT);
+        topToolbar.setPadding(new Insets(5, 10, 5, 10));
+        topToolbar.setStyle("-fx-background-color: #2C3E50;"); // Fond sombre
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        topToolbar.getChildren().addAll(menuBar, spacer,buttonBox);
+
+        // la bibliothèque
+
+        ListView<String> libraryList = new ListView<>();
+        libraryList.setPrefWidth(230);
+       libraryList.setStyle("-fx-background-color: #ECF0F1; -fx-border-color: #2C3E50;");
+
+        VBox libraryBox = new VBox(new Label("Library"), libraryList);
+        libraryBox.setPadding(new Insets(40));
+        libraryBox.setSpacing(10);
+        libraryBox.setStyle("-fx-background-color: #BDC3C7;-fx-font-family: Arial ;-fx-font-size: 14px");
+
+        libraryList.getItems().addAll("Main","Wiring","Gates", "Arithmetic","Memory");
+
+
+
+
+
+        // 5️⃣ Organisation principale
         BorderPane root = new BorderPane();
-        root.setTop(buttonBox);
+        root.setTop(topToolbar);
+        root.setLeft(libraryBox);
         root.setRight(canvas);
+
         root.setStyle("-fx-background-color: #34495E;");
+        BorderPane.setMargin(canvas, new Insets(0, 50, 0, 0));
 
         Scene scene = new Scene(root, 1000, 650);
         primaryStage.setTitle("Logisim 2.0");
         primaryStage.setScene(scene);
         primaryStage.show();
-
         // ajout des raccourcis
         KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
         KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
@@ -99,6 +161,12 @@ public class View extends Application {
         button.setOnMouseEntered(e -> button.setStyle("-fx-background-color: #2980B9; -fx-text-fill: white; -fx-padding: 10px 15px; -fx-background-radius: 5;"));
         button.setOnMouseExited(e -> button.setStyle("-fx-background-color: #3498DB; -fx-text-fill: white; -fx-padding: 10px 15px; -fx-background-radius: 5;"));
         return button;
+    }
+    private Menu StyleMenu(String text)
+    {
+        Menu menu =new Menu(text);
+        menu.setStyle("-fx-text-fill: white;-fx-font-family: Arial ;-fx-font-size: 14px;-fx-background-color: #3498DB;-fx-padding: 7px 13px; -fx-background-radius: 6; " );
+        return menu;
     }
 // si un bouton composant a été cliqué, on va créer directement une instance de ce composant
 
