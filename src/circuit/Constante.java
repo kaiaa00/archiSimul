@@ -1,6 +1,8 @@
 package circuit;
+import java.util.*;
+import java.io.Serializable;
 
-class Constante extends Composant {
+public class Constante extends Composant implements Serializable{
     /**
     * Un composant constant représentant une valeur fixe (true ou false).
     * Une constante est caractérisée par :
@@ -10,8 +12,9 @@ class Constante extends Composant {
     * @invariant getNom() != null && !getNom().isBlank();
     */
 
-    private boolean valeur;
-
+    private boolean valeur_user;
+    private QuBool valeur;
+   private  Fil sortie ;
 
     /**
      * Initialise une nouvelle constante avec les caractéristiques spécifiées.
@@ -19,7 +22,7 @@ class Constante extends Composant {
      * @param nom    le nom du composant (non null et non vide)
      * @param x      la coordonnée x du composant
      * @param y      la coordonnée y du composant
-     * @param valeur la valeur booléenne fixe du composant
+
      * 
      * @requires nom != null;
      * @requires !nom.isBlank();
@@ -27,21 +30,33 @@ class Constante extends Composant {
      * @ensures getX() == x;
      * @ensures getY() == y;
     */
-    public Constante(String nom, double x, double y, boolean valeur) {
+    public Constante(String nom, double x, double y, boolean val_user,Fil sortie) {
         super(nom, x, y);
-        this.valeur = valeur;
+        this.valeur_user=val_user;
+        if (valeur_user){
+            this.valeur=QuBool.TRUE;
+        }
+        else{
+            this.valeur=QuBool.FALSE;
+        }
+      this.sortie=sortie;
     }
-
+public Fil getSortie()
+{
+    return sortie;
+}
     /**
      * retourne toujours la valeur fixe de la constante
      * 
-     * @return la valeur booléenne de la constante
+     * @return la valeur de la constante
      * 
      * @pure
      */
 
     @Override
-    public boolean evaluer() {
+    public QuBool evaluer() {
+        sortie.setSignal(valeur);
         return valeur;
     }
 }
+

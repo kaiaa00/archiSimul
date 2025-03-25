@@ -9,6 +9,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree() != null ;
  */
+import java.io.Serializable;
 public class PorteNON extends Composant {
     private Fil entree;
 /**
@@ -32,7 +33,15 @@ public class PorteNON extends Composant {
      */
     public PorteNON(String nom, double x, double y, Fil entree) {
         super(nom, x, y);
+        if (entree == null) {
+        throw new NullPointerException("Le fil d'entrée ne peut pas être null");
+        }
         this.entree = entree;
+    }
+
+    public  Fil getEntree()
+    {
+        return this.entree;
     }
     /** 
      * Évalue la sortie de la porte NON.
@@ -43,7 +52,20 @@ public class PorteNON extends Composant {
      * @pure
      */
     @Override
-    public boolean evaluer() {
-        return !entree.getSignal();
+    public QuBool evaluer() {
+
+        QuBool a=entree.getSignal();
+        if (a==QuBool.ERROR || a==QuBool.NOTHING){
+            return QuBool.ERROR;
+        }
+        if (a==QuBool.FALSE){
+            return QuBool.TRUE;
+        }
+        else{
+            return QuBool.FALSE;
+        }
+
     }
 }
+
+

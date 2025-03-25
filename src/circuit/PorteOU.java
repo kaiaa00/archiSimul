@@ -1,4 +1,5 @@
 package circuit;
+import java.io.Serializable;
 /**
  * Une porte OU binaire qui hérite de la classe Composant.
  * Retourne un 1 lorsqu'au moins une entrée est mise à 1.
@@ -34,8 +35,19 @@ public class PorteOU extends Composant {
 
     public PorteOU(String nom, double x, double y, Fil entree1, Fil entree2) {
         super(nom, x, y);
+        if (entree1 == null || entree2 == null) {
+        throw new NullPointerException("Les fils d'entrée ne peuvent pas être null");
+        }
         this.entree1 = entree1;
         this.entree2 = entree2;
+    }
+
+    public Fil getEntree1() {
+        return this.entree1;
+    }
+
+    public Fil getEntree2() {
+        return this.entree2;
     }
     /**
      * Retourne l'état logique de la porte OU.
@@ -46,7 +58,28 @@ public class PorteOU extends Composant {
      * @pure
      */
     @Override
-    public boolean evaluer() {
-        return entree1.getSignal() || entree2.getSignal();
+    public QuBool evaluer() {
+        QuBool a=entree1.getSignal();
+        QuBool b=entree2.getSignal();
+        if(a==QuBool.ERROR || b==QuBool.ERROR){
+            return QuBool.ERROR;
+        }
+        if(a==QuBool.TRUE || b==QuBool.TRUE){
+            return QuBool.TRUE;
+        }
+        if (a==QuBool.FALSE && b==QuBool.NOTHING){
+            return QuBool.ERROR;
+        }
+        if (a==QuBool.NOTHING && b==QuBool.FALSE){
+            return QuBool.ERROR;
+        }
+        if (a==QuBool.NOTHING && b==QuBool.NOTHING){
+            return QuBool.ERROR;
+        }
+        else{
+            return QuBool.FALSE;
+        }
+
+
     }
 }

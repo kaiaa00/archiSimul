@@ -1,4 +1,5 @@
 package circuit;
+import java.io.Serializable;
 /**
  * Une porte ET binaire qui hérite de la classe Composant.
  * Retourne une valeur haute lorsque les deux entrées ont une valeur haute.
@@ -34,9 +35,21 @@ public class PorteET extends Composant {
      */
     public PorteET(String nom, double x, double y, Fil entree1, Fil entree2) {
         super(nom, x, y);
+        if (entree1 == null || entree2 == null) {
+        throw new NullPointerException("Les fils d'entrée ne peuvent pas être null");
+        }
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
+
+    public Fil getEntree1() {
+        return this.entree1;
+    }
+
+    public Fil getEntree2() {
+        return this.entree2;
+    }
+
     /**
      * Retourne l'état logique de la porte ET.
      * Une porte ET retourne true si et seulement si ses deux entrées sont true.
@@ -46,7 +59,19 @@ public class PorteET extends Composant {
      * @pure
      */
     @Override
-    public boolean evaluer() {
-        return entree1.getSignal() && entree2.getSignal();
+    public QuBool evaluer() {
+        QuBool a=entree1.getSignal();
+        QuBool b=entree2.getSignal();
+        if (a==QuBool.ERROR || b==QuBool.ERROR){
+            return QuBool.ERROR;
+        }
+        if(b==QuBool.FALSE || a==QuBool.FALSE ){
+            return QuBool.FALSE;
+        }
+        if(a==QuBool.NOTHING || b==QuBool.NOTHING){
+            return QuBool.ERROR;
+        }
+
+            return QuBool.TRUE;
     }
 }
