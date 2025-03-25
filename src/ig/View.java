@@ -116,11 +116,11 @@ public class View extends Application {
 
         TreeItem<String>wiring=new TreeItem<>("Wiring");
         TreeItem<String>arithmetic=new TreeItem<>("Arithmetic");
-            TreeItem<String>somm=new TreeItem<>("Adder");
-            TreeItem<String>soust=new TreeItem<>("Subtractor");
-            TreeItem<String>multi=new TreeItem<>("Multiplier");
-            TreeItem<String> div=new TreeItem<>("Negator");
-            TreeItem<String > neg=new TreeItem<>("Divider");
+            TreeItem<String>somm=new TreeItem<>(" + Adder");
+            TreeItem<String>soust=new TreeItem<>(" - Subtractor");
+            TreeItem<String>multi=new TreeItem<>(" x Multiplier");
+            TreeItem<String> div=new TreeItem<>(" ± Negator");
+            TreeItem<String > neg=new TreeItem<>(" ÷ Divider");
         arithmetic.getChildren().addAll(somm,soust,multi,div,neg);
 
         TreeItem<String>memory=new TreeItem<>("Memory");
@@ -128,13 +128,50 @@ public class View extends Application {
  TreeView<String> treeL=new TreeView<>(rootV);
  treeL.setShowRoot(true);
  treeL.setPrefWidth(230);
- treeL.setStyle("-fx-background-color: #ECF0F1; -fx-border-color: #2C3E50;");
+ treeL.setStyle("""
+            -fx-background-color: #2C3E50;
+            -fx-border-radius: 10px;
+            -fx-border-color: #1A252F;
+            -fx-font-family: Arial;
+            -fx-font-size: 14px;
+        """);
+
+        treeL.setCellFactory(tv -> new TreeCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    setFont(Font.font("Arial", 14));
+                    setStyle("-fx-text-fill: #2C3E50; -fx-padding: 5px;");
+
+                    // Effet de survol
+                    setOnMouseEntered(e -> setStyle("""
+                        -fx-background-color: #2980B9;
+                        -fx-background-radius: 5px;
+                        -fx-text-fill: #2C3E50;
+                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.7), 8, 0, 0, 2);
+                    """));
+                    setOnMouseExited(e -> setStyle("-fx-text-fill:#2C3E50; -fx-padding: 5px;"));
+                }
+            }
+        });
 
 VBox libraryBox=new VBox();
 libraryBox.getChildren().addAll(treeL);
         libraryBox.setPadding(new javafx.geometry.Insets(20));
         libraryBox.setSpacing(10);
-        libraryBox.setStyle("-fx-background-color: #BDC3C7; -fx-font-family: Arial; -fx-font-size: 14px;");
+        libraryBox.setStyle("""
+            -fx-background-color: #34495E;
+            -fx-border-radius: 10px;
+            -fx-padding: 15px;
+            -fx-border-color: #2C3E50;
+        """);
+
+
 
 
 
