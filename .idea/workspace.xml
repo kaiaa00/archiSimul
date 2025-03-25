@@ -5,8 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rec/SuperComposant.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rec/SuperComposant.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/circuit/=" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ig/MainInterface$Line.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ig/MainInterface$Point.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ig/MainInterface$Shape.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/ig/MainInterface.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Rec/SuperComposant.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ig/ControllerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ig/ControllerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ig/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ig/View.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,5 +71,16 @@
       <updated>1742570188020</updated>
     </task>
     <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/ig/View.java</url>
+          <line>26</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -20,6 +20,11 @@ public class ControllerView {
         this.circuit = circuit;
     }
 
+    //ajout pour superComposant
+    public Circuit getCircuit() {
+        return this.circuit;
+    }
+
     public void ajouterComposant(String nom) {
         Composant composant  ;
         Fil f1 =new Fil();
@@ -32,7 +37,7 @@ public class ControllerView {
                 composant = new PorteOU("OU", 150, 100,f1,f2 );
                 break;
             case "NON":
-             composant=new PorteNON("NON", 500, 100,f1);
+                composant=new PorteNON("NON", 500, 100,f1);
                 break;
 
             default:
@@ -42,6 +47,7 @@ public class ControllerView {
 
         vue.redessinerCanvas();
     }
+
 
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
@@ -113,9 +119,8 @@ public class ControllerView {
       val =!val;
       Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
       circuit.ajouterComposant(constante);
-
-      vue.redessinerCanvas();
-  }
+        vue.redessinerCanvas();
+    }
     public void ajouterFil(Fil f ) {
 
         circuit.ajouterFil(f);
@@ -128,10 +133,12 @@ public class ControllerView {
         return circuit.getComposants();
     }
 
-public ArrayList<Fil> getFils()
-{
-    return  circuit.getFils();
-}
+
+    public  ArrayList<Fil> getFils()
+    {
+        return  circuit.getFils();
+    }
+
     public void simulerCircuit() {
         circuit.simuler();
     }
@@ -174,12 +181,12 @@ public ArrayList<Fil> getFils()
     }
     public Color getCouleur(Fil fil) {
         return switch (fil.getSignal()) {
-                    case FALSE -> Color.DARKGREEN;
-                    case TRUE -> Color.LIGHTGREEN;
-                    case ERROR -> Color.RED;
-                    default -> Color.BLUE;
-                };
-            }
+            case FALSE -> Color.DARKGREEN;
+            case TRUE -> Color.LIGHTGREEN;
+            case ERROR -> Color.RED;
+            default -> Color.BLUE;
+        };
+    }
 
     public void deleteFil(Fil f) {
         if (!getFils().isEmpty()) {
