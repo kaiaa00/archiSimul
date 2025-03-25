@@ -1,5 +1,6 @@
 package ig;
-
+import Rec.SuperComposantView;
+import Rec.SuperComposant;
 import circuit.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -19,7 +20,7 @@ import javafx.stage.Stage;
 
 import java.util.List;
 /*  j'ai toujours le probleme des fils (PorteET/PorteNON)
-* et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
+ * et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
 public class View extends Application {
     private ControllerView controller;
     private Canvas canvas;
@@ -29,6 +30,7 @@ public class View extends Application {
     private double offsetX, offsetY; // pour le deplacement des composants sur canvas
     private boolean surPoint = false;  // le point de connexion qui a ete cliqué
     private boolean entree1 = false;
+    private SuperComposantView superComposantView;
 
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
 
@@ -38,8 +40,10 @@ public class View extends Application {
         canvas = new Canvas(900, 600);
         gc = canvas.getGraphicsContext2D();
         dessinerCanvas();
-
+        SuperComposant superComposant = new SuperComposant("SuperComposant1", 0, 0, controller.getCircuit());
+        superComposantView = new SuperComposantView(canvas, gc, superComposant);
         //  les  Boutons
+        Button superComposantButton = StyledButton("SUPER-COMP");
         Button ConstanteButton = StyledButton("CONSTANTE");
         Button SortieButton = StyledButton("OUTPUT");
         Button EtButton = StyledButton("AND");
@@ -49,7 +53,7 @@ public class View extends Application {
         Button ResetButton = StyledButton("RESET");
         Button helpButton = StyledButton("HELP");
 
-        HBox buttonBox = new HBox(15, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
+        HBox buttonBox = new HBox(15, superComposantButton, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
         buttonBox.setPadding(new Insets(15));
         buttonBox.setAlignment(Pos.CENTER);
         buttonBox.setStyle("-fx-background-color: #2C3E50;");
@@ -63,7 +67,7 @@ public class View extends Application {
         primaryStage.setTitle("Logisim - Clone");
         primaryStage.setScene(scene);
         primaryStage.show();
-       // ajout des racourcis
+        // ajout des racourcis
 
         KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN); //
         KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
@@ -75,9 +79,9 @@ public class View extends Application {
         scene.setOnKeyPressed(event -> {
             if (fermerApp.match(event))
                 primaryStage.close();
-             else if (pleinEcran.match(event))
+            else if (pleinEcran.match(event))
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
-             else if (afficherMessage.match(event)) {
+            else if (afficherMessage.match(event)) {
                 System.out.println("CTRL + M : Affichage d'un message");
             } else if (supprimerElement.match(event)) {
                 System.out.println("CTRL + D : Suppression de l'élément");
@@ -86,7 +90,7 @@ public class View extends Application {
             }
         });
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        GestionnairesEvenements(superComposantButton, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         redessinerCanvas();
     }
 
@@ -101,10 +105,21 @@ public class View extends Application {
     }
 // si un bouton composant a ete cliqué , on va creer directement une instance de ce composant
 
-    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
+    private void GestionnairesEvenements(Button superComposantButton,  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
+        superComposantButton.setOnAction(e -> {
+            superComposantView.resetCanvas();
+            superComposantView.afficherSuperComposant();
+        });
+
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();
             redessinerCanvas();
+        });
+        //action pour le superComposant
+        superComposantButton.setOnAction(e -> {
+            controller.ajouterComposant("SUPER-C");
+            superComposantView.resetCanvas();
+            superComposantView.afficherSuperComposant();
         });
 
         EtButton.setOnAction(e -> {
@@ -544,6 +559,4 @@ public class View extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
-
 }

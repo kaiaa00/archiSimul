@@ -20,6 +20,11 @@ public class ControllerView {
         this.circuit = circuit;
     }
 
+    //ajout pour superComposant
+    public Circuit getCircuit() {
+        return this.circuit;
+    }
+
     public void ajouterComposant(String nom) {
         Composant composant  ;
         Fil f1 =new Fil();
@@ -32,7 +37,7 @@ public class ControllerView {
                 composant = new PorteOU("OU", 150, 100,f1,f2 );
                 break;
             case "NON":
-             composant=new PorteNON("NON", 500, 100,f1);
+                composant=new PorteNON("NON", 500, 100,f1);
                 break;
 
             default:
@@ -43,23 +48,23 @@ public class ControllerView {
         vue.redessinerCanvas();
     }
 
-public void  ajouterSortie()
-{
-    Fil f2 =new Fil();
-    Composant s =new Sortie("Sortie" ,50,70,f2) ;
-    circuit.ajouterComposant(s);
-    vue.redessinerCanvas();
-}
+    public void  ajouterSortie()
+    {
+        Fil f2 =new Fil();
+        Composant s =new Sortie("Sortie" ,50,70,f2) ;
+        circuit.ajouterComposant(s);
+        vue.redessinerCanvas();
+    }
     public  void ajouterConstant()
-  {
-      Fil f2 =new Fil();
-      boolean nouvelleValeur= val;
-      val =!val;
-      Composant constante =new Constante("CONSTANTE", 20,20,nouvelleValeur,f2);
-      circuit.ajouterComposant(constante);
+    {
+        Fil f2 =new Fil();
+        boolean nouvelleValeur= val;
+        val =!val;
+        Composant constante =new Constante("CONSTANTE", 20,20,nouvelleValeur,f2);
+        circuit.ajouterComposant(constante);
 
-      vue.redessinerCanvas();
-  }
+        vue.redessinerCanvas();
+    }
     public void ajouterFil(Fil f ) {
 
         circuit.ajouterFil(f);
@@ -72,10 +77,10 @@ public void  ajouterSortie()
         return circuit.getComposants();
     }
 
-public  ArrayList<Fil> getFils()
-{
-    return  circuit.getFils();
-}
+    public  ArrayList<Fil> getFils()
+    {
+        return  circuit.getFils();
+    }
     public void simulerCircuit() {
         circuit.simuler();
     }
@@ -105,11 +110,11 @@ public  ArrayList<Fil> getFils()
     }
     public Color getCouleur(Fil fil) {
         return switch (fil.getSignal()) {
-                    case FALSE -> Color.DARKGREEN;
-                    case TRUE -> Color.LIGHTGREEN;
-                    case ERROR -> Color.RED;
-                    default -> Color.BLUE;
-                };
-            }
+            case FALSE -> Color.DARKGREEN;
+            case TRUE -> Color.LIGHTGREEN;
+            case ERROR -> Color.RED;
+            default -> Color.BLUE;
+        };
+    }
 
 }

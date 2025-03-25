@@ -1,7 +1,6 @@
-
 package ig;
 import circuit.* ;
-
+import Rec.*;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
@@ -21,7 +20,7 @@ public class MainInterface extends Application {
 
     private final List<Shape> shapes = new ArrayList<>(); // Liste des formes
     private final List<Line> lines = new ArrayList<>(); // Liste des lignes
-   // private List<Composant> composants=new ArrayList<>();
+    // private List<Composant> composants=new ArrayList<>();
 
     private Point startPoint = null; // Point de départ pour dessiner une ligne
     private boolean isDrawingLine = false; // Mode dessin de ligne
@@ -38,10 +37,19 @@ public class MainInterface extends Application {
         Button notButton = new Button("Not");
         Button cleanButton = new Button("Clean");
         Button simulateButton =new Button("Simulate");
+        Button superComposantButton = new Button("Super-Composant");
 
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         drawDottedBackground(gc, canvas);
+
+        //ajout gestion du boutton superComposant
+        SuperComposant superComposant = new SuperComposant("SuperComp1", 0, 0, new Circuit());
+        SuperComposantView superComposantView = new SuperComposantView(canvas, gc, superComposant); 
+        superComposantButton.setOnAction(e -> {
+            superComposantView.resetCanvas();
+            superComposantView.afficherSuperComposant();
+        });
 
         HBox buttonBox = new HBox(6, andButton, orButton, notButton,simulateButton, cleanButton ,helpButton);
         buttonBox.setPadding(new Insets(10));
@@ -133,13 +141,13 @@ public class MainInterface extends Application {
         // Gestion du relachement de la souris
         canvas.setOnMouseReleased(e -> {
             if (isDrawingLine) {
-                 boolean lineAdded = false ;
+                boolean lineAdded = false ;
                 // Finaliser la ligne en la connectant à un point
                 for (Shape shape : shapes) {
                     Point endPoint = shape.getClickedPoint(e.getX(), e.getY());
                     if (endPoint != null && endPoint != startPoint) {
                         lines.add(new Line(startPoint, endPoint));
-                         lineAdded=true ;
+                        lineAdded=true ;
                         break;
                     }
                 }
@@ -235,7 +243,7 @@ public class MainInterface extends Application {
         public boolean isInside(double mouseX, double mouseY) {
             return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
         }
-          // deplacer la forme
+        // deplacer la forme
         public void moveTo(double newX, double newY) {
             this.x = newX;
             this.y = newY;
@@ -282,5 +290,5 @@ public class MainInterface extends Application {
             this.start = start;
             this.end = end;
         }
-    }}
-
+    }
+}
