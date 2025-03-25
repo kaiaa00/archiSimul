@@ -2,7 +2,6 @@ package ig;
 
 import circuit.*;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
@@ -99,17 +98,43 @@ public class View extends Application {
 
         // la bibliothèque
 
-        ListView<String> libraryList = new ListView<>();
-        libraryList.setPrefWidth(230);
-       libraryList.setStyle("-fx-background-color: #ECF0F1; -fx-border-color: #2C3E50;");
+        // racine de l'arborescence
 
-        VBox libraryBox = new VBox(new Label("Library"), libraryList);
-        libraryBox.setPadding(new Insets(40));
+        TreeItem<String> rootV =new TreeItem<>("Library");
+        rootV.setExpanded(true);
+
+        //categories principales
+
+        TreeItem<String>main=new TreeItem<>("Main");
+        TreeItem<String>gates=new TreeItem<>("Gates");
+            TreeItem<String>gate1= new TreeItem<>("AND Gate");
+            TreeItem<String>gate2=new TreeItem<>("OR Gate");
+            TreeItem<String>gate3=new TreeItem<>("NOT Gate");
+            TreeItem<String>gate4=new TreeItem<>("XOR Gate");
+            TreeItem<String>gate5=new TreeItem<>("NAND Gate");
+        gates.getChildren().addAll(gate1,gate2,gate3,gate4,gate5);
+
+        TreeItem<String>wiring=new TreeItem<>("Wiring");
+        TreeItem<String>arithmetic=new TreeItem<>("Arithmetic");
+            TreeItem<String>somm=new TreeItem<>("Adder");
+            TreeItem<String>soust=new TreeItem<>("Subtractor");
+            TreeItem<String>multi=new TreeItem<>("Multiplier");
+            TreeItem<String> div=new TreeItem<>("Negator");
+            TreeItem<String > neg=new TreeItem<>("Divider");
+        arithmetic.getChildren().addAll(somm,soust,multi,div,neg);
+
+        TreeItem<String>memory=new TreeItem<>("Memory");
+  rootV.getChildren().addAll(main,wiring,gates,arithmetic,memory);
+ TreeView<String> treeL=new TreeView<>(rootV);
+ treeL.setShowRoot(true);
+ treeL.setPrefWidth(230);
+ treeL.setStyle("-fx-background-color: #ECF0F1; -fx-border-color: #2C3E50;");
+
+VBox libraryBox=new VBox();
+libraryBox.getChildren().addAll(treeL);
+        libraryBox.setPadding(new javafx.geometry.Insets(20));
         libraryBox.setSpacing(10);
-        libraryBox.setStyle("-fx-background-color: #BDC3C7;-fx-font-family: Arial ;-fx-font-size: 14px");
-
-        libraryList.getItems().addAll("Main","Wiring","Gates", "Arithmetic","Memory");
-
+        libraryBox.setStyle("-fx-background-color: #BDC3C7; -fx-font-family: Arial; -fx-font-size: 14px;");
 
 
 
@@ -117,9 +142,8 @@ public class View extends Application {
         // 5️⃣ Organisation principale
         BorderPane root = new BorderPane();
         root.setTop(topToolbar);
-        root.setLeft(libraryBox);
         root.setRight(canvas);
-
+        root.setLeft(libraryBox);
         root.setStyle("-fx-background-color: #34495E;");
         BorderPane.setMargin(canvas, new Insets(0, 50, 0, 0));
 
