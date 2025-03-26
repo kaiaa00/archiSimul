@@ -20,10 +20,6 @@ public class ControllerView {
         this.circuit = circuit;
     }
 
-    //ajout pour superComposant
-    public Circuit getCircuit() {
-        return this.circuit;
-    }
 
     public void ajouterComposant(String nom) {
         Composant composant  ;
@@ -47,7 +43,6 @@ public class ControllerView {
 
         vue.redessinerCanvas();
     }
-
 
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
