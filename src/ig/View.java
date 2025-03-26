@@ -53,9 +53,8 @@ public class View extends Application {
 
         SuperComposant superComposant = new SuperComposant("SuperComposant1", 0, 0, controller.getCircuit());
         superComposantView = new SuperComposantView(canvas, gc, superComposant);
-        //  les  Boutons
+        //  le  Bouton supercomp
         Button superComposantButton = StyledButton("SUPER-COMP");
-        Button ConstanteButton = StyledButton("CONSTANTE");
 
 
         //  les Boutons
@@ -187,7 +186,7 @@ public class View extends Application {
 
 
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,openItem,saveItem,superComposantButton);
+        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,superComposantButton,openItem,saveItem);
 
         redessinerCanvas();
     }

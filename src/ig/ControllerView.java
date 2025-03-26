@@ -27,10 +27,6 @@ public class ControllerView {
         this.circuit = circuit;
     }
 
-    //ajout pour superComposant
-    public Circuit getCircuit() {
-        return this.circuit;
-    }
 
     public void ajouterComposant(String nom) {
         Composant composant  ;
@@ -56,20 +52,6 @@ public class ControllerView {
     }
 
 
-    public void  ajouterSortie()
-    {
-        Fil f2 =new Fil();
-        Composant s =new Sortie("Sortie" ,50,70,f2) ;
-        circuit.ajouterComposant(s);
-        vue.redessinerCanvas();
-    }
-    public  void ajouterConstant()
-    {
-        Fil f2 =new Fil();
-        boolean nouvelleValeur= val;
-        val =!val;
-        Composant constante =new Constante("CONSTANTE", 20,20,nouvelleValeur,f2);
-        circuit.ajouterComposant(constante);
 
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
