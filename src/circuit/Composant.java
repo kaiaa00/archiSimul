@@ -1,11 +1,14 @@
 package circuit;
+
+import java.io.Serializable;
+
 /**
  * Une classe abstraite Composant caractérisé par un nom et des coordonnées (x, y) dans le plan ArchSimul.
  * 
  * @invariant getNom() != null;
  * @invariant !getNom().isBlank();
  */
-public abstract class Composant {
+public abstract class Composant implements Serializable{
     private String nom;
     private double x, y; 
     /**

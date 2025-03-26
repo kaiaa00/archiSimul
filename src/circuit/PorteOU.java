@@ -1,4 +1,7 @@
 package circuit;
+
+import java.io.Serializable;
+
 /**
  * Une porte OU binaire qui hérite de la classe Composant.
  * Retourne un 1 lorsqu'au moins une entrée est mise à 1.
@@ -9,7 +12,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-public class PorteOU extends Composant {
+public class PorteOU extends Composant implements Serializable{
     private Fil entree1;
     private Fil entree2;
 /**
