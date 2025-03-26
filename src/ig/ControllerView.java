@@ -6,22 +6,15 @@ import Fich.*;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
-
 import java.util.ArrayList;
-
-
-
 
 public class ControllerView {
 
     private final View vue;
     private final Circuit circuit;
     private boolean val =true;
-    private SauvgardeSession sauvgardeSession = new SauvgardeSession();
+    private final SauvgardeSession sauvgardeSession = new SauvgardeSession();
     Text statusText = new Text();
-
-
     public ControllerView(View vue, Circuit circuit) {
         this.vue = vue;
         this.circuit = circuit;
@@ -135,7 +128,7 @@ public class ControllerView {
         return circuit.getComposants();
     }
 
-public  ArrayList<Fil> getFils()
+public ArrayList<Fil> getFils()
 {
     return  circuit.getFils();
 }
@@ -149,14 +142,22 @@ public  ArrayList<Fil> getFils()
         circuit.getComposants().clear();
         vue.redessinerCanvas();
     }
+ public  void  deleteComposant() {
+        if(!getComposants().isEmpty())
+         {
+         getComposants().remove(circuit.getComposants().size() - 1);
+         vue.redessinerCanvas();
+       }
+ }
 
-   public  void  deleteFil(Fil f)
-   {
-       getFils().remove(f);
-   }
     public  void deleteComposant(Composant c)
     {
-        getComposants().remove(c);
+        if(!getComposants().isEmpty()){
+            getComposants().remove(c);
+            
+            vue.redessinerCanvas();
+        }
+
     }
     public  Color getCouleurComp(Composant c)
     {
@@ -180,4 +181,13 @@ public  ArrayList<Fil> getFils()
                 };
             }
 
+    public void deleteFil(Fil f) {
+        if (!getFils().isEmpty()) {
+            getFils().remove(f);
+            vue.getFilsansDest().remove(f);
+            f.getSource().clear();
+            f.getDestination().clear();
+            vue.redessinerCanvas();
+        }
+    }
 }

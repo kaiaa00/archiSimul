@@ -19,13 +19,12 @@ import javafx.stage.Stage;
 
 import java.util.*;
 
-//je dois trouver un moyen de faire : que le composant source prend aussi la valeur du composant dest,
-// je dois trouver un moyen pour qu'un fil parte à chaque point de connexion
 public class View extends Application {
     private static ControllerView controller;
     private Canvas canvas;
     private GraphicsContext gc;
     private boolean simulateActive = false; // pour savoir si le bouton de simulation a été activé
+    private  Fil filselect=null;
     private Composant composantSelect = null;  // le composant qui a ete cliqué
     private double offsetX, offsetY; // pour le déplacement des composants sur canvas
     private boolean surPoint = false;  // le point de connexion qui a ete cliqué
@@ -55,6 +54,7 @@ public class View extends Application {
         MenuItem openItem=new MenuItem("Open");
         MenuItem saveItem=new MenuItem("Save");
         MenuItem importItem = new MenuItem("Import");
+        /*action sur import*/
         MenuItem exitItem = new MenuItem("Exit");
         exitItem.setOnAction(e->System.exit(0));
         fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
@@ -64,21 +64,21 @@ public class View extends Application {
         MenuItem rmCircuit=new MenuItem("Remove Circuit");
         projetMenu.getItems().addAll(addCircuit,rmCircuit);
 
+        Menu editMenu =StyleMenu("Edit");
+          MenuItem deleteItem=new MenuItem("Delete       Ctrl+D");
+          deleteItem.setOnAction(e->controller.deleteComposant());
+          MenuItem selectAllItem=new MenuItem("Selected All         supprimer");
+          editMenu.getItems().addAll(deleteItem,selectAllItem);
         Menu helpMenu=StyleMenu("Help");
         MenuItem tutorialItem = new MenuItem("Tutorial");
         MenuItem userGuideItem = new MenuItem("User Guide");
         helpMenu.getItems().addAll(tutorialItem,userGuideItem);
 
-        menuBar.getMenus().addAll(fileMenu,projetMenu,helpMenu);
-
-
-
-
+        menuBar.getMenus().addAll(fileMenu,editMenu,projetMenu,helpMenu);
 
         HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
         buttonBox.setPadding(new Insets(20,100,15,0));
         buttonBox.setAlignment(Pos.TOP_RIGHT);
-
 
 
 
@@ -93,14 +93,13 @@ public class View extends Application {
 
         // la bibliothèque
 
-        // racine de l'arborescence
-
         TreeItem<String> rootV =new TreeItem<>("Library");
         rootV.setExpanded(true);
 
         //categories principales
 
         TreeItem<String>main=new TreeItem<>("Main");
+        /*pour import */
         TreeItem<String>gates=new TreeItem<>("Gates");
         TreeItem<String>gate1= new TreeItem<>("AND Gate");
         TreeItem<String>gate2=new TreeItem<>("OR Gate");
@@ -143,7 +142,7 @@ public class View extends Application {
         // ajout des raccourcis
         KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
         KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
-        KeyCombination afficherMessage = new KeyCodeCombination(KeyCode.M, KeyCombination.CONTROL_DOWN);
+        KeyCombination suppAll = new KeyCodeCombination(KeyCode.DELETE);
         KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN);
 
         // Ajouter un écouteur d'événements clavier
@@ -153,11 +152,18 @@ public class View extends Application {
                 primaryStage.close();
             else if (pleinEcran.match(event))
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
-            else if (afficherMessage.match(event)) {
-                System.out.println("CTRL + M : Affichage d'un message");
-            } else if (supprimerElement.match(event)) {
-                System.out.println("CTRL + D : Suppression de l'élément");
+            else if (supprimerElement.match(event)) {
+                if (composantSelect!=null)
+                {  controller.deleteComposant(composantSelect);
+                    composantSelect=null;
+                } else if (filselect!=null) {
+                    controller.deleteFil(filselect);
+                    filselect=null;
+                }
+            }
 
+            else if (suppAll.match(event)) {
+               controller.resetCircuit();
             }
         });
 
@@ -251,9 +257,6 @@ public class View extends Application {
             controller.resetCircuit();
             redessinerCanvas();
         });
-<<<<<<< HEAD
-
-=======
         openItem.setOnAction(e ->{
             controller.ouvrirCircuit();
             redessinerCanvas();
@@ -264,7 +267,7 @@ public class View extends Application {
         } );
 
         // la gestion de la souris
->>>>>>> 4a8e1eb (update save et open)
+
         canvas.setOnMousePressed(e -> pressionSouris(e.getX(), e.getY()));
         canvas.setOnMouseDragged(e -> glisserSouris(e.getX(), e.getY()));
         canvas.setOnMouseReleased(e -> relachementSouris(e.getX(), e.getY()));
@@ -299,19 +302,14 @@ public class View extends Application {
             colorComp = controller.getCouleurComp(c);
 
             if (c instanceof Constante) {
-
-
                 gc.setFill(colorComp);
                 gc.fillRect(c.getX(), c.getY(), 20, 20);
-
-
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeRect(c.getX(), c.getY(), 20, 20);
 
                 gc.setFill(colorComp);
                 gc.fillOval(c.getX() + 15, c.getY() + 6, 10, 10);
-
 
                 gc.setFill(Color.WHITE);
                 gc.setFont(new Font("Arial", 15));
@@ -336,8 +334,6 @@ public class View extends Application {
                 } else {
                     texte = "0";
                 }
-
-
                 gc.setFill(Color.WHITE);
                 gc.setFont(new Font("Arial", 15));
                 gc.fillText(texte, c.getX() + 10, c.getY() + 20);
@@ -352,7 +348,6 @@ public class View extends Application {
                         gc.setLineWidth(3);
                         gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 40, 350);
 
-
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
@@ -366,29 +361,23 @@ public class View extends Application {
                         gc.setLineWidth(3);
                         gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 60, 60);
 
-
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
                         Color val = controller.getCouleur(et.getEntree1());
-
                         dessinerPoint(val, c, et.getEntree2());
                     }
                     case PorteNON non -> {
-
                         gc.setStroke(Color.BLACK);
                         gc.setLineWidth(3);
                         gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 50, 50);
-
 
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
                         Color val = controller.getCouleur(non.getEntree());
-
                         gc.setFill(val);
                         gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
-
                     }
                     default -> {
                     }
@@ -412,7 +401,6 @@ public class View extends Application {
             else
                 destPoint=filsSansDes.get(fil);
 
-
             if (sourcePoint != null &&  destPoint != null)
                 gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
                         destPoint.getX(), destPoint.getY());
@@ -426,7 +414,6 @@ public class View extends Application {
         gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10);
 
         filColour = controller.getCouleur(entree2);
-
         gc.setFill(filColour);
         gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
     }
@@ -439,23 +426,28 @@ public class View extends Application {
             for (Fil f : controller.getFils())
                 if (f.equals(fil))
                     return controller.getCouleur(f);
-
         }
         return Color.BLUE;
     }
 
 
     private void pressionSouris(double x, double y) {
+       filselect=trouverFilClique(x,y);
+       if (filselect != null) {
+           composantSelect=null;
+           return;
+       }
         for (Composant c : controller.getComposants()) {
             if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 15, 5) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x, y, c.getX() + 15, c.getY() + 6, 5) ||          //sortie de la constante
+                    estSurLePoint(x, y, c.getX() + 20, c.getY() + 10, 5) ||          //sortie de la constante
                     estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)
             ) {
 
                 composantSelect = c;
+                filselect=null;
                 surPoint = true;
                 posX = x;
                 posY = y;
@@ -495,7 +487,7 @@ public class View extends Application {
         }
     }
 
-    //
+
     private void glisserSouris(double x, double y) {
 
         //déplacer le composant avec la souris
@@ -594,14 +586,11 @@ public class View extends Application {
         posX = -1;
         posY = -1;
 
-
-        // Désélectionner le composant sélectionné et le point de connexion cliqué
-        composantSelect = null;
         surPoint = false;
         redessinerCanvas(); // Toujours redessiner après le relâchement
     }
 
-    // pour verifier si la souris est sur un point
+    // pour verifier si la souris est sur un point de connexion
     private boolean estSurLePoint(double mouseX, double mouseY, double pointX, double pointY, double rayon) {
 
         return Math.abs(mouseX - pointX) <= rayon && Math.abs(mouseY - pointY) <= rayon;
@@ -630,7 +619,6 @@ public class View extends Application {
         }
         return null;
     }
-
     private Point2D trouverPointSortie(List<Composant> sources) {
         if (!sources.isEmpty()) {
             Composant src = sources.getFirst();
@@ -648,7 +636,7 @@ public class View extends Application {
         }
         return null;
     }
-
+    // renvoie le point d'entrée du fil
     private Point2D trouverPointEntree(Composant dest ,Fil fil) {
         switch (dest) {
             case null -> {
@@ -684,9 +672,50 @@ public class View extends Application {
         return null ;
 
     }
+    // renvoie le fil qui a été cliqué
+    private Fil trouverFilClique(double x, double y) {
+        double tolerance = 5; // Tolérance en pixels
+
+          // Vérifier les fils connectés ou temporaires
+        for (Fil fil : controller.getFils()) {
+            Point2D source = trouverPointSortie(fil.getSource());
+            Point2D dest;
+
+            // Utiliser la position temporaire si la destination est vide
+            if (fil.getDestination().isEmpty()) {
+                dest = filsSansDes.get(fil);
+            } else {
+                dest = trouverPointEntree(fil.getDestination().getFirst(),fil);
+            }
+
+            if (source == null || dest == null) continue;
+
+            // Calculer la distance du click à la ligne
+            double distance = distancePointALigne(x, y, source.getX(), source.getY(), dest.getX(), dest.getY());
+            if (distance < tolerance) {
+                return fil;
+            }
+        }
+        return null;
+    }
+    // cette methode permet de calculer  la distance entre le point  (px,py) la droite ((x1,y1),(x2,y2))
+    private double distancePointALigne(double px, double py, double x1, double y1, double x2, double y2) {
+        // Équation de la ligne : ax + by + c = 0
+        double a = y2 - y1;
+        double b = x1 - x2;
+        double c = x2*y1 - x1*y2;
+
+        return Math.abs(a*px + b*py + c) / Math.sqrt(a*a + b*b);
+    }
+    //  renvoie  le Map des fils qui n'ont pas de composant destination
+    public Map<Fil, Point2D> getFilsansDest() {
+        return filsSansDes;
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
+
 
 }
 
