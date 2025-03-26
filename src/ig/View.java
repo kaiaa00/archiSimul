@@ -161,7 +161,7 @@ public class View extends Application {
             }
         });
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,openItem,saveItem);
         redessinerCanvas();
     }
 
@@ -216,7 +216,7 @@ public class View extends Application {
 
 
 
-    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton) {
+    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton , MenuItem openItem ,MenuItem saveItem) {
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();
             redessinerCanvas();
@@ -251,7 +251,20 @@ public class View extends Application {
             controller.resetCircuit();
             redessinerCanvas();
         });
+<<<<<<< HEAD
 
+=======
+        openItem.setOnAction(e ->{
+            controller.ouvrirCircuit();
+            redessinerCanvas();
+        } );
+        saveItem.setOnAction(e ->{
+            controller.sauvgarderCircuit();
+            redessinerCanvas();
+        } );
+
+        // la gestion de la souris
+>>>>>>> 4a8e1eb (update save et open)
         canvas.setOnMousePressed(e -> pressionSouris(e.getX(), e.getY()));
         canvas.setOnMouseDragged(e -> glisserSouris(e.getX(), e.getY()));
         canvas.setOnMouseReleased(e -> relachementSouris(e.getX(), e.getY()));

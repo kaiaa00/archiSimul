@@ -1,7 +1,9 @@
 package circuit;
 import java.util.*;
 
-public class Fil {
+import java.io.Serializable;
+
+public class Fil implements Serializable{
     private List<Composant> source;
     private List<Composant> destination;
     private QuBool signal;

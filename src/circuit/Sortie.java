@@ -1,8 +1,10 @@
 package circuit;
 import java.util.*;
 
+import java.io.Serializable;
 
-public class Sortie extends Composant {
+
+public class Sortie extends Composant implements Serializable{
     private Fil entree;
     
     public Sortie(String nom, double x, double y, Fil entree) {

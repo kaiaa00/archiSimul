@@ -1,10 +1,15 @@
 package ig;
-
+import java.io.*;
 import circuit.*;
 import javafx.scene.paint.Color;
+import Fich.*;
+import javafx.scene.text.Text;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 
 import java.util.ArrayList;
+
 
 
 
@@ -13,6 +18,8 @@ public class ControllerView {
     private final View vue;
     private final Circuit circuit;
     private boolean val =true;
+    private SauvgardeSession sauvgardeSession = new SauvgardeSession();
+    Text statusText = new Text();
 
 
     public ControllerView(View vue, Circuit circuit) {
@@ -43,7 +50,63 @@ public class ControllerView {
         vue.redessinerCanvas();
     }
 
-public void  ajouterSortie()
+    public void ouvrirCircuit() {
+        FileChooser fileChooser = new FileChooser();
+        Stage newStage = new Stage();
+        fileChooser.setTitle("Ouvrir");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("ArchSimul files (*.archsimul)", "*.archsimul"));
+        File file = fileChooser.showOpenDialog(newStage);
+
+        if (file != null) {
+            try {
+                // Ouvrir le circuit
+                Circuit c = sauvgardeSession.open(file.getPath());
+                if (c != null) {
+                    this.circuit.setComposants(c.getComposants());
+                    this.circuit.setFils(c.getFils());
+                    // Logs de débogage
+                    System.out.println("Circuit ouvert avec succès !");
+                    System.out.println("Nombre de composants : " + this.circuit.getComposants().size());
+                    System.out.println("Nombre de fils : " + this.circuit.getFils().size());
+
+                    vue.redessinerCanvas();
+                    statusText.setText("Circuit ouvert avec succès !");
+                } else {
+                    statusText.setText("Erreur lors de l'ouverture du circuit.");
+                }
+            } catch (Exception ex) {
+                statusText.setText("Erreur lors de l'ouverture : " + ex.getMessage());
+            }
+        }
+    }
+    public void sauvgarderCircuit(){
+        FileChooser fileChooser = new FileChooser();
+        Stage newStage = new Stage();
+        fileChooser.setTitle("Sauvegarder");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("ArchSimul files (*.archsimul)", "*.archsimul"));
+        File file = fileChooser.showSaveDialog(newStage);
+
+        if (file != null) {
+            if (!file.getPath().endsWith(".archsimul")) {
+                file = new File(file.getPath() + ".archsimul");
+            }
+            try {
+                // Sauvegarder le circuit
+                Circuit c = this.circuit; // Remplacez par votre objet circuit
+                // Log de débogage : vérifier le contenu du circuit
+                System.out.println("Nombre de composants à sauvegarder : " + c.getComposants().size());
+                System.out.println("Nombre de fils à sauvegarder : " + c.getFils().size());
+
+                sauvgardeSession.save(c, file.getPath());
+                statusText.setText("Circuit sauvegardé avec succès !");
+            } catch (IOException ex) {
+                statusText.setText("Erreur lors de la sauvegarde : " + ex.getMessage());
+            }
+        }
+    }
+
+
+    public void  ajouterSortie()
 {
     Fil f2 =new Fil();
     Composant s =new Sortie("Sortie" ,50,70,f2) ;

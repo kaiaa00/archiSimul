@@ -1,8 +1,10 @@
 package circuit;
 import java.util.*;
 
+import java.io.Serializable;
 
-public class Constante extends Composant {
+
+public class Constante extends Composant implements Serializable{
     /**
     * Un composant constant représentant une valeur fixe (true ou false).
     * Une constante est caractérisée par :

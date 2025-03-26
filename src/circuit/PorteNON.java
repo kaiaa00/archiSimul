@@ -1,4 +1,7 @@
 package circuit;
+
+import java.io.Serializable;
+
 /**
  * Une porte NON unaire qui hérite de la classe Composant.
  * Inverse la valeur d'entrée.Si l'entrée est 1 (true), la sortie sera 0 (false), et inversement( Un 1 devient un 0 et un 0 devient un 1)
@@ -9,7 +12,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree() != null ;
  */
-public class PorteNON extends Composant {
+public class PorteNON extends Composant implements Serializable{
     private Fil entree;
 /**
      * Initialise une nouvelle porte NON avec les caractéristiques spécifiées.

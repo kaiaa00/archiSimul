@@ -1,5 +1,7 @@
 package circuit;
 
+import java.io.Serializable;
+
 /**
  * Une porte ET binaire qui hérite de la classe Composant.
  * Retourne une valeur haute lorsque les deux entrées ont une valeur haute.
@@ -10,7 +12,7 @@ package circuit;
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-public class PorteET extends Composant {
+public class PorteET extends Composant implements Serializable {
     private Fil entree1;
     private Fil entree2;
  /**

@@ -1,6 +1,9 @@
 package circuit;
 import java.util.*;
-public class Circuit {
+
+import java.io.Serializable;
+
+public class Circuit implements Serializable {
     private ArrayList<Composant> composants;
     private ArrayList<Fil> fils;
     private static final int MAX_ITERATIONS=100;
@@ -18,6 +21,13 @@ public class Circuit {
 
     public void ajouterFil(Fil fil) {
         fils.add(fil);
+    }
+    public void setComposants(ArrayList<Composant> composants) {
+        this.composants = composants;
+    }
+
+    public void setFils(ArrayList<Fil> fils) {
+        this.fils = fils;
     }
 
     public ArrayList<Composant> getComposants(){
