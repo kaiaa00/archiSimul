@@ -74,10 +74,6 @@ public class View extends Application {
         exitItem.setOnAction(e->System.exit(0));
         fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
 
-        HBox buttonBox = new HBox(15, superComposantButton, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton, helpButton);
-        buttonBox.setPadding(new Insets(15));
-        buttonBox.setAlignment(Pos.CENTER);
-        buttonBox.setStyle("-fx-background-color: #2C3E50;");
 
 
         Menu projetMenu =StyleMenu("Project");
@@ -97,7 +93,7 @@ public class View extends Application {
 
         menuBar.getMenus().addAll(fileMenu,editMenu,projetMenu,helpMenu);
 
-        HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton);
+        HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton);
         buttonBox.setPadding(new Insets(20,100,15,0));
         buttonBox.setAlignment(Pos.TOP_RIGHT);
 
@@ -166,6 +162,7 @@ public class View extends Application {
         KeyCombination suppAll = new KeyCodeCombination(KeyCode.DELETE);
         KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN);
 
+
         // Ajouter un écouteur d'événements clavier
         //Gestionnaire d'évènement
         scene.setOnKeyPressed(event -> {
@@ -173,7 +170,6 @@ public class View extends Application {
                 primaryStage.close();
             else if (pleinEcran.match(event))
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
-
             else if (supprimerElement.match(event)) {
                 if (composantSelect!=null)
                 {  controller.deleteComposant(composantSelect);
@@ -185,27 +181,16 @@ public class View extends Application {
             }
 
             else if (suppAll.match(event)) {
-               controller.resetCircuit();
+                controller.resetCircuit();
             }
         });
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,openItem,saveItem);
-
-            else if (afficherMessage.match(event)) {
-                System.out.println("CTRL + M : Affichage d'un message");
-            } else if (supprimerElement.match(event)) {
-                System.out.println("CTRL + D : Suppression de l'élément");
-                // Ici, tu peux ajouter la logique pour supprimer un élément
-                //tu peux appeler une méthode pour supprimer l'élément actuellement sélectionné
-            }
-        });
-
-
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,superComposantButton,openItem,saveItem);
-
-
+        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem);
         redessinerCanvas();
     }
+
+
+
 
 
     private static TreeView<String> getStringTreeView(TreeItem<String> rootV) {
@@ -257,12 +242,16 @@ public class View extends Application {
     }
 
 
-    private void GestionnairesEvenements(Button superComposantButton,  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton , MenuItem openItem ,MenuItem saveItem) {
+    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem) {
         superComposantButton.setOnAction(e -> {
             superComposantView.resetCanvas();
             superComposantView.afficherSuperComposant();
         });
+        importItem.setOnAction(e -> {
 
+            SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
+            s.afficherSuperComposant();
+        });
 
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();

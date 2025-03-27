@@ -1,5 +1,7 @@
 package ig;
 import java.io.*;
+import Rec.*;
+import Rec.SuperComposant;
 import circuit.*;
 import javafx.scene.paint.Color;
 import Fich.*;
@@ -14,6 +16,7 @@ public class ControllerView {
     private final Circuit circuit;
     private boolean val =true;
     private final SauvgardeSession sauvgardeSession = new SauvgardeSession();
+    private final ImportSession importerSession=new ImportSession();
     Text statusText = new Text();
     public ControllerView(View vue, Circuit circuit) {
         this.vue = vue;
@@ -43,7 +46,31 @@ public class ControllerView {
 
         vue.redessinerCanvas();
     }
+   public SuperComposant importerCircuit(){
+       FileChooser fileChooser = new FileChooser();
+       Stage newStage = new Stage();
+       fileChooser.setTitle("Ouvrir");
+       fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("ArchSimul files (*.archsimul)", "*.archsimul"));
+       File file = fileChooser.showOpenDialog(newStage);
 
+       if (file != null) {
+           try {
+               // Ouvrir le circuit
+               SuperComposant c=importerSession.ImporterFichiercirc(file.getPath());
+               if (c != null) {
+                  // superComposantView.afficherSuperComposant();
+                 //  vue.redessinerCanvas();
+                   return c;
+                  // statusText.setText("Circuit ouvert avec succès !");
+               } else {
+                   statusText.setText("Erreur lors de l'ouverture du circuit.");
+               }
+           } catch (Exception ex) {
+               statusText.setText("Erreur lors de l'ouverture : " + ex.getMessage());
+           }
+       }
+       return null;
+    }
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
         Stage newStage = new Stage();
