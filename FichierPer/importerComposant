@@ -12,13 +12,13 @@ public class importerComposant {
     private static final String composperso = "composants/";//ouverture de la liste de composants
     private static final String imagecomp = "images/";//ouverture des images spécifiés
     
-    public static void importerCompo(Stage fenetrePrincipale) {  
-        FileChooser fichchoix = new FileChooser(); 
-        fichchoix.setTitle("Importer un composant"); 
+    public static void importerCompo(Stage fenetrePrincipale) {  //ouverture de la denetre principale
+        FileChooser fichchoix = new FileChooser(); //choisir le fichier 
+        fichchoix.setTitle("Importer un composant"); //motif d'ouverture
         fichchoix.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter("Fichiers json", "*.json")); 
+            new FileChooser.ExtensionFilter("Fichiers json", "*.json")); //quel extensuin choisir
         
-        File fich = fichchoix.showOpenDialog(fenetrePrincipale); 
+        File fich = fichchoix.showOpenDialog(fenetrePrincipale); //me fichier achoisir
         if (fich != null) {
             try {
                 // lecture du fichier json personallisée 
@@ -58,11 +58,7 @@ public class importerComposant {
         alert.setHeaderText("Opération réussie");
         alert.setContentText(message);
         
-        // Style optionnel pour personnaliser l'alerte
-        alert.getDialogPane().getStylesheets().add(
-            getClass().getResource("/css/alert.css").toExternalForm());
-        
-        alert.showAndWait();
+       
     }
     
     private static void afficherErreur(String message) {
