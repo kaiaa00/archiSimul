@@ -1,0 +1,79 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+
+public class importerComposant {
+    
+    private static final String composperso = "composants/";//ouverture de la liste de composants
+    private static final String imagecomp = "images/";//ouverture des images spécifiés
+    
+    public static void importerCompo(Stage fenetrePrincipale) {  
+        FileChooser fichchoix = new FileChooser(); 
+        fichchoix.setTitle("Importer un composant"); 
+        fichchoix.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("Fichiers json", "*.json")); 
+        
+        File fich = fichchoix.showOpenDialog(fenetrePrincipale); 
+        if (fich != null) {
+            try {
+                // lecture du fichier json personallisée 
+                ObjectMapper mapp = new ObjectMapper();
+                ComposentConfig configure = mapp.readValue(fich, ComposentConfig.class);
+                configure.valider();
+                
+                // créer les répertoires s'ils existent pas
+                new File(composperso).mkdirs();
+                new File(imagecomp).mkdirs();
+                
+                // Copier le fichier de configuration
+                File destConfigure = new File(composperso + configure.getNom() + ".json");
+                Files.copy(fich.toPath(), destConfigure.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                
+                // Copier l'image spécifiée
+                if (configure.getImage() != null) {
+                    File imageSource = new File(fich.getParent(), configure.getImage());
+                    if (imageSource.exists()) {
+                        File imageDest = new File(imagecomp + configure.getImage());
+                        Files.copy(imageSource.toPath(), imageDest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+                
+                // question ou Ajouter le composant à la liste des composants disponibles
+                
+                afficherMessageSucces("Composant " + configure.getNom() + " importé avec succès!");
+            } catch (Exception e) {
+                afficherErreur("Erreur d'importation: " + e.getMessage());
+            }
+        }
+    }
+    
+    private static void afficherMessageSucces(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Succès");
+        alert.setHeaderText("Opération réussie");
+        alert.setContentText(message);
+        
+        // Style optionnel pour personnaliser l'alerte
+        alert.getDialogPane().getStylesheets().add(
+            getClass().getResource("/css/alert.css").toExternalForm());
+        
+        alert.showAndWait();
+    }
+    
+    private static void afficherErreur(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur d'importation");
+        alert.setHeaderText("Une erreur est survenue");  // En-tête optionnel
+        alert.setContentText(message);
+        
+        // Personnalisation optionnelle
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);  // Évite le tronquage du texte
+        
+        // Affiche l'alerte et attend la réponse utilisateur
+        alert.showAndWait();
+    }
