@@ -242,7 +242,7 @@ public class View extends Application {
     }
 
 
-    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem) {
+    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem ) {
         superComposantButton.setOnAction(e -> {
             superComposantView.resetCanvas();
             superComposantView.afficherSuperComposant();
@@ -252,7 +252,11 @@ public class View extends Application {
             SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
             s.afficherSuperComposant();
         });
+        importItem.setOnAction(e -> {
 
+            SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
+            s.afficherSuperComposant();
+        });
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();
             redessinerCanvas();
