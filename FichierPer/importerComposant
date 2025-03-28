@@ -1,53 +1,60 @@
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Map;
 
-public class importerComposant {
+public class ImporterComposant {
     
-    private static final String composperso = "composants/";//ouverture de la liste de composants
-    private static final String imagecomp = "images/";//ouverture des images spécifiés
+    private static final String COMPOSANTS = "composants/";
+    private static final String IMAGES = "images/";
     
-    public static void importerCompo(Stage fenetrePrincipale) {  //ouverture de la denetre principale
-        FileChooser fichchoix = new FileChooser(); //choisir le fichier 
-        fichchoix.setTitle("Importer un composant"); //motif d'ouverture
+    public static void importerCompo(Stage fenetrePrincipale) {
+        FileChooser fichchoix = new FileChooser();
+        fichchoix.setTitle("Importer un composant");
         fichchoix.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter("Fichiers json", "*.json")); //quel extensuin choisir
+            new FileChooser.ExtensionFilter("Fichiers json", "*.json"));
         
-        File fich = fichchoix.showOpenDialog(fenetrePrincipale); //me fichier achoisir
+        File fich = fichchoix.showOpenDialog(fenetrePrincipale);
         if (fich != null) {
             try {
-                // lecture du fichier json personallisée 
                 ObjectMapper mapp = new ObjectMapper();
-                ComposentConfig configure = mapp.readValue(fich, ComposentConfig.class);
-                configure.valider();
                 
-                // créer les répertoires s'ils existent pas
-                new File(composperso).mkdirs();
-                new File(imagecomp).mkdirs();
+                // Lecture du JSON dans une Map
+                Map<String, Object> read = mapp.readValue(fich, new TypeReference<Map<String, Object>>() {});
                 
-                // Copier le fichier de configuration
-                File destConfigure = new File(composperso + configure.getNom() + ".json");
-                Files.copy(fich.toPath(), destConfigure.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                if (!read.containsKey("name") || !read.containsKey("tableVrt")) {
+                    throw new IllegalArgumentException("Fichier JSON invalide : champs obligatoires manquants.");
+                }
+
+                // Création des dossiers s'ils n'existent pas
+                Files.createDirectories(Paths.get(COMPOSANTS));
+                Files.createDirectories(Paths.get(IMAGES));
                 
-                // Copier l'image spécifiée
-                if (configure.getImage() != null) {
-                    File imageSource = new File(fich.getParent(), configure.getImage());
+                // Copie du fichier JSON
+                String nomComposant = (String) read.get("name");
+                File destJson = new File(COMPOSANTS + nomComposant + ".json");
+                Files.copy(fich.toPath(), destJson.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                
+                // Copie de l'image (si spécifiée)
+                if (read.containsKey("image")) {
+                    String nomImage = (String) read.get("image");
+                    File imageSource = new File(fich.getParent(), nomImage);
                     if (imageSource.exists()) {
-                        File imageDest = new File(imagecomp + configure.getImage());
+                        File imageDest = new File(IMAGES + nomImage);
                         Files.copy(imageSource.toPath(), imageDest.toPath(), StandardCopyOption.REPLACE_EXISTING);
                     }
                 }
                 
-                // question ou Ajouter le composant à la liste des composants disponibles
-                
-                afficherMessageSucces("Composant " + configure.getNom() + " importé avec succès!");
+                afficherMessageSucces("Composant " + nomComposant + " importé avec succès!");
             } catch (Exception e) {
-                afficherErreur("Erreur d'importation: " + e.getMessage());
+                afficherErreur("Erreur lors de l'importation: " + e.getMessage());
             }
         }
     }
@@ -57,19 +64,15 @@ public class importerComposant {
         alert.setTitle("Succès");
         alert.setHeaderText("Opération réussie");
         alert.setContentText(message);
-        
-       
+        alert.showAndWait();
     }
     
     private static void afficherErreur(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Erreur d'importation");
-        alert.setHeaderText("Une erreur est survenue");  // En-tête optionnel
+        alert.setHeaderText("Une erreur est survenue");
         alert.setContentText(message);
-        
-        // Personnalisation optionnelle
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);  // Évite le tronquage du texte
-        
-        // Affiche l'alerte et attend la réponse utilisateur
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.showAndWait();
     }
+}
