@@ -1,5 +1,6 @@
-package Fich.*;
-package circuit.*;
+package Fich;
+import circuit.Circuit;
+
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
