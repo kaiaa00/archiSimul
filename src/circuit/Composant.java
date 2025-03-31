@@ -19,7 +19,7 @@ public abstract class Composant implements Serializable{
      * @param y   la coordonnée y du composant
      * 
      * @requires nom != null;
-     * @requires !nom.isBlank();
+     * @requires ! Nom.isBlank();
      * @ensures getNom().equals(nom);
      * @ensures getX() == x;
      * @ensures getY() == y;

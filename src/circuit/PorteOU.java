@@ -1,18 +1,15 @@
 package circuit;
-
-import java.io.Serializable;
-
 /**
  * Une porte OU binaire qui hérite de la classe Composant.
- * Retourne un 1 lorsqu'au moins une entrée est mise à 1.
- * Une PorteOU est caractérisée par :
- * - Un nom et des coordonnées (hérités de Composant)
- * - Deux composants d'entrée : entree1 et entree2
+ * Retourne un 1 lorsque au moins une entrée est mise à 1.
+ * Une PorteOU est caractérisée par
+ * Un nom et des coordonnées (hérités de Composant).
+ * Deux composants d'entrée : entree1 et entree2
  * 
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-public class PorteOU extends Composant implements Serializable{
+public class PorteOU extends Composant {
     private Fil entree1;
     private Fil entree2;
 /**
@@ -43,16 +40,8 @@ public class PorteOU extends Composant implements Serializable{
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
-
-    public Fil getEntree1() {
-        return this.entree1;
-    }
-
-    public Fil getEntree2() {
-        return this.entree2;
-    }
     /**
-     * Retourne l'état logique de la porte OU.
+     * Retourne l'état logique de la porte OU
      * Une porte OU retourne true si au moins une des deux entrées est true.
      * 
      * @return true si une des deux entrées est actives (true), false si les deux entrées sont pas actives.
@@ -69,19 +58,19 @@ public class PorteOU extends Composant implements Serializable{
         if(a==QuBool.TRUE || b==QuBool.TRUE){
             return QuBool.TRUE;
         }
-        if (a==QuBool.FALSE && b==QuBool.NOTHING){
-            return QuBool.ERROR;
-        }
-        if (a==QuBool.NOTHING && b==QuBool.FALSE){
-            return QuBool.ERROR;
-        }
         if (a==QuBool.NOTHING && b==QuBool.NOTHING){
-            return QuBool.ERROR;
+            return QuBool.NOTHING;
         }
         else{
             return QuBool.FALSE;
         }
 
-
+    }
+    public Fil getEntree2()
+    {
+        return entree2;
+    }
+    public Fil getEntree1() {
+        return entree1;
     }
 }

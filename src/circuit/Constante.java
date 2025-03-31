@@ -1,22 +1,20 @@
 package circuit;
 import java.util.*;
 
-import java.io.Serializable;
 
-
-public class Constante extends Composant implements Serializable{
+public class Constante extends Composant {
     /**
     * Un composant constant représentant une valeur fixe (true ou false).
     * Une constante est caractérisée par :
-    * - Un nom et des coordonnées (hérités de Composant)
-    * - Une valeur booléenne fixe (true ou false)
+    * Un nom et des coordonnées (hérités de Composant)
+    * Une valeur booléenne fixe (true ou false).
     * 
     * @invariant getNom() != null && !getNom().isBlank();
     */
 
     private boolean valeur_user;
     private QuBool valeur;
-   private  Fil sortie ;
+    private Fil sortie ;
 
     /**
      * Initialise une nouvelle constante avec les caractéristiques spécifiées.
@@ -24,7 +22,7 @@ public class Constante extends Composant implements Serializable{
      * @param nom    le nom du composant (non null et non vide)
      * @param x      la coordonnée x du composant
      * @param y      la coordonnée y du composant
-
+     * @param val_user la valeur booléenne fixe du composant
      * 
      * @requires nom != null;
      * @requires !nom.isBlank();
@@ -41,15 +39,19 @@ public class Constante extends Composant implements Serializable{
         else{
             this.valeur=QuBool.FALSE;
         }
-      this.sortie=sortie;
+        this.sortie=sortie;
     }
-    
-    public Fil getSortie()
-{
-    return sortie;
-}
+
     /**
-     * retourne toujours la valeur fixe de la constante
+     * Retourne toujours le fil de sortie
+     * @return  le Fil de sortie
+     * @ensures  getSortie()==this.sortie
+     */
+    public Fil getSortie() {
+        return sortie;
+    }
+    /**
+     * Retourne toujours la valeur fixe de la constante
      * 
      * @return la valeur de la constante
      * 
@@ -58,8 +60,9 @@ public class Constante extends Composant implements Serializable{
 
     @Override
     public QuBool evaluer() {
-        sortie.setSignal(valeur);
         return valeur;
     }
+
+
 }
 
