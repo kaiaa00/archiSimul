@@ -4,24 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="967fc272-bbc8-4e78-b50f-367215d525ef" name="Changes" comment="annulation de la fusion">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/circuit/circuit.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Circuit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Circuit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Composant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Composant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Constante.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Constante.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Fil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Fil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteET.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/PorteET.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteNON.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/PorteNON.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteOU.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/PorteOU.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/QuBool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/QuBool.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Sortie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Sortie.java" afterDir="false" />
-    </list>
+    <list default="true" id="967fc272-bbc8-4e78-b50f-367215d525ef" name="Changes" comment="annulation de la fusion" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -89,10 +72,10 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "Merging Interface__graphique",
+    "git-widget-placeholder": "Interface__graphique",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/adama/archsimul_aknymd/circuit",
+    "last_opened_file_path": "C:/Users/adama/archsimul_aknymd",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -207,6 +190,7 @@
       <workItem from="1743159736731" duration="835000" />
       <workItem from="1743173139111" duration="200000" />
       <workItem from="1743418054103" duration="1507000" />
+      <workItem from="1743426216713" duration="181000" />
     </task>
     <task id="LOCAL-00001" summary="annulation de la fusion">
       <option name="closed" value="true" />
