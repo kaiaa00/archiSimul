@@ -37,6 +37,11 @@ public class PorteNON extends Composant {
         }
         this.entree = entree;
     }
+    /**
+     * @return le fil d'entrée de la porte NON
+     * @ensures  getEntree() == this.entree
+     */
+    public Fil getEntree() {return entree;}
     /** 
      * Évalue la sortie de la porte NON.
      * Retourne l'inverse de l'entrée : true si l'entrée est false, et false si l'entrée est true.

@@ -55,6 +55,24 @@ public class Circuit {
     public ArrayList<Fil> getFils(){
         return fils;
     }
+
+    /**
+     * Définit la liste des composants circuit
+     * @param composants   nouvelle liste des composants
+     * @ensures getComposants()==composants
+     */
+    public void setComposants(ArrayList<Composant> composants) {
+        this.composants = composants;
+    }
+
+    /**
+     * Definit la liste des fils du circuit
+     * @param fils  nouvelle liste des fils
+     * @ensures  getFils()==fils
+     */
+    public void setFils(ArrayList<Fil> fils) {
+        this.fils = fils;
+    }
     /**
      * Exécute la simulation du circuit selon les règles suivantes :
      * 1. Initialise tous les fils à QuBool.NOTHING

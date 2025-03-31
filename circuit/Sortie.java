@@ -29,6 +29,11 @@ public class Sortie extends Composant {
     }
 
     /**
+     *
+     * @return le fil d'entrée
+     */
+  public Fil getEntree() {return entree;}
+    /**
      * Évalue l'état de la sortie en propagant le signal du fil d'entrée.
      * @return signal QuBool actuel du fil
      * @pure

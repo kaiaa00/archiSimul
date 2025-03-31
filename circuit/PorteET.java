@@ -42,6 +42,16 @@ public class PorteET extends Composant {
         this.entree2 = entree2;
     }
     /**
+     * @return le fil d'entrée 1 de la porte ET
+     * @ensures  getEntree1() == this.entree1
+     */
+    public Fil getEntree1() {return entree1;}
+    /**
+     * @return le fil d'entrée 2 de la porte ET
+     * @ensures  getEntree1() == this.entree2
+     */
+    public Fil getEntree2() {return entree2;}
+    /**
      * Retourne l'état logique de la porte ET.
      * Une porte ET retourne true si et seulement si ses deux entrées sont true.
      * 

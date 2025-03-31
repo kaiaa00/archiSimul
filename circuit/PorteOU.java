@@ -22,7 +22,7 @@ public class PorteOU extends Composant {
      * @param entree2 Le deuxième composant d'entrée (non null)
      * 
      * @requires nom != null;
-     * @requires !nom.isBlank();
+     * @requires ! Nom.isBlank() ;
      * @requires entree1 !=null && entree2 !=null
      * @ensures getNom().equals(nom);
      * @ensures getX() == x;
@@ -40,6 +40,17 @@ public class PorteOU extends Composant {
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
+
+    /**
+     * @return le fil d'entrée 1 de la porte OU
+     * @ensures  getEntree1() == this.entree1
+     */
+    public Fil getEntree1() {return entree1;}
+    /**
+     * @return le fil d'entrée 2 de la porte OU
+     * @ensures  getEntree2() == this.entree1
+     */
+    public Fil getEntree2() {return entree2;}
     /**
      * Retourne l'état logique de la porte OU
      * Une porte OU retourne true si au moins une des deux entrées est true.
