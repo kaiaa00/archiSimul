@@ -1,10 +1,10 @@
 package circuit;
 /**
  * Une porte NON unaire qui hérite de la classe Composant.
- * Inverse la valeur d'entrée.Si l'entrée est 1 (true), la sortie sera 0 (false), et inversement( Un 1 devient un 0 et un 0 devient un 1)
+ * Inverse la valeur d'entrée. Si l'entrée est 1 (true), la sortie sera 0 (false), et inversement (1 devient un 0 et un 0 devient un 1)
  * Une PorteNON est caractérisée par :
- * - Un nom et des coordonnées (hérités de Composant)
- * - Un composants d'entrée : entree 
+ * Un nom et des coordonnées (hérités de Composant)
+ * Un composant d'entrée : entrée.
  * 
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree() != null ;
@@ -14,13 +14,13 @@ public class PorteNON extends Composant {
 /**
      * Initialise une nouvelle porte NON avec les caractéristiques spécifiées.
      * 
-     * @param nom le nom du composant (non null et non vide)
+     * @param nom le nom du composant (non null et non vide).
      * @param x   la coordonnée x du composant
      * @param y   la coordonnée y du composant
      * @param entree Le composant d'entrée (non null)
      * 
      * @requires nom != null;
-     * @requires !nom.isBlank();
+     * @requires ! Nom.isBlank() ;
      * @requires entree !=null
      * @ensures getNom().equals(nom);
      * @ensures getX() == x;

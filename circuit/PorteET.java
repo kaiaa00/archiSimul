@@ -4,8 +4,8 @@ package circuit;
  * Une porte ET binaire qui hérite de la classe Composant.
  * Retourne une valeur haute lorsque les deux entrées ont une valeur haute.
  * Une PorteET est caractérisée par :
- * - Un nom et des coordonnées (hérités de Composant)
- * - Deux composants d'entrée : entree1 et entree2
+ * Un nom et des coordonnées (hérités de Composant)
+ * Deux composants d'entrée : entree1 et entree2.
  * 
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;

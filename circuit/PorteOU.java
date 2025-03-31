@@ -1,10 +1,10 @@
 package circuit;
 /**
  * Une porte OU binaire qui hérite de la classe Composant.
- * Retourne un 1 lorsqu'au moins une entrée est mise à 1.
- * Une PorteOU est caractérisée par :
- * - Un nom et des coordonnées (hérités de Composant)
- * - Deux composants d'entrée : entree1 et entree2
+ * Retourne un 1 lorsque au moins une entrée est mise à 1.
+ * Une PorteOU est caractérisée par
+ * Un nom et des coordonnées (hérités de Composant).
+ * Deux composants d'entrée : entree1 et entree2
  * 
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
@@ -41,7 +41,7 @@ public class PorteOU extends Composant {
         this.entree2 = entree2;
     }
     /**
-     * Retourne l'état logique de la porte OU.
+     * Retourne l'état logique de la porte OU
      * Une porte OU retourne true si au moins une des deux entrées est true.
      * 
      * @return true si une des deux entrées est actives (true), false si les deux entrées sont pas actives.
