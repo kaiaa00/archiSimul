@@ -43,7 +43,8 @@ public class Constante extends Composant implements Serializable{
         }
       this.sortie=sortie;
     }
-public Fil getSortie()
+    
+    public Fil getSortie()
 {
     return sortie;
 }
