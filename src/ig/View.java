@@ -21,8 +21,6 @@ import javafx.stage.Stage;
 
 import java.util.*;
 
-/*  j'ai toujours le probleme des fils (PorteET/PorteNON)
- * et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
 
 public class View extends Application {
     private static ControllerView controller;
@@ -47,12 +45,9 @@ public class View extends Application {
 
         SuperComposant superComposant = new SuperComposant("SuperComposant1", 0, 0, controller.getCircuit());
         superComposantView = new SuperComposantView(canvas, gc, superComposant);
-        //  le  Bouton supercomp
-        Button superComposantButton = StyledButton("SUPER-COMP");
-
-
 
         //  les Boutons
+        Button superComposantButton = StyledButton("SUPER-COMP");
         Button ConstanteButton = StyledButton("CONSTANT");
         Button SortieButton = StyledButton("OUTPUT");
         Button EtButton = StyledButton("AND");
@@ -94,7 +89,7 @@ public class View extends Application {
         menuBar.getMenus().addAll(fileMenu,editMenu,projetMenu,helpMenu);
 
         HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton);
-        buttonBox.setPadding(new Insets(20,100,15,0));
+        buttonBox.setPadding(new Insets(20,40,15,0));
         buttonBox.setAlignment(Pos.TOP_RIGHT);
 
 
@@ -106,6 +101,7 @@ public class View extends Application {
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
+
         topToolbar.getChildren().addAll(menuBar, spacer,buttonBox);
 
         // la bibliothèque
