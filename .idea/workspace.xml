@@ -4,23 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fich/SauvgardeSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Fich/SauvgardeSession.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/SuperComposant.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rec/SuperComposant.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/SuperComposant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rec/SuperComposant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/SuperComposantView$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/SuperComposantView.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/SuperComposantView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rec/SuperComposantView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Circuit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Circuit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Constante.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Constante.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Fil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Fil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Sortie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/circuit/Sortie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/ControllerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ig/ControllerView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ig/View.java" afterDir="false" />
-    </list>
+    <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
