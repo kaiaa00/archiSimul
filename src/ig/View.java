@@ -1206,32 +1206,28 @@ public class View extends Application {
             if (src instanceof SuperComposant sc) {
                 Circuit circuit = sc.getCircuit();
                 List<Composant> sorties = circuit.getComposants().stream()
-                        .filter(comp -> comp instanceof Sortie).toList();
+                        .filter(comp -> comp instanceof Sortie)
+                        .sorted(Comparator.comparingDouble(Composant::getY))
+                        .toList();
                 int nbSorties = sorties.size();
-
                 double ySpacingSortie = nbSorties > 1 ? 60.0 / (nbSorties - 1) : 0;
-                int index = (closestSortieIndex >= 0 && closestSortieIndex < nbSorties) ? closestSortieIndex : 0; // Utiliser l'index stocké
+                int index = (closestSortieIndex >= 0 && closestSortieIndex < nbSorties) ? closestSortieIndex : 0;
                 double yPos = src.getY() + 5 + index * ySpacingSortie;
-
-                return new Point2D(src.getX() + 150, yPos);
+                return new Point2D(src.getX() + 145 + 5, yPos + 5); // Centre du cercle de sortie
             } else if (src instanceof PorteET || src instanceof PorteOU) {
-                return new Point2D(src.getX() + 95, src.getY() + 30);
+                return new Point2D(src.getX() + 95 + 5, src.getY() + 30 + 5); // Centre du cercle de sortie
             } else if (src instanceof PorteNON) {
-                return new Point2D(src.getX() + 95, src.getY() + 30);
+                return new Point2D(src.getX() + 95 + 5, src.getY() + 30 + 5); // Centre du cercle de sortie
             } else if (src instanceof Constante) {
-                return new Point2D(src.getX() + 15, src.getY() + 6);
+                return new Point2D(src.getX() + 15 + 5, src.getY() + 6 + 5); // Centre du cercle de sortie
             } else if (src instanceof Sortie) {
-                return new Point2D(src.getX() - 5, src.getY() + 7);
-            }
-            else if (src instanceof ComposantAvecTableVerite) {
-                return new Point2D(src.getX() + 100, src.getY() + 35);
-
+                return new Point2D(src.getX() - 5 + 5, src.getY() + 7 + 5); // Centre du cercle d'entrée
+            } else if (src instanceof ComposantAvecTableVerite) {
+                return new Point2D(src.getX() + 95 + 5, src.getY() + 35); // Centre du cercle de sortie
             }
         }
-
         return null;
     }
-
 
     // renvoie le point d'entrée du fil
     private Point2D trouverPointEntree(Composant dest ,Fil fil) {
