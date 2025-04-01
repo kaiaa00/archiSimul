@@ -28,6 +28,25 @@ public class Fil implements Serializable{
         return destination;
     }
 
+    private int entreeIndex = -1;
+    private int sortieIndex = -1;
+
+    public void setEntreeIndex(int index) {
+        this.entreeIndex = index;
+    }
+
+    public void setSortieIndex(int index) {
+        this.sortieIndex = index;
+    }
+
+    public int getEntreeIndex() {
+        return entreeIndex;
+    }
+
+    public int getSortieIndex() {
+        return sortieIndex;
+    }
+
     public QuBool getSignal() {
         return signal;
     }

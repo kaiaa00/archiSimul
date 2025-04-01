@@ -94,8 +94,8 @@ public class Circuit implements Serializable {
     public void afficher() {
         System.out.println("Composants du circuit :");
         for (Composant composant : composants) {
-            System.out.printf("Composant: %s (x: %.2f, y: %.2f)%n", 
-                          composant.getNom(), composant.getX(), composant.getY());
+            System.out.printf("Composant: %s (x: %.2f, y: %.2f)%n",
+                    composant.getNom(), composant.getX(), composant.getY());
         }
 
         System.out.println("Fils du circuit :");
@@ -103,6 +103,6 @@ public class Circuit implements Serializable {
             fil.afficherFil();  // Appel de la méthode `afficherFil()` de la classe Fil
         }
     }
-   
-   
+
+
 }

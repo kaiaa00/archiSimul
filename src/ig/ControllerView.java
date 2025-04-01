@@ -110,19 +110,19 @@ public class ControllerView {
 
 
     public void  ajouterSortie()
-{
-    Fil f2 =new Fil();
-    Composant s =new Sortie("Sortie" ,50,70,f2) ;
-    circuit.ajouterComposant(s);
-    vue.redessinerCanvas();
-}
+    {
+        Fil f2 =new Fil();
+        Composant s =new Sortie("Sortie" ,50,70,f2) ;
+        circuit.ajouterComposant(s);
+        vue.redessinerCanvas();
+    }
     public  void ajouterConstant()
-  {
-      Fil f2 =new Fil();
-      boolean nouvelleValeur= val;
-      val =!val;
-      Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
-      circuit.ajouterComposant(constante);
+    {
+        Fil f2 =new Fil();
+        boolean nouvelleValeur= val;
+        val =!val;
+        Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
+        circuit.ajouterComposant(constante);
 
 
         vue.redessinerCanvas();
@@ -154,10 +154,10 @@ public class ControllerView {
         vue.redessinerCanvas();
     }
 
-   public  void  deleteFil(Fil f)
-   {
-       getFils().remove(f);
-   }
+    public  void  deleteFil(Fil f)
+    {
+        getFils().remove(f);
+    }
     public  void deleteComposant(Composant c)
     {
         getComposants().remove(c);
@@ -173,7 +173,7 @@ public class ControllerView {
     }
     public  Circuit getCircuit()
     {
-         return this.circuit;
+        return this.circuit;
     }
     public Color getCouleur(Fil fil) {
         return switch (fil.getSignal()) {
