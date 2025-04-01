@@ -1,12 +1,10 @@
 package ig;
-<<<<<<< HEAD
 import Rec.*;
 import java.util.*;
-=======
 import Fich.ComposantAvecTableVerite;
 import Rec.SuperComposantView;
 import Rec.SuperComposant;
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
 import circuit.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -26,25 +24,18 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-<<<<<<< HEAD
-
 
 /*  j'ai toujours le probleme des fils (PorteET/PorteNON)
  * et dois trouver un moyen de faire  : que  le composant source prend aussi la valeur du composant destgit    */
 
-=======
 import javafx.scene.text.Text;
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
 import java.util.*;
 import java.util.List;
 
 
-<<<<<<< HEAD
 //je dois trouver un moyen de faire : que le composant source prend aussi la valeur du composant dest,
 // je dois trouver un moyen pour qu'un fil parte à chaque point de connexion
 
-=======
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
 public class View extends Application {
     private static ControllerView controller;
     private Canvas canvas;
@@ -54,7 +45,7 @@ public class View extends Application {
     private Composant composantSelect = null;  // le composant qui a ete cliqué
     private double offsetX, offsetY; // pour le déplacement des composants sur canvas
     private boolean surPoint = false;  // le point de connexion qui a ete cliqué
-<<<<<<< HEAD
+
 
     private boolean entree1 = false;
     private SuperComposantView superComposantView;
@@ -64,11 +55,7 @@ public class View extends Application {
     private final Map<Fil, Integer> filEntreeIndices = new HashMap<>(); // Associe chaque fil à son index de point d'entrée
     private final Map<Fil, Integer> filSortieIndices = new HashMap<>();
 
-=======
-    private final Map<Fil,Point2D>filsSansDes=new HashMap<>();
-    private boolean entree1 = false;
-    private SuperComposantView superComposantView;
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
     //
     TreeView<String> treeL;
@@ -90,21 +77,12 @@ public class View extends Application {
 
         SuperComposant superComposant = new SuperComposant("SuperComposant1", 0, 0, controller.getCircuit());
         superComposantView = new SuperComposantView(canvas, gc, superComposant);
-<<<<<<< HEAD
-        //  le  Bouton supercomp
-        Button superComposantButton = StyledButton("SUPER-COMP");
-
-=======
-<<<<<<< HEAD
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
 
         //  les Boutons
-=======
         Image logo = new Image("/icons/icons8-circuit-48.png");
 
         //  les Boutons
 
->>>>>>> 371c97a (update bouton import /import config /new/ add circuit/remove circuit)
         Button superComposantButton = StyledButton("SUPER-COMP");
         Button ConstanteButton = StyledButton("CONSTANT");
 
@@ -152,16 +130,11 @@ public class View extends Application {
 
         menuBar.getMenus().addAll(fileMenu,editMenu,projetMenu,helpMenu);
 
-<<<<<<< HEAD
 
 
-
-        HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,superComposantButton);
-        buttonBox.setPadding(new Insets(20,100,15,0));
-=======
         HBox buttonBox = new HBox(20, ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton);
         buttonBox.setPadding(new Insets(20,40,15,0));
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
         buttonBox.setAlignment(Pos.TOP_RIGHT);
 
 
@@ -281,14 +254,8 @@ public class View extends Application {
             }
         });
 
-<<<<<<< HEAD
 
-
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, ResetButton,superComposantButton,openItem,saveItem);
-
-=======
         GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem,newItem ,importJson ,addCircuit,rmCircuit);
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
         redessinerCanvas();
     }
 
@@ -343,18 +310,8 @@ public class View extends Application {
     }
 
 
-    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem,MenuItem newItem , MenuItem importJson ,MenuItem addCircuit,MenuItem rmCircuit  ) {
-        superComposantButton.setOnAction(e -> {
-            superComposantView.resetCanvas();
-            superComposantView.afficherSuperComposant();
-        });
-        addCircuit.setOnAction(e -> addCircuit());
-        rmCircuit.setOnAction(e -> removeCircuit());
+    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button superComposantButton, Button ResetButton, MenuItem openItem, MenuItem saveItem, MenuItem importItem, MenuItem newItem, MenuItem importJson, MenuItem addCircuit, MenuItem rmCircuit) {
 
-<<<<<<< HEAD
-
-    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button ResetButton,Button superComposantButton , MenuItem openItem ,MenuItem saveItem) {
-=======
         importJson.setOnAction(e -> {
             ComposantAvecTableVerite c = controller.importerFichJson();
             if (c != null) {
@@ -495,16 +452,10 @@ public class View extends Application {
                 parent.getChildren().remove(inputBox); // Supprime la boîte après validation
             });
         });*/
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();
             redessinerCanvas();
-        });
-        //action pour le superComposant
-        superComposantButton.setOnAction(e -> {
-            controller.ajouterComposant("SUPER-C");
-            superComposantView.resetCanvas();
-            superComposantView.afficherSuperComposant();
         });
 
         //action pour le superComposant
@@ -563,12 +514,8 @@ public class View extends Application {
             filSortieIndices.clear(); // Nettoyer les indices
             redessinerCanvas();
         });
-<<<<<<< HEAD
 
 
-
-=======
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
         openItem.setOnAction(e ->{
             controller.ouvrirCircuit();
             redessinerCanvas();
@@ -616,7 +563,6 @@ public class View extends Application {
         for (Composant c : controller.getComposants()) {
             colorComp = controller.getCouleurComp(c);
 
-<<<<<<< HEAD
             if (c instanceof SuperComposant sc) {
                 // Dessiner le SuperComposant comme une boîte avec entrées/sorties
                 gc.setFill(Color.WHITE);
@@ -659,11 +605,6 @@ public class View extends Application {
                 gc.setFill(colorComp);
                 gc.fillRect(c.getX(), c.getY(), 20, 20);
 
-=======
-            if (c instanceof Constante) {
-                gc.setFill(colorComp);
-                gc.fillRect(c.getX(), c.getY(), 20, 20);
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeRect(c.getX(), c.getY(), 20, 20);
@@ -693,10 +634,6 @@ public class View extends Application {
                 } else {
                     texte = "0";
                 }
-<<<<<<< HEAD
-
-=======
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
                 gc.setFill(Color.WHITE);
                 gc.setFont(new Font("Arial", 15));
                 gc.fillText(texte, c.getX() + 10, c.getY() + 20);
@@ -761,7 +698,6 @@ public class View extends Application {
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
 
-<<<<<<< HEAD
                         filColour = controller.getCouleur(et.getEntree1());
                         gc.setFill(filColour);
                         gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10); // Corrected y position
@@ -774,10 +710,10 @@ public class View extends Application {
                         gc.setFill(Color.BLACK);
                         gc.setFont(new Font("Arial", 18));
                         gc.fillText("AND", c.getX() + 35, c.getY() + 40);
-=======
+
                         Color val = controller.getCouleur(et.getEntree1());
                         dessinerPoint(val, c, et.getEntree2());
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
                     }
                     case PorteNON non -> {
                         gc.setStroke(Color.BLACK);
@@ -790,17 +726,14 @@ public class View extends Application {
                         Color val = controller.getCouleur(non.getEntree());
                         gc.setFill(val);
                         gc.fillOval(c.getX() - 5, c.getY() + 30, 10, 10);
-<<<<<<< HEAD
 
                         // Label
                         gc.setFill(Color.BLACK);
                         gc.setFont(new Font("Arial", 18));
                         gc.fillText("NOT", c.getX() + 35, c.getY() + 40);
-=======
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
                     }
-                    default -> {
-                    }
+                    default -> {}
                 }
             }
         }
@@ -811,7 +744,7 @@ public class View extends Application {
             gc.setStroke(couleur);
             gc.setLineWidth(3);
 
-            Point2D sourcePoint = trouverPointSortie(fil.getSource(), fil); // Passer le fil
+            Point2D sourcePoint = trouverPointSortie(fil.getSource()); // Passer le fil
             Point2D destPoint;
             if (!fil.getDestination().isEmpty()) {
                 Composant dest = fil.getDestination().getFirst();
@@ -820,11 +753,7 @@ public class View extends Application {
                 destPoint = filsSansDes.get(fil);
             }
 
-<<<<<<< HEAD
-            if (sourcePoint != null && destPoint != null)
-=======
             if (sourcePoint != null &&  destPoint != null)
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
                 gc.strokeLine(sourcePoint.getX(), sourcePoint.getY(),
                         destPoint.getX(), destPoint.getY());
         }
@@ -868,24 +797,16 @@ public class View extends Application {
 
     private boolean isSortiePoint = false;
     private void pressionSouris(double x, double y) {
-<<<<<<< HEAD
-        closestEntreeIndex = -1; // Reset the closest input index
-        closestSortieIndex = -1; // Reset the closest output index
-=======
-       filselect=trouverFilClique(x,y);
-       if (filselect != null) {
-           composantSelect=null;
-           return;
-       }
-        for (Composant c : controller.getComposants()) {
-            if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 15, 5) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x, y, c.getX() + 20, c.getY() + 10, 5) ||          //sortie de la constante
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)
-            ) {
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+        composantSelect = null;
+        closestEntreeIndex = -1;
+        closestSortieIndex = -1;
+        surPoint = false;
+
+        filselect = trouverFilClique(x, y);
+        if (filselect != null) {
+            composantSelect = null;
+            return;
+        }
 
         for (Composant c : controller.getComposants()) {
             if (c instanceof SuperComposant sc) {
@@ -923,7 +844,7 @@ public class View extends Application {
                     }
                 }
 
-                // Gestion de la sélection
+                // Gestion de la sélection pour les points de connexion
                 if (closestEntreeIndex != -1 || closestSortieIndex != -1) {
                     composantSelect = c;
                     surPoint = true;
@@ -945,40 +866,51 @@ public class View extends Application {
                     surPoint = false;
                     return;
                 }
-            } else if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 45, 5) ||  // Entrée 1 pour AND/OR
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 10, 5) ||   // Entrée 2 pour AND/OR
-                    estSurLePoint(x, y, c.getX() + 15, c.getY() + 6, 5) ||   // Sortie de la constante
-                    estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)) {
-                composantSelect = c;
-                filselect=null;
-                surPoint = true;
+            }
+            // Vérification pour les portes logiques (PorteET, PorteOU, PorteNON)
+            else if (c instanceof PorteET || c instanceof PorteOU || c instanceof PorteNON) {
+                // Vérifier les points de connexion
+                if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5) || // Point de sortie
+                        estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
+                        estSurLePoint(x, y, c.getX() - 5, c.getY() + 45, 5) ||  // Entrée 1 pour AND/OR
+                        estSurLePoint(x, y, c.getX() - 5, c.getY() + 10, 5)) {  // Entrée 2 pour AND/OR
+                    composantSelect = c;
+                    filselect = null;
+                    surPoint = true;
 
-                // Set posX and posY to the exact connection point
-                if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5)) {
-                    posX = c.getX() + 95;
-                    posY = c.getY() + 30;
-                } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5)) {
-                    posX = c.getX() - 5;
-                    posY = c.getY() + 30;
-                } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 45, 5)) {
-                    posX = c.getX() - 5;
-                    posY = c.getY() + 45;
-                } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 10, 5)) {
-                    posX = c.getX() - 5;
-                    posY = c.getY() + 10;
-                } else if (estSurLePoint(x, y, c.getX() + 15, c.getY() + 6, 5)) {
+                    if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 5)) {
+                        posX = c.getX() + 95;
+                        posY = c.getY() + 30;
+                    } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5)) {
+                        posX = c.getX() - 5;
+                        posY = c.getY() + 30;
+                    } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 45, 5)) {
+                        posX = c.getX() - 5;
+                        posY = c.getY() + 45;
+                    } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 10, 5)) {
+                        posX = c.getX() - 5;
+                        posY = c.getY() + 10;
+                    }
+                    return;
+                }
+                // Vérifier le corps de la porte pour le déplacement
+                if (x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
+                    composantSelect = c;
+                    offsetX = x - c.getX();
+                    offsetY = y - c.getY();
+                    surPoint = false;
+                    return;
+                }
+            }
+            else if (c instanceof Constante) {
+                if (estSurLePoint(x, y, c.getX() + 15, c.getY() + 6, 5)) { // Point de sortie
+                    composantSelect = c;
+                    filselect = null;
+                    surPoint = true;
                     posX = c.getX() + 15;
                     posY = c.getY() + 6;
-                } else if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)) {
-                    posX = c.getX() - 5;
-                    posY = c.getY() + 7;
+                    return;
                 }
-                return;
-            }
-
-            if (c instanceof Constante) {
                 if (x >= c.getX() && x <= c.getX() + 20 && y >= c.getY() && y <= c.getY() + 20) {
                     composantSelect = c;
                     offsetX = x - c.getX();
@@ -986,7 +918,16 @@ public class View extends Application {
                     surPoint = false;
                     return;
                 }
-            } else if (c instanceof Sortie) {
+            }
+            else if (c instanceof Sortie) {
+                if (estSurLePoint(x, y, c.getX() - 5, c.getY() + 7, 5)) { // Point d'entrée
+                    composantSelect = c;
+                    filselect = null;
+                    surPoint = true;
+                    posX = c.getX() - 5;
+                    posY = c.getY() + 7;
+                    return;
+                }
                 if (x >= c.getX() && x <= c.getX() + 25 && y >= c.getY() && y <= c.getY() + 25) {
                     composantSelect = c;
                     offsetX = x - c.getX();
@@ -994,12 +935,9 @@ public class View extends Application {
                     surPoint = false;
                     return;
                 }
-<<<<<<< HEAD
-            } else {
-=======
             }
-            else if(c instanceof ComposantAvecTableVerite){
-                ComposantAvecTableVerite autre=(ComposantAvecTableVerite) c;
+            else if (c instanceof ComposantAvecTableVerite) {
+                ComposantAvecTableVerite autre = (ComposantAvecTableVerite) c;
                 double espaceEntrePoints = 70 / (autre.getFilsEntree().size() + 1);
                 for (int i = 0; i < autre.getFilsEntree().size(); i++) {
                     double posY = c.getY() + (i + 1) * espaceEntrePoints;
@@ -1011,8 +949,8 @@ public class View extends Application {
                         posY = y;
                         return;
                     }
-            }}else{
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+                }
+                // Vérifier le corps du composant pour le déplacement
                 if (x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
                     composantSelect = c;
                     offsetX = x - c.getX();
@@ -1023,7 +961,6 @@ public class View extends Application {
             }
         }
     }
-
 
     private void glisserSouris(double x, double y) {
 
@@ -1052,7 +989,6 @@ public class View extends Application {
 
             if (cible != null) {
                 if (cible instanceof SuperComposant sc) {
-                    // Gestion spécifique des SuperComposants
                     Circuit circuit = sc.getCircuit();
                     List<Composant> entrees = circuit.getComposants().stream()
                             .filter(c -> c instanceof Constante)
@@ -1063,35 +999,29 @@ public class View extends Application {
                             .sorted(Comparator.comparingDouble(Composant::getY))
                             .toList();
 
-                    // Calcul de l'index
                     double yRelatif = y - cible.getY();
                     int index;
 
                     if (isSortiePoint) {
-                        // Connexion à une sortie
-                        index = (int)Math.round((yRelatif - 5) / (60.0 / Math.max(1, sorties.size() - 1)));
+                        index = (int) Math.round((yRelatif - 5) / (60.0 / Math.max(1, sorties.size() - 1)));
                         if (index >= 0 && index < sorties.size()) {
                             fil.ajouterSource(composantSelect);
                             fil.ajouterDestination(cible);
-                            filSortieIndices.put(fil, index); // Stocker l'index de sortie
+                            filSortieIndices.put(fil, index);
                             controller.ajouterFil(fil);
                         }
                     } else {
-                        // Connexion à une entrée
-                        index = (int)Math.round((yRelatif - 5) / (60.0 / Math.max(1, entrees.size() - 1)));
+                        index = (int) Math.round((yRelatif - 5) / (60.0 / Math.max(1, entrees.size() - 1)));
                         if (index >= 0 && index < entrees.size()) {
                             fil.ajouterSource(composantSelect);
                             fil.ajouterDestination(cible);
-                            filEntreeIndices.put(fil, index); // Stocker l'index d'entrée
+                            filEntreeIndices.put(fil, index);
                             controller.ajouterFil(fil);
                         }
                     }
-<<<<<<< HEAD
                 } else {
-                    // Gestion standard des autres composants
                     switch (cible) {
                         case PorteET et -> {
-                            // Hauteur d'une PorteET : 70
                             double hauteur = 70;
                             if (y < cible.getY() + hauteur / 2) {
                                 fil = et.getEntree1();
@@ -1105,7 +1035,6 @@ public class View extends Application {
                             }
                         }
                         case PorteOU ou -> {
-                            // Hauteur d'une PorteOU : 70
                             double hauteur = 70;
                             if (y < cible.getY() + hauteur / 2) {
                                 fil = ou.getEntree1();
@@ -1142,144 +1071,136 @@ public class View extends Application {
                                 controller.ajouterFil(fil);
                             }
                         }
-                        default -> {}
-=======
-                    case ComposantAvecTableVerite t -> { // je l'ai ajoute
-                        List<Fil> entrees = t.getFilsEntree();
-                        for (Fil entree : entrees) { //on  Parcours chaque entrée pour trouver une libre
-                            if (entree.getSource().isEmpty() && entree.getDestination().isEmpty()) {
-                                fil = entree;
-                                fil.ajouterSource(composantSelect);
-                                fil.ajouterDestination(cible);
-                                controller.ajouterFil(fil);
-                                break; // On sort dès qu'on a trouvé une entrée libre
+                        case ComposantAvecTableVerite t -> {
+                            List<Fil> entrees = t.getFilsEntree();
+                            for (Fil entree : entrees) {
+                                if (entree.getSource().isEmpty() && entree.getDestination().isEmpty()) {
+                                    fil = entree;
+                                    fil.ajouterSource(composantSelect);
+                                    fil.ajouterDestination(cible);
+                                    controller.ajouterFil(fil);
+                                    break;
+                                }
                             }
                         }
-                    }
-                    default -> {
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+                        default -> {}
                     }
                 }
             } else {
-                // Gestion des fils non connectés
                 fil.ajouterSource(composantSelect);
                 controller.ajouterFil(fil);
                 filsSansDes.put(fil, new Point2D(x, y));
             }
+
+            // Réinitialisation des variables liées à la création de fil
+            posX = -1;
+            posY = -1;
+            surPoint = false;
+            closestEntreeIndex = -1;
+            closestSortieIndex = -1;
+            isSortiePoint = false;
         }
 
-        // Réinitialisation
-        posX = -1;
-        posY = -1;
-<<<<<<< HEAD
+        // Réinitialisation de composantSelect dans tous les cas
         composantSelect = null;
-=======
-
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
-        surPoint = false;
-        closestEntreeIndex = -1;
-        closestSortieIndex = -1;
-        isSortiePoint = false;
-
         redessinerCanvas();
     }
 
-    // pour verifier si la souris est sur un point de connexion
-    private boolean estSurLePoint(double mouseX, double mouseY, double pointX, double pointY, double rayon) {
+            // pour verifier si la souris est sur un point de connexion
+            private boolean estSurLePoint ( double mouseX, double mouseY, double pointX, double pointY, double rayon){
 
-        return Math.abs(mouseX - pointX) <= rayon && Math.abs(mouseY - pointY) <= rayon;
+                return Math.abs(mouseX - pointX) <= rayon && Math.abs(mouseY - pointY) <= rayon;
 
-    }
-    private Composant trouverComposantCible(double mouseX, double mouseY) {
-        double rayon = 10; // Tolérance pour cliquer sur un point de connexion
+            }
+            private Composant trouverComposantCible ( double mouseX, double mouseY) {
+                double rayon = 10; // Tolérance pour cliquer sur un point de connexion
 
-        for (Composant c : controller.getComposants()) {
-            if (c instanceof SuperComposant sc) {
-                Circuit circuit = sc.getCircuit();
-                List<Composant> entrees = circuit.getComposants().stream()
-                        .filter(comp -> comp instanceof Constante).toList();
-                List<Composant> sorties = circuit.getComposants().stream()
-                        .filter(comp -> comp instanceof Sortie).toList();
+                for (Composant c : controller.getComposants()) {
+                    if (c instanceof SuperComposant sc) {
+                        Circuit circuit = sc.getCircuit();
+                        List<Composant> entrees = circuit.getComposants().stream()
+                                .filter(comp -> comp instanceof Constante).toList();
+                        List<Composant> sorties = circuit.getComposants().stream()
+                                .filter(comp -> comp instanceof Sortie).toList();
 
-                int nbEntrees = entrees.size();
-                int nbSorties = sorties.size();
-                double ySpacingEntree = nbEntrees > 1 ? 60.0 / (nbEntrees - 1) : 0;
-                double ySpacingSortie = nbSorties > 1 ? 60.0 / (nbSorties - 1) : 0;
+                        int nbEntrees = entrees.size();
+                        int nbSorties = sorties.size();
+                        double ySpacingEntree = nbEntrees > 1 ? 60.0 / (nbEntrees - 1) : 0;
+                        double ySpacingSortie = nbSorties > 1 ? 60.0 / (nbSorties - 1) : 0;
 
-                // Vérifier les points d'entrée
-                double minDistanceEntree = Double.MAX_VALUE;
-                for (int i = 0; i < nbEntrees; i++) {
-                    double yPos = c.getY() + 5 + i * ySpacingEntree;
-                    if (estSurLePoint(mouseX, mouseY, c.getX() - 5, yPos, rayon)) {
-                        double distance = Math.sqrt(Math.pow(mouseX - (c.getX() - 5), 2) + Math.pow(mouseY - yPos, 2));
-                        if (distance < minDistanceEntree) {
-                            minDistanceEntree = distance;
-                            closestEntreeIndex = i; // Update du plus proche index
+                        // Vérifier les points d'entrée
+                        double minDistanceEntree = Double.MAX_VALUE;
+                        for (int i = 0; i < nbEntrees; i++) {
+                            double yPos = c.getY() + 5 + i * ySpacingEntree;
+                            if (estSurLePoint(mouseX, mouseY, c.getX() - 5, yPos, rayon)) {
+                                double distance = Math.sqrt(Math.pow(mouseX - (c.getX() - 5), 2) + Math.pow(mouseY - yPos, 2));
+                                if (distance < minDistanceEntree) {
+                                    minDistanceEntree = distance;
+                                    closestEntreeIndex = i; // Update du plus proche index
+                                }
+                                return c;
+                            }
                         }
-                        return c;
-                    }
-                }
 
-                // Vérifier les points de sortie
-                double minDistanceSortie = Double.MAX_VALUE;
-                for (int i = 0; i < nbSorties; i++) {
-                    double yPos = c.getY() + 5 + i * ySpacingSortie;
-                    if (estSurLePoint(mouseX, mouseY, c.getX() + 150, yPos, rayon)) {
-                        double distance = Math.sqrt(Math.pow(mouseX - (c.getX() + 150), 2) + Math.pow(mouseY - yPos, 2));
-                        if (distance < minDistanceSortie) {
-                            minDistanceSortie = distance;
-                            closestSortieIndex = i; // update du plus proche index
+                        // Vérifier les points de sortie
+                        double minDistanceSortie = Double.MAX_VALUE;
+                        for (int i = 0; i < nbSorties; i++) {
+                            double yPos = c.getY() + 5 + i * ySpacingSortie;
+                            if (estSurLePoint(mouseX, mouseY, c.getX() + 150, yPos, rayon)) {
+                                double distance = Math.sqrt(Math.pow(mouseX - (c.getX() + 150), 2) + Math.pow(mouseY - yPos, 2));
+                                if (distance < minDistanceSortie) {
+                                    minDistanceSortie = distance;
+                                    closestSortieIndex = i; // update du plus proche index
+                                }
+                                return c;
+                            }
                         }
-                        return c;
-                    }
-                }
-            } else if (c instanceof Constante) {
-                if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6, rayon)) {
-                    return c;
-                }
-<<<<<<< HEAD
-            } else if (c instanceof Sortie) {
-                if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 7, rayon)) {
-                    return c;
-                }
-            } else if (c instanceof PorteET || c instanceof PorteOU) {
-                if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 10, rayon) ||
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||
-                        estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon)) {
-                    return c;
-                }
-            } else if (c instanceof PorteNON) {
-                if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||
-                        estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon)) {
-=======
-            }else if (c instanceof ComposantAvecTableVerite) {
-                    ComposantAvecTableVerite t = (ComposantAvecTableVerite) c;
-                    double espaceEntrePoints = 70 / (t.getFilsEntree().size() + 1);
-                    for (int i = 0; i < t.getFilsEntree().size(); i++) {
-                        double posY = c.getY() + (i + 1) * espaceEntrePoints;
-                        if (estSurLePoint(mouseX, mouseY, c.getX() - 5, posY, rayon)) {
+                    } else if (c instanceof Constante) {
+                        if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6, rayon)) {
                             return c;
                         }
-                    }
-            } else {
-                if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon) || // Sortie
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||  // Entrée unique (NOT)
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||  // Entrée 1 (AND/OR)
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15, rayon) ||
-                        estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 7, rayon)) {  // Entrée 2 (AND/OR)
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
-                    return c;
-                }
-            }
-        }
-        return null;
-    }
-<<<<<<< HEAD
 
-    private Point2D trouverPointSortie(List<Composant> sources, Fil fil) {
-=======
+                    } else if (c instanceof Sortie) {
+                        if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 7, rayon)) {
+                            return c;
+                        }
+                    } else if (c instanceof PorteET || c instanceof PorteOU) {
+                        if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 10, rayon) ||
+                                estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||
+                                estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon)) {
+                            return c;
+                        }
+                    } else if (c instanceof PorteNON) {
+                        if (estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||
+                                estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon)) {
+
+                        } else if (c instanceof ComposantAvecTableVerite) {
+                            ComposantAvecTableVerite t = (ComposantAvecTableVerite) c;
+                            double espaceEntrePoints = 70 / (t.getFilsEntree().size() + 1);
+                            for (int i = 0; i < t.getFilsEntree().size(); i++) {
+                                double posY = c.getY() + (i + 1) * espaceEntrePoints;
+                                if (estSurLePoint(mouseX, mouseY, c.getX() - 5, posY, rayon)) {
+                                    return c;
+                                }
+                            }
+                        } else {
+                            if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon) || // Sortie
+                                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||  // Entrée unique (NOT)
+                                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 45, rayon) ||  // Entrée 1 (AND/OR)
+                                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 15, rayon) ||
+                                    estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 7, rayon)) {  // Entrée 2 (AND/OR)
+
+                                return c;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                return null;
+            }
+
+
     private Point2D trouverPointSortie(List<Composant> sources) {
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
         if (!sources.isEmpty()) {
             Composant src = sources.getFirst();
             if (src instanceof SuperComposant sc) {
@@ -1289,7 +1210,7 @@ public class View extends Application {
                 int nbSorties = sorties.size();
 
                 double ySpacingSortie = nbSorties > 1 ? 60.0 / (nbSorties - 1) : 0;
-                int index = filSortieIndices.getOrDefault(fil, 0); // Utiliser l'index stocké
+                int index = (closestSortieIndex >= 0 && closestSortieIndex < nbSorties) ? closestSortieIndex : 0; // Utiliser l'index stocké
                 double yPos = src.getY() + 5 + index * ySpacingSortie;
 
                 return new Point2D(src.getX() + 150, yPos);
@@ -1298,30 +1219,20 @@ public class View extends Application {
             } else if (src instanceof PorteNON) {
                 return new Point2D(src.getX() + 95, src.getY() + 30);
             } else if (src instanceof Constante) {
-<<<<<<< HEAD
                 return new Point2D(src.getX() + 15, src.getY() + 6);
             } else if (src instanceof Sortie) {
                 return new Point2D(src.getX() - 5, src.getY() + 7);
-=======
-                return new Point2D(src.getX() + 20, src.getY() + 10);
             }
-            else if (src instanceof Sortie)
-            {
-                return new Point2D(src.getX() - 5, src.getY() + 10);
-            }else if (src instanceof ComposantAvecTableVerite) {
+            else if (src instanceof ComposantAvecTableVerite) {
                 return new Point2D(src.getX() + 100, src.getY() + 35);
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
             }
         }
 
         return null;
     }
-<<<<<<< HEAD
 
-    private Point2D trouverPointEntree(Composant dest, Fil fil) {
-        if (dest == null) {
-            return null;
-=======
+
     // renvoie le point d'entrée du fil
     private Point2D trouverPointEntree(Composant dest ,Fil fil) {
         switch (dest) {
@@ -1363,9 +1274,7 @@ public class View extends Application {
                     return new Point2D(c.getX() - 5, posY); // Retourne la position correcte
                 }
             }
-            default -> {
-            }
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+            default -> {}
         }
 
         if (dest instanceof SuperComposant sc) {
@@ -1403,8 +1312,8 @@ public class View extends Application {
 
         return null;
     }
-<<<<<<< HEAD
-=======
+
+
     // renvoie le fil qui a été cliqué
     private Fil trouverFilClique(double x, double y) {
         double tolerance = 5; // Tolérance en pixels
@@ -1478,17 +1387,8 @@ public class View extends Application {
             dessinerCanvas();
         }
     }
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
 
     public static void main(String[] args) {
         launch(args);
     }
-
-<<<<<<< HEAD
-=======
-
-
-}
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
-
 }

@@ -1,8 +1,5 @@
 package Rec;
-<<<<<<< HEAD
-=======
 
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
 import circuit.*;
 import java.util.*;
 

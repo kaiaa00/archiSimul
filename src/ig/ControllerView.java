@@ -54,10 +54,6 @@ public class ControllerView {
        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("ArchSimul files (*.archsimul)", "*.archsimul"));
        File file = fileChooser.showOpenDialog(newStage);
 
-<<<<<<< HEAD
-
-
-=======
        if (file != null) {
            try {
                // Ouvrir le circuit
@@ -100,7 +96,7 @@ public class ControllerView {
         }
         return null;
     }
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
         Stage newStage = new Stage();
@@ -164,19 +160,7 @@ public class ControllerView {
         circuit.ajouterComposant(s);
         vue.redessinerCanvas();
     }
-    public  void ajouterConstant()
-<<<<<<< HEAD
-    {
-        Fil f2 =new Fil();
-        boolean nouvelleValeur= val;
-        val =!val;
-        Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
-        circuit.ajouterComposant(constante);
-
-
-        vue.redessinerCanvas();
-=======
-  {
+    public  void ajouterConstant(){
       Fil f2 =new Fil();
       boolean nouvelleValeur= val;
       val =!val;
@@ -184,10 +168,11 @@ public class ControllerView {
       circuit.ajouterComposant(constante);
         vue.redessinerCanvas();
     }
-    public void ajouterComposantAvecTableVerite(){
 
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
-    }
+    /*public void ajouterComposantAvecTableVerite(){
+
+    }*/
+
     public void ajouterFil(Fil f ) {
 
         circuit.ajouterFil(f);
@@ -200,18 +185,11 @@ public class ControllerView {
         return circuit.getComposants();
     }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public  ArrayList<Fil> getFils()
     {
         return  circuit.getFils();
     }
-<<<<<<< HEAD
-=======
 
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public void simulerCircuit() {
         circuit.simuler();
     }
@@ -230,13 +208,7 @@ public class ControllerView {
        }
  }
 
-<<<<<<< HEAD
-    public  void  deleteFil(Fil f)
-    {
-        getFils().remove(f);
-    }
-=======
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
     public  void deleteComposant(Composant c)
     {
         if(!getComposants().isEmpty()){
@@ -268,9 +240,7 @@ public class ControllerView {
         };
     }
 
-<<<<<<< HEAD
-}
-=======
+
     public void deleteFil(Fil f) {
         if (!getFils().isEmpty()) {
             getFils().remove(f);
@@ -281,4 +251,4 @@ public class ControllerView {
         }
     }
 }
->>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
+
