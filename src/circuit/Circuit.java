@@ -15,7 +15,7 @@ public class Circuit implements Serializable {
         fils = new ArrayList<>();
     }
 
-    public void ajouterComposant(Composant composant) {
+    public void ajouterComposant (Composant composant) {
         composants.add(composant);
     }
 

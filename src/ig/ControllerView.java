@@ -1,16 +1,14 @@
 package ig;
 import java.io.*;
+import Rec.*;
+import Rec.SuperComposant;
 import circuit.*;
 import javafx.scene.paint.Color;
 import Fich.*;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
-
 import java.util.ArrayList;
-
-
 
 
 public class ControllerView {
@@ -18,10 +16,9 @@ public class ControllerView {
     private final View vue;
     private final Circuit circuit;
     private boolean val =true;
-    private SauvgardeSession sauvgardeSession = new SauvgardeSession();
+    private final SauvgardeSession sauvgardeSession = new SauvgardeSession();
+    private final ImportSession importerSession=new ImportSession();
     Text statusText = new Text();
-
-
     public ControllerView(View vue, Circuit circuit) {
         this.vue = vue;
         this.circuit = circuit;
@@ -50,9 +47,60 @@ public class ControllerView {
 
         vue.redessinerCanvas();
     }
+   public SuperComposant importerCircuit(){
+       FileChooser fileChooser = new FileChooser();
+       Stage newStage = new Stage();
+       fileChooser.setTitle("Importer");
+       fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("ArchSimul files (*.archsimul)", "*.archsimul"));
+       File file = fileChooser.showOpenDialog(newStage);
+
+<<<<<<< HEAD
 
 
+=======
+       if (file != null) {
+           try {
+               // Ouvrir le circuit
+               SuperComposant c=importerSession.ImporterFichiercirc(file.getPath());
+               if (c != null) {
+                   return c;
+                  // statusText.setText("Circuit ouvert avec succès !");
+               } else {
+                   statusText.setText("Erreur lors de l'ouverture du circuit.");
+               }
+           } catch (Exception ex) {
+               statusText.setText("Erreur lors de l'ouverture : " + ex.getMessage());
+           }
+       }
+       return null;
+    }
+    public ComposantAvecTableVerite importerFichJson(){
+        FileChooser fileChooser = new FileChooser();
+        Stage newStage = new Stage();
+        fileChooser.setTitle("Importer un fichier de Configuration");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Json files (*.json)","*.json"));
+        File file = fileChooser.showOpenDialog(newStage);
 
+        if (file != null) {
+            try {
+                // Ouvrir le circuit
+                System.out.println("debut de la deserialisation");
+                ComposantAvecTableVerite c=importerSession.ImporterFichierJson(file.getPath());
+                System.out.println(c.getNom());
+                      //  importerSession.ImporterFichiercirc(file.getPath());
+                if (c != null) {
+                    return c;
+                    // statusText.setText("Circuit ouvert avec succès !");
+                } else {
+                    statusText.setText("Erreur lors de l'ouverture du circuit.");
+                }
+            } catch (Exception ex) {
+                statusText.setText("Erreur lors de l'ouverture : " + ex.getMessage());
+            }
+        }
+        return null;
+    }
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public void ouvrirCircuit() {
         FileChooser fileChooser = new FileChooser();
         Stage newStage = new Stage();
@@ -117,6 +165,7 @@ public class ControllerView {
         vue.redessinerCanvas();
     }
     public  void ajouterConstant()
+<<<<<<< HEAD
     {
         Fil f2 =new Fil();
         boolean nouvelleValeur= val;
@@ -126,6 +175,18 @@ public class ControllerView {
 
 
         vue.redessinerCanvas();
+=======
+  {
+      Fil f2 =new Fil();
+      boolean nouvelleValeur= val;
+      val =!val;
+      Composant constante =new Constante("CONSTANT", 20,20,nouvelleValeur,f2);
+      circuit.ajouterComposant(constante);
+        vue.redessinerCanvas();
+    }
+    public void ajouterComposantAvecTableVerite(){
+
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     }
     public void ajouterFil(Fil f ) {
 
@@ -139,10 +200,18 @@ public class ControllerView {
         return circuit.getComposants();
     }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public  ArrayList<Fil> getFils()
     {
         return  circuit.getFils();
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public void simulerCircuit() {
         circuit.simuler();
     }
@@ -153,14 +222,29 @@ public class ControllerView {
         circuit.getComposants().clear();
         vue.redessinerCanvas();
     }
+ public  void  deleteComposant() {
+        if(!getComposants().isEmpty())
+         {
+         getComposants().remove(circuit.getComposants().size() - 1);
+         vue.redessinerCanvas();
+       }
+ }
 
+<<<<<<< HEAD
     public  void  deleteFil(Fil f)
     {
         getFils().remove(f);
     }
+=======
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
     public  void deleteComposant(Composant c)
     {
-        getComposants().remove(c);
+        if(!getComposants().isEmpty()){
+            getComposants().remove(c);
+            
+            vue.redessinerCanvas();
+        }
+
     }
     public  Color getCouleurComp(Composant c)
     {
@@ -184,4 +268,17 @@ public class ControllerView {
         };
     }
 
+<<<<<<< HEAD
 }
+=======
+    public void deleteFil(Fil f) {
+        if (!getFils().isEmpty()) {
+            getFils().remove(f);
+            vue.getFilsansDest().remove(f);
+            f.getSource().clear();
+            f.getDestination().clear();
+            vue.redessinerCanvas();
+        }
+    }
+}
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc

@@ -8,11 +8,10 @@ public class SauvgardeSession {
         try {
             FileOutputStream fichier = new FileOutputStream(cheminFichier);
             ObjectOutputStream oos = new ObjectOutputStream(fichier);
-            System.out.println("Sauvegarde du circuit en cours...");
             oos.writeObject(c);
             oos.close();
             fichier.close();
-            System.out.println("Circuit sauvegardé avec succès.");
+
         } catch (FileNotFoundException e) {
             System.out.println("Fichier non trouvé : " + e.getMessage());
             throw e;

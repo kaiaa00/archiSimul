@@ -1,4 +1,6 @@
 package circuit;
+
+
 import java.util.*;
 
 import java.io.Serializable;
@@ -7,13 +9,15 @@ public class Fil implements Serializable{
     private List<Composant> source;
     private List<Composant> destination;
     private QuBool signal;
-    
+
+
 
     public Fil() {
         this.source = new ArrayList<>();
         this.destination = new ArrayList<>();
         this.signal=QuBool.NOTHING;
     }
+
     public void ajouterSource(Composant c){
         source.add(c);
     }

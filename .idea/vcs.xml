@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
+<<<<<<< HEAD
     <mapping directory="" vcs="Git" />
+=======
+
+    <mapping directory="" vcs="Git" />
+
+>>>>>>> 33bca25af9f317bc0b9f6aad3ec6a78cf6e187dc
   </component>
 </project>
