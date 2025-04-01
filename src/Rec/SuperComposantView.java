@@ -22,6 +22,10 @@ public class SuperComposantView {
         this.superComposant = superComposant;
     }
 
+    public SuperComposant getSuperComposant() {
+        return superComposant;
+    }
+
     public void afficherSuperComposant() {
         resetCanvas();
         afficherBoiteNoire();

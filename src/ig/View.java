@@ -1,7 +1,10 @@
 package ig;
+import Fich.ComposantAvecTableVerite;
 import Rec.SuperComposantView;
 import Rec.SuperComposant;
 import circuit.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
@@ -10,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.*;
+import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
@@ -17,9 +21,9 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-
-
+import javafx.scene.text.Text;
 import java.util.*;
+import java.util.List;
 
 
 public class View extends Application {
@@ -35,18 +39,35 @@ public class View extends Application {
     private boolean entree1 = false;
     private SuperComposantView superComposantView;
     private double posX = -1, posY = -1; // Coordonnées de la ligne temporaire
+    //
+    TreeView<String> treeL;
+    BorderPane root = new BorderPane();
+    Text statusText = new Text();
+    TreeItem<String>compimp;
+    private TreeItem<String> main;
+    private TreeItem<String> project;
+    private Map<TreeItem<String>, Canvas> circuitCanvases;
+
 
     @Override
     public void start(Stage primaryStage) {
         controller = new ControllerView(this, new Circuit());
+        circuitCanvases = new HashMap<>();
         canvas = new Canvas(800, 800);
         gc = canvas.getGraphicsContext2D();
         dessinerCanvas();
 
         SuperComposant superComposant = new SuperComposant("SuperComposant1", 0, 0, controller.getCircuit());
         superComposantView = new SuperComposantView(canvas, gc, superComposant);
+<<<<<<< HEAD
 
         //  les Boutons
+=======
+        Image logo = new Image("/icons/icons8-circuit-48.png");
+
+        //  les Boutons
+
+>>>>>>> 371c97a (update bouton import /import config /new/ add circuit/remove circuit)
         Button superComposantButton = StyledButton("SUPER-COMP");
         Button ConstanteButton = StyledButton("CONSTANT");
         Button SortieButton = StyledButton("OUTPUT");
@@ -55,19 +76,20 @@ public class View extends Application {
         Button NonButton = StyledButton("NOT");
         Button SimulateButton = StyledButton("SIMULATE");
         Button ResetButton = StyledButton("RESET");
+
         // barre de Menu
         MenuBar menuBar = new MenuBar();
-
 
         Menu fileMenu =StyleMenu("File");
         MenuItem newItem=new MenuItem("New");
         MenuItem openItem=new MenuItem("Open");
         MenuItem saveItem=new MenuItem("Save");
         MenuItem importItem = new MenuItem("Import");
+        MenuItem importJson=new MenuItem("Import Config");
         /*action sur import*/
         MenuItem exitItem = new MenuItem("Exit");
         exitItem.setOnAction(e->System.exit(0));
-        fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,exitItem);
+        fileMenu.getItems().addAll(newItem,openItem,saveItem,importItem,importJson,exitItem);
 
 
 
@@ -77,14 +99,15 @@ public class View extends Application {
         projetMenu.getItems().addAll(addCircuit,rmCircuit);
 
         Menu editMenu =StyleMenu("Edit");
-          MenuItem deleteItem=new MenuItem("Delete       Ctrl+D");
-          deleteItem.setOnAction(e->controller.deleteComposant());
-          MenuItem selectAllItem=new MenuItem("Selected All         supprimer");
-          editMenu.getItems().addAll(deleteItem,selectAllItem);
+        MenuItem deleteItem=new MenuItem("Delete       Ctrl+D");
+        deleteItem.setOnAction(e->controller.deleteComposant());
+        MenuItem selectAllItem=new MenuItem("Selected All         supprimer");
+        editMenu.getItems().addAll(deleteItem,selectAllItem);
         Menu helpMenu=StyleMenu("Help");
-        MenuItem tutorialItem = new MenuItem("Tutorial");
-        MenuItem userGuideItem = new MenuItem("User Guide");
-        helpMenu.getItems().addAll(tutorialItem,userGuideItem);
+       // helpMenu.setGraphic(imageView5);
+
+        MenuItem userGuideItem = new MenuItem("User Guide /Tutorial");
+        helpMenu.getItems().add(userGuideItem);
 
         menuBar.getMenus().addAll(fileMenu,editMenu,projetMenu,helpMenu);
 
@@ -110,46 +133,73 @@ public class View extends Application {
         rootV.setExpanded(true);
 
         //categories principales
-
-        TreeItem<String>main=new TreeItem<>("Main");
+        // ajouté ****
+        // Modifier la création de l'élément Main pour le garder en référence
+        project = new TreeItem<>("Project");
+        project.setExpanded(true);
+        main = new TreeItem<>("Main");
+        circuitCanvases.put(main, canvas);
+        main.setExpanded(true); // Pour afficher ses enfants par défaut
+        project.getChildren().add(main);
+// Ajouter un listener pour les clics sur les éléments Main
+       /* treeL.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+           /* if(newVal != null && newVal.getParent() == main) {
+                // Mettre à jour le canvas avec le circuit correspondant
+                controller.switchCircuit(newVal.getValue());
+                redessinerCanvas();
+            }
+            redessinerCanvas();
+        });*/
+       // **** fin
+        //TreeItem<String>main=new TreeItem<>("Main");
         /*pour import */
-        TreeItem<String>gates=new TreeItem<>("Gates");
-        TreeItem<String>gate1= new TreeItem<>("AND Gate");
-        TreeItem<String>gate2=new TreeItem<>("OR Gate");
-        TreeItem<String>gate3=new TreeItem<>("NOT Gate");
-        TreeItem<String>gate4=new TreeItem<>("XOR Gate");
-        TreeItem<String>gate5=new TreeItem<>("NAND Gate");
-        gates.getChildren().addAll(Arrays.asList(gate1,gate2,gate3,gate4,gate5));
+        TreeItem<String>gates=new TreeItem<>("Logique (Gates)");
+        TreeItem<String>gate1= new TreeItem<>("Porte ET");
+        TreeItem<String>gate2=new TreeItem<>("Porte OU");
+        TreeItem<String>gate3=new TreeItem<>("Porte NON");
+        TreeItem<String>gate4=new TreeItem<>("Porte XOR");
+        TreeItem<String>gate5=new TreeItem<>("Porte NAND");
+        TreeItem<String>gate6=new TreeItem<>("Porte NOR");
+        gates.getChildren().addAll(Arrays.asList(gate1,gate2,gate3,gate4,gate5,gate6));
 
-        TreeItem<String>wiring=new TreeItem<>("Wiring");
-        TreeItem<String>arithmetic=new TreeItem<>("Arithmetic");
-        TreeItem<String>somm=new TreeItem<>(" + Adder");
-        TreeItem<String>soust=new TreeItem<>(" - Subtractor");
-        TreeItem<String>multi=new TreeItem<>(" x Multiplier");
-        TreeItem<String> div=new TreeItem<>(" ± Negator");
-        TreeItem<String > neg=new TreeItem<>(" ÷ Divider");
-        arithmetic.getChildren().addAll(Arrays.asList(somm,soust,multi,div,neg));
-
+        TreeItem<String>Composants=new TreeItem<>("Composants pré-implémentés");
+        TreeItem<String>arithmetic=new TreeItem<>("Arithmétique");
+        TreeItem<String>somm=new TreeItem<>("Additionneur 8-bit");
+        TreeItem<String>add=new TreeItem<>("Additionneur 1-bit");
+        TreeItem<String>multi=new TreeItem<>("Multiplicateur 8-bit");
         TreeItem<String>memory=new TreeItem<>("Memory");
-        rootV.getChildren().addAll(Arrays.asList(main,wiring,gates,arithmetic,memory));
+        compimp=new TreeItem<>("Composants personnalisés");
+        arithmetic.getChildren().addAll(Arrays.asList(add,somm,multi));
+        Composants.getChildren().addAll(Arrays.asList(gates,arithmetic,memory));
+        Composants.setExpanded(true);
+        gates.setExpanded(true);
 
-        TreeView<String> treeL = getStringTreeView(rootV);
+        rootV.getChildren().addAll(Arrays.asList(project,Composants,compimp));
+
+         treeL = getStringTreeView(rootV);
+        treeL.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                selectCircuit(newValue);
+            }
+        });
+
         VBox libraryBox=new VBox();
         libraryBox.getChildren().addAll(treeL);
         libraryBox.setPadding(new javafx.geometry.Insets(20));
         libraryBox.setSpacing(10);
 
         // Organisation principale
-        BorderPane root = new BorderPane();
+       // BorderPane root = new BorderPane();
         root.setTop(topToolbar);
         root.setRight(canvas);
         root.setLeft(libraryBox);
         BorderPane.setMargin(canvas, new Insets(20, 50, 0, 0));
 
         Scene scene = new Scene(root, 1000, 650);
-        primaryStage.setTitle("Logisim 2.0");
+        primaryStage.setTitle("ArchSimul");
         primaryStage.setScene(scene);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("styles.css")).toExternalForm());
+        primaryStage.getIcons().add(logo);
         primaryStage.show();
 
         // ajout des raccourcis
@@ -181,18 +231,16 @@ public class View extends Application {
             }
         });
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem);
+        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem,newItem ,importJson ,addCircuit,rmCircuit);
         redessinerCanvas();
     }
 
 
-
-
-
-    private static TreeView<String> getStringTreeView(TreeItem<String> rootV) {
+    private  TreeView<String> getStringTreeView(TreeItem<String> rootV) {
         TreeView<String> treeL = new TreeView<>(rootV);
         treeL.setShowRoot(true);
         treeL.setPrefWidth(230);
+
 
         treeL.setCellFactory(tv -> new TreeCell<>() {
             @Override
@@ -211,9 +259,9 @@ public class View extends Application {
                     setOnMouseExited(e -> setStyle("-fx-text-fill:#2C3E50; -fx-padding: 5px;"));
                     setOnMouseClicked(e -> {
                         switch (item) {
-                            case "AND Gate" -> controller.ajouterComposant("ET");
-                            case "OR Gate" -> controller.ajouterComposant("OU");
-                            case "NOT Gate" -> controller.ajouterComposant("NON");
+                            case "Porte ET" -> controller.ajouterComposant("ET");
+                            case "Porte OU" -> controller.ajouterComposant("OU");
+                            case "Porte NON" -> controller.ajouterComposant("NON");
                         }
                         });
                 }
@@ -238,21 +286,154 @@ public class View extends Application {
     }
 
 
-    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem ) {
+    private void GestionnairesEvenements(  Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton,Button superComposantButton ,Button ResetButton , MenuItem openItem ,MenuItem saveItem ,MenuItem importItem,MenuItem newItem , MenuItem importJson ,MenuItem addCircuit,MenuItem rmCircuit  ) {
         superComposantButton.setOnAction(e -> {
             superComposantView.resetCanvas();
             superComposantView.afficherSuperComposant();
         });
-        importItem.setOnAction(e -> {
+        addCircuit.setOnAction(e -> addCircuit());
+        rmCircuit.setOnAction(e -> removeCircuit());
 
-            SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
-            s.afficherSuperComposant();
+        importJson.setOnAction(e -> {
+            ComposantAvecTableVerite c = controller.importerFichJson();
+            if (c != null) {
+                String nom = c.getNom();
+
+                // Ajouter directement le composant importé à la liste des composants
+                controller.getComposants().add(c);
+
+                // Vérifier si l'ajout a bien été fait
+                System.out.println("Ajout du composant importé : " + c.getNom());
+
+                // Créer un nouvel élément TreeItem avec le nom du fichier
+                TreeItem<String> newI = new TreeItem<>(nom);
+                compimp.getChildren().add(newI);
+                System.out.println("Composant importé : " + c.getNom());
+                System.out.println("Nombre de fils d'entrée calculé : " + c.getFilsEntree().size());
+
+                // Redessiner immédiatement après l'ajout
+                redessinerCanvas();
+                dessinerPointsEntree(c,c.getFilsEntree());
+            } else {
+                statusText.setText("Erreur lors de l'ouverture du Fichier");
+            }
+
+           /* ComposantAvecTableVerite c=controller.importerFichJson();
+
+            if (c != null) {
+                String nom = c.getNom();
+                // Créer un nouvel élément TreeItem avec le nom du fichier
+                TreeItem<String> newI = new TreeItem<>(nom);
+
+
+                // Ajouter l'élément dans "Composants personnalisés"
+                compimp.getChildren().add(newI);
+            } else {
+                statusText.setText("Erreur lors de l'ouverture du Fichier");
+            }
+            // s.afficherSuperComposant();
+            treeL.setOnMouseClicked(event -> {
+                TreeItem<String> selectedItem = treeL.getSelectionModel().getSelectedItem();
+                String nom = c.getNom();
+                if (selectedItem != null) {
+                    String nomSelectionne = selectedItem.getValue();
+
+                    // Vérifier si ce nom correspond à un composant importé
+                    for (TreeItem<String> item : compimp.getChildren()) {
+                        if (item.getValue().equals(nomSelectionne) && item.getValue().equals(nom)) {
+                            // Si on trouve l'élément, afficher son SuperComposant
+                            //  SuperComposantView c = new SuperComposantView(canvas, gc, controller.importerCircuit());
+                            controller.ajouterComposant("json");
+                            redessinerCanvas();
+                            System.out.println("Position : " + c.getX() + ", " + c.getY());
+
+                            break;
+                        }
+                    }
+                }
+            });*/
         });
         importItem.setOnAction(e -> {
 
             SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
-            s.afficherSuperComposant();
+            String nom=s.getSuperComposant().getNom();
+            if (s != null) {
+                // Créer un nouvel élément TreeItem avec le nom du fichier
+                TreeItem<String> newI = new TreeItem<>(nom);
+
+
+                // Ajouter l'élément dans "Composants personnalisés"
+                compimp.getChildren().add(newI);
+            } else {
+                statusText.setText("Erreur lors de l'ouverture du circuit.");
+            }
+           // s.afficherSuperComposant();
+            treeL.setOnMouseClicked(event -> {
+                TreeItem<String> selectedItem = treeL.getSelectionModel().getSelectedItem();
+
+                if (selectedItem != null) {
+                    String nomSelectionne = selectedItem.getValue();
+
+                    // Vérifier si ce nom correspond à un composant importé
+                    for (TreeItem<String> item : compimp.getChildren()) {
+                        if (item.getValue().equals(nomSelectionne) && item.getValue().equals(nom)) {
+                            // Si on trouve l'élément, afficher son SuperComposant
+                          //  SuperComposantView c = new SuperComposantView(canvas, gc, controller.importerCircuit());
+                            s.afficherSuperComposant();
+                            break;
+                        }
+                    }
+                }
+            });
         });
+        newItem.setOnAction(e -> {
+            try {
+                Stage newStage = new Stage();
+                View newBut = new View();
+                newBut.start(newStage);
+            } catch (Exception ex) {
+                System.out.println(ex);
+            }
+        });
+      /*  newItem.setOnAction(e ->
+            TextField texto = new TextField();
+            texto.setPromptText("Nom du circuit");
+            Button buttonC = new Button("Creer");
+            HBox inputBox = new HBox(10, texto, buttonC);
+            inputBox.setAlignment(Pos.CENTER);
+            inputBox.setPadding(new Insets(10));
+            // appliquer les styles:
+            inputBox.setStyle("-fx-background-color: #8AA1B1; " + // Bleu grisâtre
+                    "-fx-border-color: #5D737E; " +     // Bleu foncé désaturé
+                    "-fx-border-radius: 8px; " +
+                    "-fx-background-radius: 8px; " +
+                    "-fx-padding: 10px;");
+
+            texto.setStyle("-fx-background-color: #B0C4DE; " +  // Bleu lavande
+                    "-fx-text-fill: #2C3E50; " +
+                    "-fx-border-color: #5D737E; " +
+                    "-fx-border-radius: 5px;");
+            buttonC.setStyle("-fx-background-color: #5D737E; " + // Bleu gris plus foncé
+                    "-fx-text-fill: white; " +
+                    "-fx-border-radius: 5px; " +
+                    "-fx-background-radius: 5px; " +
+                    "-fx-padding: 5px 10px;");
+
+            // Ajout de l'inputBox à la scène (exemple : en bas de l'arbre)
+            VBox parent = (VBox) treeL.getParent(); // Supposons que treeL est dans un VBox
+            parent.getChildren().add(inputBox);
+
+            // Gestion du bouton valider
+            buttonC.setOnAction(ev -> {
+                String nom = texto.getText().trim();
+                if (!nom.isEmpty()) {
+                    TreeItem<String> newCircuit = new TreeItem<>(nom);
+                    main.getChildren().add(newCircuit);
+                    redessinerCanvas();
+                }
+                parent.getChildren().remove(inputBox); // Supprime la boîte après validation
+            });
+        });*/
         ConstanteButton.setOnAction(e -> {
             controller.ajouterConstant();
             redessinerCanvas();
@@ -311,6 +492,7 @@ public class View extends Application {
 
 
     public void dessinerCanvas() {
+
         // Fond du canvas
         gc.setFill(Color.WHITE);
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -324,6 +506,8 @@ public class View extends Application {
         for (int y = 0; y < canvas.getHeight(); y += 20) {
             gc.strokeLine(0, y, canvas.getWidth(), y);
         }
+
+
     }
 
 
@@ -373,7 +557,34 @@ public class View extends Application {
                 gc.setFill(Color.WHITE);
                 gc.setFont(new Font("Arial", 15));
                 gc.fillText(texte, c.getX() + 10, c.getY() + 20);
-            } else {
+            } else if( c instanceof ComposantAvecTableVerite){
+                double x = c.getX();
+                double y = c.getY();
+                double largeur = 100; // Même largeur que PorteET/PorteOU
+                double hauteur = 70;  // Même hauteur que PorteET/PorteOU
+                double arrondi = 20;  // Un arrondi légèrement plus petit
+
+                // Dessiner le contour du rectangle
+                gc.setStroke(Color.BLACK);
+                gc.setLineWidth(3);
+                gc.strokeRoundRect(x, y, largeur, hauteur, arrondi, arrondi);
+
+                // Remplir le rectangle avec une couleur bleue foncée
+                gc.setFill(Color.DARKGRAY);
+                gc.fillRoundRect(x, y, largeur, hauteur, arrondi, arrondi);
+
+                // Ajouter un petit cercle à droite du rectangle (sortie)
+                gc.setFill(colorComp);
+                gc.fillOval(x + largeur - 5, y + (hauteur / 2) - 5, 10, 10); // Plus petit pour correspondre aux autres
+
+                // Dessiner les points d'entrée
+                List<Fil> filsEntree = ((ComposantAvecTableVerite) c).getFilsEntree();
+                if (filsEntree != null && !filsEntree.isEmpty()) {
+                    dessinerPointsEntree(c, filsEntree);
+                }
+            }
+
+            else{
                 gc.setStroke(Color.BLACK);
                 gc.setLineWidth(3);
                 gc.strokeRoundRect(c.getX(), c.getY(), 100, 70, 40, 40);
@@ -453,6 +664,21 @@ public class View extends Application {
         gc.setFill(filColour);
         gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
     }
+    //méthode qui calcule dynamiquement où placer les points d’entrée si on a plusieurs ( pour Composant avec table de verité)
+    private void dessinerPointsEntree(Composant c, List<Fil> entrees) {
+        int nombreEntrees = entrees.size();
+        double hauteurTotale = 70; // Hauteur du composant
+        double espaceEntrePoints = hauteurTotale / (nombreEntrees + 1); // Espacement
+
+        for (int i = 0; i < nombreEntrees; i++) {
+            Color couleurFil = controller.getCouleur(entrees.get(i));
+            gc.setFill(couleurFil);
+
+            double posY = c.getY() + (i + 1) * espaceEntrePoints; // Position Y calculée
+            gc.fillOval(c.getX() - 5, posY, 10, 10); // Dessiner le point
+        }
+
+    }
 
     // pour determiner la couleur du fil
     private Color determinerCouleur(Fil fil) {
@@ -509,7 +735,20 @@ public class View extends Application {
                     return; // On sort dès qu'on trouve un composant
                 }
             }
-            else {
+            else if(c instanceof ComposantAvecTableVerite){
+                ComposantAvecTableVerite autre=(ComposantAvecTableVerite) c;
+                double espaceEntrePoints = 70 / (autre.getFilsEntree().size() + 1);
+                for (int i = 0; i < autre.getFilsEntree().size(); i++) {
+                    double posY = c.getY() + (i + 1) * espaceEntrePoints;
+                    if (estSurLePoint(x, y, c.getX() - 5, posY, 5)) {
+                        composantSelect = c;
+                        filselect = null;
+                        surPoint = true;
+                        posX = x;
+                        posY = y;
+                        return;
+                    }
+            }}else{
                 if (x >= c.getX() && x <= c.getX() + 100 && y >= c.getY() && y <= c.getY() + 70) {
                     composantSelect = c;
                     offsetX = x - c.getX();
@@ -606,6 +845,18 @@ public class View extends Application {
                             controller.ajouterFil(fil);
                         }
                     }
+                    case ComposantAvecTableVerite t -> { // je l'ai ajoute
+                        List<Fil> entrees = t.getFilsEntree();
+                        for (Fil entree : entrees) { //on  Parcours chaque entrée pour trouver une libre
+                            if (entree.getSource().isEmpty() && entree.getDestination().isEmpty()) {
+                                fil = entree;
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+                                break; // On sort dès qu'on a trouvé une entrée libre
+                            }
+                        }
+                    }
                     default -> {
                     }
                 }
@@ -643,6 +894,15 @@ public class View extends Application {
                 if (estSurLePoint(mouseX, mouseY, c.getX() + 15, c.getY() + 6, rayon)) {
                     return c;
                 }
+            }else if (c instanceof ComposantAvecTableVerite) {
+                    ComposantAvecTableVerite t = (ComposantAvecTableVerite) c;
+                    double espaceEntrePoints = 70 / (t.getFilsEntree().size() + 1);
+                    for (int i = 0; i < t.getFilsEntree().size(); i++) {
+                        double posY = c.getY() + (i + 1) * espaceEntrePoints;
+                        if (estSurLePoint(mouseX, mouseY, c.getX() - 5, posY, rayon)) {
+                            return c;
+                        }
+                    }
             } else {
                 if (estSurLePoint(mouseX, mouseY, c.getX() + 95, c.getY() + 30, rayon) || // Sortie
                         estSurLePoint(mouseX, mouseY, c.getX() - 5, c.getY() + 30, rayon) ||  // Entrée unique (NOT)
@@ -668,8 +928,11 @@ public class View extends Application {
             else if (src instanceof Sortie)
             {
                 return new Point2D(src.getX() - 5, src.getY() + 10);
+            }else if (src instanceof ComposantAvecTableVerite) {
+                return new Point2D(src.getX() + 100, src.getY() + 35);
             }
         }
+
         return null;
     }
     // renvoie le point d'entrée du fil
@@ -700,6 +963,18 @@ public class View extends Application {
             }
             case Constante sortie -> {
                 return new Point2D(sortie.getX() + 20, sortie.getY() + 10);
+            }
+            case ComposantAvecTableVerite c ->{ // faut verifier qu'elle marche bien
+                List<Fil> entrees = c.getFilsEntree(); // la liste des entrées du composant
+                int index = entrees.indexOf(fil); // Trouver l'index du fil dans les entrées
+
+                if (index != -1) { // Vérifier que le fil est bien une entrée de ce composant
+                    double hauteurTotale = 70; // Hauteur totale du composant
+                    double espaceEntrePoints = hauteurTotale / (entrees.size() + 1); // Espacement dynamique
+
+                    double posY = c.getY() + (index + 1) * espaceEntrePoints; // Position dynamique
+                    return new Point2D(c.getX() - 5, posY); // Retourne la position correcte
+                }
             }
             default -> {
             }
@@ -746,6 +1021,40 @@ public class View extends Application {
     //  renvoie  le Map des fils qui n'ont pas de composant destination
     public Map<Fil, Point2D> getFilsansDest() {
         return filsSansDes;
+    }
+    private void addCircuit() {
+        TreeItem<String> newCircuit = new TreeItem<>("Circuit " + (project.getChildren().size() + 1));
+        project.getChildren().add(newCircuit);
+
+        Canvas newCanvas = new Canvas(800, 800);
+        circuitCanvases.put(newCircuit, newCanvas);
+
+        root.setRight(newCanvas);
+        gc = newCanvas.getGraphicsContext2D();
+        dessinerCanvas();
+        redessinerCanvas();
+    }
+
+    private void removeCircuit() {
+        TreeItem<String> selectedItem = treeL.getSelectionModel().getSelectedItem();
+        if (selectedItem != null && selectedItem != project && selectedItem!=main) {
+            project.getChildren().remove(selectedItem);
+            circuitCanvases.remove(selectedItem);
+
+            if (!project.getChildren().isEmpty()) {
+                root.setRight(circuitCanvases.get(project.getChildren().get(project.getChildren().size() - 1)));
+            } else {
+                root.setRight(circuitCanvases.get(project));
+            }
+        }
+    }
+    private void selectCircuit(TreeItem<String> selectedItem) {
+        Canvas selectedCanvas = circuitCanvases.get(selectedItem);
+        if (selectedCanvas != null) {
+            root.setRight(selectedCanvas);
+            gc = selectedCanvas.getGraphicsContext2D();
+            dessinerCanvas();
+        }
     }
 
     public static void main(String[] args) {
