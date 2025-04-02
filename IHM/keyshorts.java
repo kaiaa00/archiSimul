@@ -64,7 +64,6 @@ public class keyshorts extends Application {
         });
 
 
-        primaryStage.setTitle("Raccourcis Clavier JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
