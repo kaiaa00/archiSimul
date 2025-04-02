@@ -1,18 +1,16 @@
 package circuit;
 
-import java.io.Serializable;
-
 /**
  * Une porte ET binaire qui hérite de la classe Composant.
  * Retourne une valeur haute lorsque les deux entrées ont une valeur haute.
  * Une PorteET est caractérisée par :
- * - Un nom et des coordonnées (hérités de Composant)
- * - Deux composants d'entrée : entree1 et entree2
+ * Un nom et des coordonnées (hérités de Composant)
+ * Deux composants d'entrée : entree1 et entree2.
  * 
  * @invariant getNom() != null && !getNom().isBlank();
  * @invariant getEntree1() != null && getEntree2() != null;
  */
-public class PorteET extends Composant implements Serializable {
+public class PorteET extends Composant {
     private Fil entree1;
     private Fil entree2;
  /**
@@ -43,15 +41,6 @@ public class PorteET extends Composant implements Serializable {
         this.entree1 = entree1;
         this.entree2 = entree2;
     }
-
-    public Fil getEntree1() {
-        return this.entree1;
-    }
-
-    public Fil getEntree2() {
-        return this.entree2;
-    }
-
     /**
      * Retourne l'état logique de la porte ET.
      * Une porte ET retourne true si et seulement si ses deux entrées sont true.
@@ -73,7 +62,14 @@ public class PorteET extends Composant implements Serializable {
         if(a==QuBool.NOTHING || b==QuBool.NOTHING){
             return QuBool.ERROR;
         }
+        return QuBool.TRUE;
+    }
 
-            return QuBool.TRUE;
+    public Fil getEntree1() {
+        return entree1;
+    }
+
+    public Fil getEntree2() {
+        return entree2;
     }
 }
