@@ -920,10 +920,10 @@ public class View extends Application {
                     }
                 }
                 else if (c instanceof PorteET || c instanceof PorteNON || c instanceof PorteOU) {
-                    if (estSurLePoint(x, y, c.getX() + 95, c.getY() + 30, 10) || // Point de sortie
-                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
-                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
-                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 15, 5)    // Entrée 2 pour AND/OR
+                    if (estSurLePoint(x, y, c.getX() + 100, c.getY() + 35, 10) || // Point de sortie
+                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 10) ||  // Entrée unique pour NOT
+                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 10) ||  // Entrée 1 pour AND/OR
+                            estSurLePoint(x, y, c.getX() - 5, c.getY() + 15, 10)    // Entrée 2 pour AND/OR
                     )
                     {
                         composantSelect = c;
