@@ -43,6 +43,7 @@ public class ControllerView {
             default:
                 return;
         }
+
         circuit.ajouterComposant(composant);
 
         vue.redessinerCanvas();
@@ -191,7 +192,15 @@ public class ControllerView {
     }
 
     public void simulerCircuit() {
+        // Simuler d'abord les composants de base
         circuit.simuler();
+
+        // Ensuite simuler les SuperComposants
+        for (Composant c : circuit.getComposants()) {
+            if (c instanceof SuperComposant sc) {
+                sc.getCircuit().simuler();
+            }
+        }
     }
 
     public void resetCircuit() {

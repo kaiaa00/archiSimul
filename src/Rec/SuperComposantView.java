@@ -117,11 +117,10 @@ public class SuperComposantView {
     }
 
     private void afficherBoiteNoire() {
-        gc.setFill(Color.WHITE);
-        gc.fillRect(boxX, boxY, boxWidth, boxHeight);
+        gc.clearRect(boxX, boxY, boxWidth, boxHeight); // Efface le fond
         gc.setStroke(Color.BLACK);
-        gc.setLineWidth(4);
-        gc.strokeRect(boxX, boxY, boxWidth, boxHeight);
+        gc.setLineWidth(3);
+        gc.strokeRoundRect(boxX, boxY, boxWidth, boxHeight, 40, 40);
     }
 
     private void dessinerPointsConnexion() {
