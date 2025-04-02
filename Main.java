@@ -13,7 +13,7 @@ public class Main{
         SauvegardeSession session = new SauvegardeSession();
 
         try{
-            Circuit circuit_selectionne = (Circuit) session.open(args[0]);
+            Circuit circuit_selectionne = session.open(args[0]);
             for(Composant c : circuit_selectionne.getComposants()){
                 if(c instanceof Sortie){
                     System.out.println("Résultat du circuit :"+c.evaluer());
