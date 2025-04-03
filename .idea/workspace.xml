@@ -5,47 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/circuit/=" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vscode/settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/.vscode/settings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/IHM/keyShorts.java" beforeDir="false" afterPath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/IHM/keyShorts.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/circuit/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/circuit/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/circuit/.gitkeep" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/circuit/=" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/circuit/.gitkeep" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/and.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/and.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-add-48.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-add-48.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-circuit-48.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-circuit-48.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-circuit-64.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-circuit-64.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-help-48.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-help-48.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-logic-gate-not-64.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-logic-gate-not-64.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-logic-gate-or-64.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-logic-gate-or-64.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-open-30.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-open-30.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-remove-48.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-remove-48.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/icons/icons8-save-30.png" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/icons/icons8-save-30.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/ig/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/ig/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/ig/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/ig/styles.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/lib/jackson-annotations-2.18.3.jar" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/lib/jackson-annotations-2.18.3.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/lib/jackson-core-2.18.3.jar" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/lib/jackson-core-2.18.3.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/archsimul_aknymd/lib/jackson-databind-2.18.3.jar" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/out/production/archsimul_aknymd/lib/jackson-databind-2.18.3.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fich/ComposantAvecTableVerite.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/Fich/ComposantAvecTableVerite.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fich/DeserialiserCleEnQuBool.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/Fich/DeserialiserCleEnQuBool.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fich/ImportSession.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/Fich/ImportSession.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Fich/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/Fich/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/IHM/keyshorts.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/IHM/keyshorts.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Rec/CircuitDetailView.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/Rec/CircuitDetailView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Circuit.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/Circuit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Composant.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/Composant.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Constante.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/Constante.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteET.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/PorteET.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteNON.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/PorteNON.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/PorteOU.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/PorteOU.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/QuBool.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/QuBool.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/circuit/Sortie.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/circuit/Sortie.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/CanvasManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/ig/CanvasManager.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/ig/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/main2.class" beforeDir="false" afterPath="$PROJECT_DIR$/ignore/src/ig/main2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/Logique/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/Logique/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -221,6 +181,11 @@
           <url>file://$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/ControllerView.java</url>
           <line>133</line>
           <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/View.java</url>
+          <line>55</line>
+          <option name="timeStamp" value="19" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

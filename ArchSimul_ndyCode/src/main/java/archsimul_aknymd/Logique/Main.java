@@ -15,11 +15,12 @@ public class Main{
         try{
             Circuit circuit_selectionne = session.open(args[0]);
             for(Composant c : circuit_selectionne.getComposants()){
-                if(c instanceof Sortie){
-                    System.out.println("Résultat du circuit :"+c.evaluer());
-                } else{
-                    System.out.println("Le circuit n'a pas de valeur de sortie");
+                if(c instanceof Sortie) {
+                    System.out.println("Résultat du circuit :" + c.evaluer());
+                    return;
                 }
+                    System.out.println("Le circuit n'a pas de valeur de sortie");
+
 
             }
         }
