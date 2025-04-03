@@ -1,78 +1,57 @@
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
 import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.Map;
 
-public class ImporterComposant {
-    
-    private static final String COMPOSANTS = "composants/";
-    private static final String IMAGES = "images/";
-    
-    public static void importerCompo(Stage fenetrePrincipale) {
-        FileChooser fichchoix = new FileChooser();
-        fichchoix.setTitle("Importer un composant");
-        fichchoix.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter("Fichiers json", "*.json"));
-        
-        File fich = fichchoix.showOpenDialog(fenetrePrincipale);
-        if (fich != null) {
-            try {
-                ObjectMapper mapp = new ObjectMapper();
-                
-                // Lecture du JSON dans une Map
-                Map<String, Object> read = mapp.readValue(fich, new TypeReference<Map<String, Object>>() {});
-                
-                if (!read.containsKey("name") || !read.containsKey("tableVrt")) {
-                    throw new IllegalArgumentException("Fichier JSON invalide : champs obligatoires manquants.");
-                }
+public class ImportateurComposant {
 
-                // Création des dossiers s'ils n'existent pas
-                Files.createDirectories(Paths.get(COMPOSANTS));
-                Files.createDirectories(Paths.get(IMAGES));
-                
-                // Copie du fichier JSON
-                String nomComposant = (String) read.get("name");
-                File destJson = new File(COMPOSANTS + nomComposant + ".json");
-                Files.copy(fich.toPath(), destJson.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                
-                // Copie de l'image (si spécifiée)
-                if (read.containsKey("image")) {
-                    String nomImage = (String) read.get("image");
-                    File imageSource = new File(fich.getParent(), nomImage);
-                    if (imageSource.exists()) {
-                        File imageDest = new File(IMAGES + nomImage);
-                        Files.copy(imageSource.toPath(), imageDest.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                    }
-                }
-                
-                afficherMessageSucces("Composant " + nomComposant + " importé avec succès!");
-            } catch (Exception e) {
-                afficherErreur("Erreur lors de l'importation: " + e.getMessage());
-            }
+    public static Composant importerComposant(Stage fenetrePrincipale) {
+        try {
+            //  Sélection du fichier a ouvrir
+            File fich = choisirFichier(fenetrePrincipale);
+            if (fich == null) return null;
+
+            // 2. Lecture du fichier JSON
+            ObjectMapper mapper = new ObjectMapper();
+            Composant composant = mapper.readValue(fich, Composant.class);
+
+            //  Affichage des détails 
+            afficherDetails(composant);
+
+            //  Confirmation de l'importation
+            afficherAlerte("Succès", "Composant " + composant.getNom() + " importé !");
+            
+            return composant;
+        } catch (Exception e) {
+            afficherAlerte("Erreur", "Problème : " + e.getMessage());
+            return null;
         }
     }
-    
-    private static void afficherMessageSucces(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Succès");
-        alert.setHeaderText("Opération réussie");
-        alert.setContentText(message);
-        alert.showAndWait();
+
+    private static File choisirFichier(Stage fenetrePrincipale) {
+        FileChooser fichchoix = new FileChooser();
+        fichoix.setTitle("Choisir un composant");
+        fichoix.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
+        return fichoix.showOpenDialog(fenetrePrincipale);
     }
-    
-    private static void afficherErreur(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur d'importation");
-        alert.setHeaderText("Une erreur est survenue");
+
+    private static void afficherDetails(Composant comp) {
+        System.out.println("--- Détails du composant ---");
+        System.out.println("Nom : " + comp.getNom());
+        System.out.println("Image : " + comp.getImage());
+        
+        System.out.println("\nTable de vérité :");
+        for (Composant.Combinaison combin : comp.getTableVerite()) {
+            System.out.println(combin.getEntrees() + " → " + combin.getSortie());
+        }
+    }
+
+    private static void afficherAlerte(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titre);
+        alert.setHeaderText(null);
         alert.setContentText(message);
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.showAndWait();
     }
 }
