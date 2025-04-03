@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="967fc272-bbc8-4e78-b50f-367215d525ef" name="Changes" comment="annulation de la fusion">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ig/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ig/View.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -194,6 +193,7 @@
       <workItem from="1743173139111" duration="200000" />
       <workItem from="1743418054103" duration="1507000" />
       <workItem from="1743426216713" duration="181000" />
+      <workItem from="1743711808135" duration="4000" />
     </task>
     <task id="LOCAL-00001" summary="annulation de la fusion">
       <option name="closed" value="true" />
