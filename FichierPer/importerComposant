@@ -6,7 +6,7 @@ import java.io.File;
 
 public class ImportateurComposant {
 
-    public static Composant importerComposant(Stage fenetrePrincipale) {
+    public static ComposantComposantAvecTableVerite importerComposant(Stage fenetrePrincipale) {
         try {
             //  Sélection du fichier a ouvrir
             File fich = choisirFichier(fenetrePrincipale);
@@ -14,7 +14,8 @@ public class ImportateurComposant {
 
             // 2. Lecture du fichier JSON
             ObjectMapper mapper = new ObjectMapper();
-            Composant composant = mapper.readValue(fich, Composant.class);
+            ComposantAvecTableVerite composant = mapper.readValue(fich, ComposantAvecTableVerite.class);
+
 
             //  Affichage des détails 
             afficherDetails(composant);
@@ -27,7 +28,8 @@ public class ImportateurComposant {
             afficherAlerte("Erreur", "Problème : " + e.getMessage());
             return null;
         }
-    }
+    }g
+
 
     private static File choisirFichier(Stage fenetrePrincipale) {
         FileChooser fichchoix = new FileChooser();
