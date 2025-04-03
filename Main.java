@@ -17,12 +17,12 @@ public class Main{
             for(Composant c : circuit_selectionne.getComposants()){
                 if(c instanceof Sortie){
                     System.out.println("Résultat du circuit :"+c.evaluer());
-                }
-                else{
-                    System.out.println("Le circuit n'a pas de valeur de sortie");
+                    return;
                 }
             }
-        }
+                    System.out.println("Le circuit n'a pas de valeur de sortie");
+                
+            }
         catch(Exception e){
             System.out.println(e); //Affiche les détails de l'erreur
         }
