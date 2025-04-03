@@ -45,10 +45,10 @@ public class keyShorts  {
             } else if (pleinEcran.match(event)) {
                 primaryStage.setFullScreen(!primaryStage.isFullScreen());
             } else if (Reset.match(event)) {
-                controller.resetCircuit();
+                controllerView.resetCircuit();
 
             } else if(Save.match(event)) {
-                controllerView.sauvegarderCircuit();
+                controllerView.sauvgarderCircuit();
             }
         });
 
