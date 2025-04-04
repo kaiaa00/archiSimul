@@ -6,9 +6,9 @@ stages:
 pages:
   stage: deploy
   script:
-    - mv public/* .  # Déplace tout le contenu de public à la racine pour le déploiement
+    - mv ma-pages-web/public/* ./ # Déplace tout le contenu de public à la racine pour le déploiement
   artifacts:
     paths:
-      - public
+      - .
   only:
     - Interaction_Homme_Machine 
