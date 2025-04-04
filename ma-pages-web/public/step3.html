@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Etape 3-Tutoriel</title>
+            <link rel="stylesheet" href="projet.css">
+        </head>
+        <body>
+            <header>
+                <h1>ARCHSIMUL - Tutoriel 🎨</h1>
+        </header>
+        <h2>Etape 3: Simulation du circuit </h2>
+        <p>Nous voulons vérifier que nous avons correctement realiser le circuit pour se faire comme annoncé précédemment nous allons faire usage de la touche 
+           "Simuler". Avant tout Reprenons notre circuit actuel : 
+           <div>
+                <img src="#" alt="circ_NANd.png">
+            </div>
+            Vous avez pu constater depuis l'étape 1 les différentes couleurs pésentes sur votre circuit du bleu, du rouge, vert clair ou vert foncé. Je vous explique:
+            -La couleur bleu dans le logiciel vous indique que à cette endroit la valeur est inconnue , absente ou nulle si vous préférer; ainsi donc au niveau des entrées
+            des composantes on constate deux points bleux pour la porte AND indiquant que les deux valeurs d'entrées qu'elle attend sont "inconnues" de même pour la porte NOT 
+            sa valeur d'entrée est "inconnue". Les fils sont également bleu car de même à ce stade aucune valeur ne leur ai attribués;
+            -La couleur vert clair correspond à la valeur binaire 1, c'est pourquoi les constantes qui valent 1 sont aini colorées;
+            -La couler vert foncé, quant à elle correspond à la valeur binaire 0, tout au long de votre session tout élément de votre circuit, constante, fil, entrée,
+            sortie qui seront ainsi colorées vaudront 0;
+            -La couleur rouge quant à elle correspond à une erreur dans la construction de vôtre circuit donc une instabilité, cette erreur peut être due à :
+                •
+                •
+             A vrai dire tant que vous êtes encore dans la construction de vôtre ces couleurs vous importe peut. Mais si vous en êtes arrivez à la fin vous ne devriez pas 
+            avoir de fils de couleur rouge.
+            Avant de tester voici la table de vérité de la porte logique NAND afin de comparer si les valeurs que vous obtiendrez correspondent
+        
+            <div class="table">
+                <h3>Table de Vérité - Porte NAND</h3>
+                <table>
+                    <tr>
+                        <th>Entrée A</th>
+                        <th>Entrée B</th>
+                        <th>A NAND B</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>0</td>
+                    </tr>
+                </table>
+            </div>
+        </body>
+        <footer>
+            &copy; 2025 User's Guide - Tous droits réservés
+        </footer>
+    </html>

@@ -1,0 +1,14 @@
+image: node:alpine
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    - mv public/* .  # Déplace tout le contenu de public à la racine pour le déploiement
+  artifacts:
+    paths:
+      - public
+  only:
+    - Interaction_Homme_Machine 
