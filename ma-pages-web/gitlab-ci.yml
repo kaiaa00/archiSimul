@@ -11,4 +11,4 @@ pages:
     paths:
       - .
   only:
-    - Interaction_Homme_Machine 
+    - Interaction_homme_machine 
