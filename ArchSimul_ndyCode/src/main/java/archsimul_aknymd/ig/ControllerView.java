@@ -61,7 +61,7 @@ public class ControllerView {
         if (file != null) {
             try {
                 // Ouvrir le circuit
-                SuperComposant c=importerSession.ImporterFichiercirc(file.getPath());
+                SuperComposant c=(SuperComposant) importerSession.ImporterFichiercirc(file.getPath());
                 if (c != null) {
                     return c;
                     // statusText.setText("Circuit ouvert avec succès !");

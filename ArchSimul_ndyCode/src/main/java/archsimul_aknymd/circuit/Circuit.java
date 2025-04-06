@@ -4,7 +4,18 @@ import java.util.*;
 import java.io.Serializable;
 
 /**
+ * La classe "Circuit" représente un circuit logique composé
+ * de composants et de fils. Elle implémente l'interface "Serializable"
+ * pour permettre la sérialisation des objets.
  *
+ * Un circuit est caractérisé par :
+ *
+ *   -Une liste de composants.
+ *   -Une liste de fils qui connectent les composants.
+ *   -Un nombre maximum d'itérations pour la simulation(méthode simuler)
+ *
+ * La classe permet d'ajouter des composants et des fils, et de simuler
+ * le comportement du circuit.
  */
 public class Circuit implements Serializable {
     private ArrayList<Composant> composants;
@@ -13,7 +24,8 @@ public class Circuit implements Serializable {
 
 
     /**
-     *
+     * Constructeur par défaut de la classe "Circuit".
+     * Initialise les listes de composants et de fils.
      */
     public Circuit() {
         composants = new ArrayList<>();
@@ -21,55 +33,69 @@ public class Circuit implements Serializable {
     }
 
     /**
+     * Ajoute un composant au circuit.
      *
-     * @param composant
+     * @param composant Le composant à ajouter.
      */
     public void ajouterComposant (Composant composant) {
         composants.add(composant);
     }
 
     /**
+     * Ajoute un fil au circuit.
      *
-     * @param fil
+     * @param fil Le fil à ajouter.
      */
     public void ajouterFil(Fil fil) {
         fils.add(fil);
     }
 
     /**
+     * Définit la liste des composants du circuit.
      *
-     * @param composants
+     * @param composants La nouvelle liste de composants.
      */
     public void setComposants(ArrayList<Composant> composants) {
         this.composants = composants;
     }
 
     /**
+     * Définit la liste des fils du circuit.
      *
-     * @param fils
+     * @param fils La nouvelle liste de fils.
      */
     public void setFils(ArrayList<Fil> fils) {
         this.fils = fils;
     }
 
     /**
+     * Retourne la liste des composants du circuit.
      *
-     * @return
+     * @return La liste des composants.
      */
     public ArrayList<Composant> getComposants(){
         return composants;
     }
 
     /**
+     * Retourne la liste des fils du circuit.
      *
-     * @return
+     * @return La liste des fils.
      */
     public ArrayList<Fil> getFils(){
         return fils;
     }
 
     /**
+     * Simule le comportement du circuit.
      *
+     * La simulation consiste à itérer sur les fils et les composants
+     * pour propager les signaux et vérifier la stabilité du circuit.
+     * Si le circuit n'atteint pas un état stable après un nombre
+     * maximum d'itérations, une exception est levée.
+     *
+     * @throws IllegalStateException Si le circuit est instable après
+     *                               le nombre maximum d'itérations.
      */
     public void  simuler() {
         boolean b;

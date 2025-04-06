@@ -29,10 +29,10 @@ public class ImportSession {
             ObjectInputStream ois = new ObjectInputStream(fichier);
             Circuit c = (Circuit) ois.readObject();
             SuperComposant sc=new SuperComposant(fileName,1,1,c);
-            //  SuperComp resultat= (SuperComp) c;
+             SuperComposant resultat= ( SuperComposant ) sc;
             ois.close();
             fichier.close();
-            return sc;
+            return resultat;
 
         } catch (FileNotFoundException e) {
             System.out.println("Fichier non trouvé : " + e.getMessage());

@@ -300,7 +300,6 @@ public class View extends Application {
             }
         });
         importItem.setOnAction(e -> {
-
             SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
             String nom=s.getSuperComposant().getNom();
             if (s != null) {
@@ -553,15 +552,6 @@ public class View extends Application {
 
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
-                         /*
-                        filColour = controller.getCouleur(ou.getEntree1());
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10); // Corrected y position
-
-                        filColour = controller.getCouleur(ou.getEntree2());
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
-                      */
                         filColour = controller.getCouleur(ou.getEntree1());
                         dessinerPoint(filColour,c,ou.getEntree2());
 
@@ -573,15 +563,6 @@ public class View extends Application {
 
                         gc.setFill(colorComp);
                         gc.fillOval(c.getX() + 95, c.getY() + 30, 10, 10);
-                      /*
-                        filColour = controller.getCouleur(et.getEntree1());
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 10, 10, 10); // Corrected y position
-
-                        filColour = controller.getCouleur(et.getEntree2());
-                        gc.setFill(filColour);
-                        gc.fillOval(c.getX() - 5, c.getY() + 45, 10, 10);
-                         */
 
                         Color val = controller.getCouleur(et.getEntree1());
                         dessinerPoint(val, c, et.getEntree2());
@@ -730,6 +711,7 @@ public class View extends Application {
                         return;
                     }
                 }
+                /*
                 if (c instanceof ComposantAvecTableVerite) {
                     ComposantAvecTableVerite autre = (ComposantAvecTableVerite) c;
                     double espaceEntrePoints = 70 / (autre.getFilsEntree().size() + 1);
@@ -753,7 +735,7 @@ public class View extends Application {
                         surPoint = false;
                         return;
                     }
-                }
+                }*/
                 if (estSurLePoint(x, y, c.getX() + 100, c.getY() + 35, 5) || // Point de sortie
                         estSurLePoint(x, y, c.getX() - 5, c.getY() + 30, 5) ||  // Entrée unique pour NOT
                         estSurLePoint(x, y, c.getX() - 5, c.getY() + 50, 5) ||  // Entrée 1 pour AND/OR
@@ -902,7 +884,7 @@ public class View extends Application {
                         }
                         case PorteNON non -> {
                             if (non.getEntree().getSource().isEmpty() && non.getEntree().getDestination().isEmpty()) {
-                                fil = non.getEntree();
+                                fil = ((PorteNON) cible).getEntree();
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
@@ -911,15 +893,23 @@ public class View extends Application {
                         }
                         case Constante c -> {
                             if (c.getSortie().getSource().isEmpty() && c.getSortie().getDestination().isEmpty()) {
-                                fil = c.getSortie();
+                                fil = ((Constante) cible).getSortie();
                                 fil.ajouterSource(composantSelect);
                                 fil.ajouterDestination(cible);
                                 controller.ajouterFil(fil);
-                                break;
+                            }
+                        }
+                        case Sortie sortie -> {
+                            if (sortie.getEntree().getSource().isEmpty() && sortie.getEntree().getDestination().isEmpty()) {
+                                fil = ((Sortie) cible).getEntree();
+                                fil.ajouterSource(composantSelect);
+                                fil.ajouterDestination(cible);
+                                controller.ajouterFil(fil);
+
                             }
                         }
                         case ComposantAvecTableVerite t -> {
-                            List<Fil> entrees = t.getFilsEntree();
+                            List<Fil> entrees = ((ComposantAvecTableVerite)cible).getFilsEntree();
                             for (Fil entree : entrees) {
                                 if (entree.getSource().isEmpty() && entree.getDestination().isEmpty()) {
                                     fil = entree;
@@ -1059,7 +1049,7 @@ private Point2D trouverPointSortie(List<Composant> sources) {
                 } else if (src instanceof Sortie) {
                     return new Point2D(src.getX() - 5, src.getY() + 10);
                 } else if (src instanceof ComposantAvecTableVerite) {
-                    return new Point2D(src.getX() + 95 + 5, src.getY() + 35);
+                    return new Point2D(src.getX() + 100, src.getY() + 35);
                 }
             }
             return null;
