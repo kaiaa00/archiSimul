@@ -4,6 +4,7 @@ import Fich.ComposantAvecTableVerite;
 import circuit.*;
 //import IHM.keyShorts;
 import java.util.*;
+import javafx.application.HostServices;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.application.Application;
@@ -23,7 +24,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
-import java.awt.Desktop;
+import javafx.scene.Scene;
+import javafx.scene.web.WebView;
+import java.io.File;
 import java.net.URI;
 
 
@@ -432,12 +435,8 @@ public class View extends Application {
         Button bouton = new Button("Ouvrir le site");
 
         userGuideItem.setOnAction(e -> {
-                try {
-                    // Remplacez par votre URL GitLab Pages
-                    Desktop.getDesktop().browse(new URI("https://ndy_code.gitlab.io/ArchSimul_AKNYMD/"));
-                } catch (Exception ex) {
-                    ex.printStackTrace();
-                }
+            HostServices hostServices = getHostServices();
+            hostServices.showDocument("src/main/resources/web/public/accueil.html");
             });
 
         openItem.setOnAction(e ->{

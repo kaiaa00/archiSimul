@@ -65,7 +65,7 @@
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
-      <version>21</version>
+      <version>21</version> <!-- Assure-toi d'utiliser la version correcte -->
     </dependency>
     <dependency>
       <groupId>org.openjfx</groupId>
@@ -81,6 +81,11 @@
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-base</artifactId>
       <version>21</version>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-web</artifactId>
+      <version>21</version> <!-- Utilisation de la version correcte de JavaFX -->
     </dependency>
 
     <!-- Jackson (JSON) -->
