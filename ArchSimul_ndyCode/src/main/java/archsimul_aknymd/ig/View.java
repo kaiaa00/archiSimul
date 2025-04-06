@@ -225,7 +225,7 @@ public class View extends Application {
 
 
 
-        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem,newItem ,importJson ,addCircuit,rmCircuit ,exitItem);
+        GestionnairesEvenements(ConstanteButton, SortieButton, EtButton, OuButton, NonButton, SimulateButton, superComposantButton,ResetButton,openItem,saveItem, importItem,newItem ,importJson ,addCircuit,rmCircuit ,exitItem , userGuideItem);
         redessinerCanvas();
     }
 
@@ -279,13 +279,21 @@ public class View extends Application {
         return menu ;
     }
 
-// il manque : addCircuit rmCircuit
-    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button superComposantButton, Button ResetButton, MenuItem openItem, MenuItem saveItem, MenuItem importItem, MenuItem newItem, MenuItem importJson, MenuItem addCircuit, MenuItem rmCircuit ,MenuItem exitItem) {
+    public TreeView<String> getTreeL() {
+        return treeL;
+    }
+
+    public TreeItem<String> getCompimp() {
+        return compimp;
+    }
+
+    // il manque : addCircuit rmCircuit
+    private void GestionnairesEvenements(Button ConstanteButton, Button SortieButton, Button EtButton, Button OuButton, Button NonButton, Button SimulateButton, Button superComposantButton, Button ResetButton, MenuItem openItem, MenuItem saveItem, MenuItem importItem, MenuItem newItem, MenuItem importJson, MenuItem addCircuit, MenuItem rmCircuit ,MenuItem exitItem ,MenuItem userGuideItem) {
         exitItem.setOnAction(e->System.exit(0));
         importJson.setOnAction(e -> {
             ComposantAvecTableVerite c = controller.importerFichJson();
+            String nom = c.getNom();
             if (c != null) {
-                String nom = c.getNom();
                 // Ajouter directement le composant importé à la liste des composants
                 controller.getComposants().add(c);
              // Créer un nouvel élément TreeItem avec le nom du fichier
@@ -298,19 +306,6 @@ public class View extends Application {
             } else {
                 statusText.setText("Erreur lors de l'ouverture du Fichier");
             }
-        });
-        importItem.setOnAction(e -> {
-            SuperComposantView s=new SuperComposantView(canvas, gc,  controller.importerCircuit());
-            String nom=s.getSuperComposant().getNom();
-            if (s != null) {
-                // Créer un nouvel élément TreeItem avec le nom du fichier
-                TreeItem<String> newI = new TreeItem<>(nom);
-                // Ajouter l'élément dans "Composants personnalisés"
-                compimp.getChildren().add(newI);
-            } else {
-                statusText.setText("Erreur lors de l'ouverture du circuit.");
-            }
-            // s.afficherSuperComposant();
             treeL.setOnMouseClicked(event -> {
                 TreeItem<String> selectedItem = treeL.getSelectionModel().getSelectedItem();
 
@@ -321,7 +316,39 @@ public class View extends Application {
                     for (TreeItem<String> item : compimp.getChildren()) {
                         if (item.getValue().equals(nomSelectionne) && item.getValue().equals(nom)) {
                             // Si on trouve l'élément, afficher son SuperComposant
-                            s.afficherSuperComposant();
+                            redessinerCanvas();
+                            break;
+                        }
+                    }
+                }
+            });
+        });
+
+        importItem.setOnAction(e -> {
+            SuperComposant s= (SuperComposant) controller.importerCircuit();
+            String nom=s.getNom();
+            if (s != null) {
+                controller.getComposants().add(s);
+                // Créer un nouvel élément TreeItem avec le nom du fichier
+                TreeItem<String> newI = new TreeItem<>(nom);
+                // Ajouter l'élément dans "Composants personnalisés"
+                compimp.getChildren().add(newI);
+                //redessinerCanvas();
+            } else {
+                statusText.setText("Erreur lors de l'ouverture du circuit.");
+            }
+
+            treeL.setOnMouseClicked(event -> {
+                TreeItem<String> selectedItem = treeL.getSelectionModel().getSelectedItem();
+
+                if (selectedItem != null) {
+                    String nomSelectionne = selectedItem.getValue();
+
+                    // Vérifier si ce nom correspond à un composant importé
+                    for (TreeItem<String> item : compimp.getChildren()) {
+                        if (item.getValue().equals(nomSelectionne) && item.getValue().equals(nom)) {
+                            // Si on trouve l'élément, afficher son SuperComposant
+                            redessinerCanvas();
                             break;
                         }
                     }
@@ -400,6 +427,17 @@ public class View extends Application {
             redessinerCanvas();
         });
 
+        Button bouton = new Button("Ouvrir le site");
+
+        userGuideItem.setOnAction(e -> {
+            try {
+                // Remplace par ton lien GitLab Pages réel
+                String url = "https://gitlab.sorbonne-paris-nord.fr/ndy_code/archsimul_aknymd.git";
+                java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
 
         openItem.setOnAction(e ->{
             controller.ouvrirCircuit();

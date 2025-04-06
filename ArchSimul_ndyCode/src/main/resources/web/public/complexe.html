@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Composants personnalisés</title>
+    <link rel="stylesheet" href="projet.css">
+    <style>
+        .slide {
+            margin: 40px auto;
+            max-width: 800px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .slide h2 {
+            color: #2c3e50;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            overflow-x: auto;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Création et Importation de Composants Personnalisés 🧩</h1>
+</header>
+
+<!-- Slide 1 : Super Composant -->
+<section class="slide">
+    <h2>🔹 Qu’est-ce qu’un super composant ?</h2>
+    <p>Un super composant est un circuit complet que l’on peut encapsuler pour le réutiliser comme une seule et unique brique logique. Plutôt que de recréer plusieurs fois le même ensemble de composants, on le regroupe en un seul "super composant".</p>
+    <p>Il fonctionne comme un raccourci ou une abstraction : on ne voit plus son contenu interne, mais on peut s’en servir exactement comme n’importe quelle porte logique standard (AND, OR, etc.).</p>
+</section>
+
+<!-- Slide 2 : Création de composant personnalisé -->
+<section class="slide">
+    <h2>🔸 Création de composants personnalisés</h2>
+    <p>Créer un composant personnalisé consiste à concevoir un circuit dans l’interface, puis à l’enregistrer depuis le gestionnaire de fichiers (via "Save"). Ensuite, on peut l’ajouter à la liste des composants personnalisés grâce au bouton <strong>"Importer"</strong>.</p>
+    <p>Une fois importé, le circuit apparaîtra dans la liste des composants disponibles, comme s’il faisait partie des composants standards.</p>
+    <p>🎥 <a href="Videos.html.#perso" target="_blank">Voir l’exemple en vidéo ici</a> (remplace ce lien par ta vraie vidéo !)</p>
+</section>
+
+<!-- Slide 3 : Import Config en JSON -->
+<section class="slide">
+    <h2>📦 Bouton "Import Config" (via JSON)</h2>
+    <p>Ce bouton permet d’importer un composant personnalisé en utilisant un <strong>fichier JSON de configuration</strong>. Il permet d’ajouter un composant en précisant son apparence, sa position et son comportement logique via une table de vérité.</p>
+
+    <h3>Objectif :</h3>
+    <p>Importer un composant avec :</p>
+    <ul>
+        <li>Nom du composant</li>
+        <li>Image d’illustration</li>
+        <li>Position (coordonnées X et Y dans l’interface)</li>
+        <li>Table de vérité (définit les sorties selon les entrées)</li>
+    </ul>
+
+    <h3>Structure du JSON :</h3>
+    <pre><code>{
+  "nom": "Composant1",
+  "image": "components/and_gate.png",
+  "x": 1,
+  "y": 2,
+  "table de vérité": {
+    "[FALSE, FALSE, TRUE]": "FALSE",
+    "[FALSE, TRUE, FALSE]": "TRUE",
+    "[TRUE, FALSE, FALSE]": "TRUE",
+    "[TRUE, TRUE, TRUE]": "FALSE"
+  }
+}</code></pre>
+
+    <h3>Remarques importantes :</h3>
+    <ul>
+        <li>Les clés dans <code>"table de vérité"</code> doivent respecter l’ordre des entrées (entrée 1 = première valeur).</li>
+        <li>Respecter l’orthographe exacte et la casse (écrire <code>"TRUE"</code> et <code>"FALSE"</code> en majuscules).</li>
+        <li>Quand vous connectez les entrées dans l’interface, commencez toujours par la première entrée du composant, puis continuez dans l’ordre.</li>
+    </ul>
+
+    <p>🎥 Exemple illustré en vidéo disponible ci-dessous 👇</p>
+    <p><a href="Videos.html.#ImportConfig" target="_blank">Voir l’exemple de configuration JSON</a></p>
+</section>
+
+<footer style="text-align:center; padding: 20px;">
+    &copy; 2025 ARCHSIMUL - Tous droits réservés
+</footer>
+
+</body>
+</html>

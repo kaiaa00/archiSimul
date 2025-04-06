@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title> Interface_Graphique</title>
+    <link rel="stylesheet" href="projet.css">
+    <style>
+        a {
+            color: #0c8416;
+        }
+        a:hover {
+        color: darkred;
+        opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Présentation globale interface -->
+<h1>L'interface Graphique📺</h1>
+<p>L'interface graphique est l'une pour ne pas dire la partie principale de ce logiciel. Ici nous vous guiderons pas à pas afin de découvrir les différentes composant de cette interface ainsi que leur utilité
+<div class="interface">
+    <img src="Interface.JPG" alt="interface's view">
+</div>
+<p>Cliquez sur un des liens suivant pour avoir plus d'informations sur la section mentionnée</p>
+</p>
+
+<!--Présentation du Canvas-Zone graphique-->
+<h2>Le Canvas</h2>
+<p>Le Canvas (ou "Toile" en français) est l’espace de travail principal du logiciel, où vous pouvez ajouter, supprimer et manipuler des composants logiques pour concevoir vos circuits.
+    Grâce à cet environnement interactif, vous pouvez :
+<ul>
+    <a href="Tutoriel.html"><li><strong>Ajouter des composants</strong></a>(portes logiques, fils, sorties etc)</li>
+    <a href="step2.html"><li><strong>Connecter les différent élements par des fils</strong></a></li>
+    <a href=""><li><strong>Simuler l'exécution de votre circuit</strong></a></li>
+    <a href=""><li><strong>Détecter les éventuelles erreurs</strong></a> du circuit(<a href="">En savoir plus</a>)</li>
+</ul>
+</p>
+
+<!--Présentation des éléments de la barre d'outils-->
+<h2>La barre d'outils</h2>
+<p class="barre d'outils">La barre d'outils est composé de touche qui vous permet d'acceder rapidements au principale fonctionnalités du logiciel
+    Elle comprend plusieurs outils essentiels pour la création et la modification de circuits :
+<ul>
+    <a href=""><li><strong>Ajouter des composants</strong></a> – Insère des portes logiques, bascules, entrées/sorties, etc.</li></br>
+    <div class="constante">
+        <img src="touche_const.png" alt="touche constante">
+        <p>Cette touche est destinée à l'ajout de constante, 0 ou 1 représentant des valeurs d'entrée pour votre circuit.</p>
+    </div>
+    <div class="sortie">
+        <img src="touche_sortie.png" alt="touche sortie">
+        <p>A la fin de la conception de votre circuit une valeur de sortie doit etre retourner, ce composant vous permet de visualiser quelle est cette valeur(notamment retournée par le dernier element)</p>
+    </div>
+    <div class="AND">
+        <img src="touche_AND.png" alt="gate AND">
+        <p>Compostant logique, qui effectue le et logique entre deux expressions</p>
+    </div>
+    <div class="OR">
+        <img src="touche_OR.png" alt="gate OR">
+        <p>Composant logique pour effectuer lel OU logique entre deux expressions</p>
+    </div>
+    <div class="NOT">
+        <img src="touche_NOT.png" alt="gate OR">
+        <p>Composant logique pour obtenir la négation d'une expression</p>
+    </div>
+    <div class="Simuler">
+        <img src="simulate.png" alt="bouton Simuler">
+        <p>Touche pour l'exécution du circuit pour observer son comportement.</p>
+    </div>
+    <div class="Reset">
+        <img src="reset.png" alt="bouton Reset">
+        <p>Touche pour netteoyer tout le canva.</p>
+    </div>
+    <div class="super-composant">
+        <img src="super_c.png" alt="bouton Super composant">
+        <p>Pour creer un super composant du circuit en cours de construction sur le canvas.</p>
+    </div>
+</ul>
+</p>
+
+<!--Présentation du menu -->
+<h2>Le Menu</h2>
+<p class="menu">Le menu permet d'accéder rapidement aux principales fonctionnalités du logiciel. Il contient quatre boutons :
+    <!--Premier boutton du menu -->
+<h3>File📂</h3>
+<div class="menu-file">
+    <img src="file_menu.jpeg" alt="Aperçu de l'option File" style="width: 190px;">
+</div>
+<p>Le menu <strong>File</strong> offre plusieurs options pour gérer vos projets :</p>
+<ul>
+    <!--Les six options liées au boutons File-->
+    <li><strong>New</strong> – Ouvre une nouvelle fenêtre initialisée avec la même interface. Chaque fenêtre est indépendante.</li>
+    <li><strong>Open</strong> – Permet d'ouvrir un circuit précédemment enregistré (fichier <code>.archsimul</code>).</li>
+    <li><strong>Save</strong> – Enregistre le circuit en cours. Une boîte de dialogue permet de nommer le fichier.</li>
+    <li><strong>Import</strong> – Charge un fichier <code>.archsimul</code> et l’ajoute comme un super-composant à la bibliothèque standard.</li>
+    <li><strong>Import Config</strong> – Permet d’importer un composant à partir d’un fichier <code>.json</code> (avec son nom, table de vérité et image).</li>
+    <li><strong>Exit</strong> – Ferme le logiciel (ou via <code>CTRL + E</code>).</li>
+</ul>
+<!--Deuxième boutton du menu -->
+<h3>Edit✏️</h3>
+<p>L'option <strong>Edit</strong> permet de modifier des éléments du circuit (ex: annuler, refaire, copier, coller, etc.).</p>
+<!--Troisième boutton du menu -->
+<h3>Project🏗️</h3>
+<p>L'option <strong>Project</strong> contient des options spécifiques à la gestion de votre projet.</p>
+<!--Quatrième boutton du menu -->
+<h3>Help❓</h3>
+<p>L'option <strong>Help</strong> permet d’accéder à la documentation et au tutoriel.</p>
+<ul>
+    <li><a href="projet_doc.html">Guide Utilisateur</a></li>
+    <li><a href="Tutoriel.html">Tutoriel</a></li>
+</ul>
+</p>
+
+
+<h2>Le Panneau d'Exploration</h2>
+<p class="pane">Le panneau d'exploration permet d’accéder à tous les composants disponibles pour la création et la modification de vos circuits. Il est divisé en différentes sections, facilitant l'ajout et la gestion des éléments nécessaires à la conception de votre circuit :
+<div class="Pane_explorer">
+    <img src="pane.png" alt="Le panneau d'exploration">
+</div>
+<h3>Library 📚</h3>
+<p>La section <strong>Library</strong> contient tous les composants prêts à être utilisés dans votre circuit. Vous pouvez facilement ajouter un composant au Canvas en cliquant dessus.</p>
+<h3>Composants Pré-Implémentés ⚙️</h3>
+<p>La section <strong>Composants Pré-Implémentés</strong> regroupe les composants logiques et arithmétiques déjà intégrés dans le logiciel. Voici les catégories disponibles :</p>
+
+<h4>Composants Logiques 🔄</h4>
+<p>Vous trouverez ici des portes logiques courantes :</p>
+<ul>
+    <li><strong>Porte AND</strong> – Effectue l'opération logique ET entre deux expressions.</li>
+    <li><strong>Porte OR</strong> – Effectue l'opération logique OU entre deux expressions.</li>
+    <li><strong>Porte NOT</strong> – Inverse une valeur logique.</li>
+    <li><strong>Porte XOR</strong> – Effectue l'opération logique OU exclusif.</li>
+    <li><strong>Porte NAND</strong> – Effectue l'opération logique NON-ET.</li>
+</ul>
+<h4>Composants Arithmétiques ➗</h4>
+<p>Cette catégorie inclut des composants pour des opérations arithmétiques :</p>
+<ul>
+    <li><strong>Additionneur 1 bit</strong> – Additionne deux valeurs binaires de 1 bit.</li>
+    <li><strong>Additionneur 8 bits</strong> – Additionne deux valeurs binaires de 8 bits.</li>
+    <li><strong>Multiplicateur 8 bits</strong> – Multiplie deux valeurs binaires de 8 bits.</li>
+</ul>
+<h3>Composants Personnalisés 🛠️</h3>
+<p>Les <strong>Composants Personnalisés</strong> sont ajoutés à cette section chaque fois qu'un circuit est importé, soit via l'option <strong>Import</strong> ou <strong>Import Config</strong>. Ces circuits deviennent des super-composants et sont ajoutés à la bibliothèque sous le nom du fichier. Vous pouvez ensuite les utiliser comme n'importe quel autre composant du logiciel.</p>
+</p>
+<footer>
+    &copy; 2025 User's Guide - Tous droits réservés
+</footer>
+</body>
+</html>

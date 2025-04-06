@@ -11,6 +11,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.scene.control.TreeItem;
 
 
 
@@ -63,6 +64,7 @@ public class ControllerView {
                 // Ouvrir le circuit
                 SuperComposant c=(SuperComposant) importerSession.ImporterFichiercirc(file.getPath());
                 if (c != null) {
+
                     return c;
                     // statusText.setText("Circuit ouvert avec succès !");
                 } else {
@@ -74,6 +76,7 @@ public class ControllerView {
         }
         return null;
     }
+
     public ComposantAvecTableVerite importerFichJson(){
         FileChooser fileChooser = new FileChooser();
         Stage newStage = new Stage();
@@ -84,10 +87,7 @@ public class ControllerView {
         if (file != null) {
             try {
                 // Ouvrir le circuit
-                System.out.println("debut de la deserialisation");
                 ComposantAvecTableVerite c=importerSession.ImporterFichierJson(file.getPath());
-                System.out.println(c.getNom());
-                //  importerSession.ImporterFichiercirc(file.getPath());
                 if (c != null) {
                     return c;
                     // statusText.setText("Circuit ouvert avec succès !");
@@ -115,13 +115,8 @@ public class ControllerView {
                 if (c != null) {
                     this.circuit.setComposants(c.getComposants());
                     this.circuit.setFils(c.getFils());
-                    // Logs de débogage
-                    System.out.println("Circuit ouvert avec succès !");
-                    System.out.println("Nombre de composants : " + this.circuit.getComposants().size());
-                    System.out.println("Nombre de fils : " + this.circuit.getFils().size());
-
                     vue.redessinerCanvas();
-                    statusText.setText("Circuit ouvert avec succès !");
+
                 } else {
                     statusText.setText("Erreur lors de l'ouverture du circuit.");
                 }

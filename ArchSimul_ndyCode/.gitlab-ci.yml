@@ -1,0 +1,15 @@
+image: node:alpine
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    # Copier le contenu de src/main/resources/web/public dans le répertoire courant
+    - cp -r src/main/resources/web/public/* ./
+  artifacts:
+    paths:
+      - .
+  only:
+    - main

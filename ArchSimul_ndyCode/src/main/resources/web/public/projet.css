@@ -1,0 +1,121 @@
+ body {
+       font-family: Verdana, Geneva, Tahoma, sans-serif, sans-serif;
+       background-color: #ece9d9;
+       color: #0c8416;
+}
+ h1 {
+       background: #82ae85 ;
+       text-align: center;
+       padding: 20px;
+
+ }
+ nav {
+       display: flex;
+       justify-content: space-around;
+       padding: 5px;
+       margin: 5px;
+       background-color: rgba(31, 168, 206, 0.973);
+ }
+ .feedback {
+       margin-top: 30px;
+       padding: 10px;
+       background: #82ae85;
+       border-radius: 10px;
+       box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
+       width: 50%;
+       margin-left: auto;
+       margin-right: auto;
+
+ }
+ .yes, .no {
+       background-color: #0c8416;
+ }
+ footer {
+       background-color: #24430f ;
+       text-align: center;
+ }
+ .conteneur {
+       display: flex;
+       flex-wrap: wrap; /* Permet de répartir les éléments sur plusieurs lignes */
+       gap: 20px; /* Espace entre les éléments */
+       padding: 20px; /* Padding pour l'ensemble du conteneur */
+       background-color: #4d6f50;
+       border-radius: 40px;
+
+ }
+ .card{
+       width: calc(33.333% - 20px); /* Chaque élément occupe 1/3 de la largeur moins l'espace */
+       border: 2px solid #ccc; /* Bordure autour de chaque élément */
+       padding: 10px; /* Espace interne entre l'image et la bordure */
+       text-align: center; /* Centrer l'image et le texte */
+       background-color: #f9f9f9; /* Fond clair pour chaque item */
+       box-sizing: border-box; /* Inclure les bordures et paddings dans la largeur totale */
+       border: gray;
+       border-style: solid;
+}
+ .card img {
+       width: 20%; /* L'image occupe toute la largeur de l'élément */
+       -width: 80px; /* Limiter la taille de l'image */
+       height: auto; /* Conserver les proportions de l'image */
+ }
+.card a{
+       text-decoration: none;
+}
+a:hover{
+       opacity: 0.7;
+}
+.preintro{
+       text-align: center;
+       border-radius: 20px;
+}
+.interface img{
+       display: block;
+       height: auto;
+       width: 60%;
+       margin: auto;
+}
+.constante,.sortie,.AND,.OR,.NOT,.Simuler, .Reset, .super-composant{
+       display: flex;
+       align-items: center;
+       gap: 10px;
+}
+.constante img,.sortie img,.AND img,.OR img,.OR img,.Simuler img{
+       width: 50 px;
+       height:auto;
+}
+.answer{
+       background-color: rgb(196, 193, 158);
+       border-color: rgb(92, 89, 89);
+       border-left-style: solid;
+}
+ul {
+  list-style-type: none;
+}
+#image_nand{
+        display: flex;
+       justify-content: center;
+       padding: 20px;
+       align-items: center;
+}
+.step1_img{
+       display: block;
+       margin: auto;
+       width: 40%;
+       height: 10%;
+       padding-top:20px;
+}
+.vid1_tut{
+       display: flex;
+       justify-content: center;
+       padding: 20px;
+       align-items: center;
+}
+.table table{
+       display: flex;
+       justify-content: center;
+       padding: 20px;
+       align-items: center;
+}
+.table h3{
+       text-align: center;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Étape 3 - Tutoriel</title>
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+<header>
+    <h1>ARCHSIMUL - Tutoriel 🎨</h1>
+</header>
+
+<h2>Étape 3 : Simulation du circuit</h2>
+
+<p>
+    Nous voulons vérifier que nous avons correctement réalisé le circuit. Pour cela, comme annoncé précédemment,
+    nous allons faire usage de la touche <strong>"Simuler"</strong>. Avant tout, reprenons notre circuit actuel :
+</p>
+
+<div>
+    <img src="Circuit_NAND.png" alt="Circuit NAND" style="display: block; margin: auto;">
+</div>
+
+<p>
+    Vous avez pu constater depuis l'étape 1 les différentes couleurs présentes sur votre circuit : bleu, rouge, vert clair ou vert foncé. Je vous explique :
+</p>
+<ul>
+    <li><strong>Bleu</strong> : indique que la valeur est inconnue, absente ou nulle. Par exemple, à l'entrée des composantes, on observe deux points bleus pour la porte AND : cela signifie que ses deux valeurs d’entrée sont "inconnues". Même chose pour la porte NOT. Les fils sont également bleus car aucune valeur ne leur est encore attribuée.</li>
+    <li><strong>Vert clair</strong> : représente la valeur binaire <code>1</code>. C’est pourquoi les constantes qui valent 1 sont ainsi colorées.</li>
+    <li><strong>Vert foncé</strong> : représente la valeur binaire <code>0</code>. Tout élément de votre circuit (constante, fil, entrée, sortie) coloré ainsi vaut donc 0.</li>
+    <li><strong>Rouge</strong> : indique une erreur ou une instabilité dans la construction de votre circuit.</li>
+</ul>
+
+<p>
+    À vrai dire, tant que vous êtes encore dans la phase de construction, ces couleurs importent peu. Mais si vous en êtes arrivés à la fin, vous ne devriez pas avoir de fils rouges !
+</p>
+
+<p>
+    Avant de tester, voici la table de vérité de la porte logique NAND. Vous pourrez comparer avec les résultats obtenus lors de la simulation :
+</p>
+
+<div class="table">
+    <h3>Table de Vérité - Porte NAND</h3>
+    <table>
+        <tr>
+            <th>Entrée A</th>
+            <th>Entrée B</th>
+            <th>A NAND B</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+        </tr>
+    </table>
+</div>
+
+<footer>
+    &copy; 2025 User's Guide - Tous droits réservés
+</footer>
+</body>
+</html>
