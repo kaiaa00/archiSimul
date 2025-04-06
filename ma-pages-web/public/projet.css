@@ -74,7 +74,7 @@ a:hover{
        width: 60%;
        margin: auto;
 }
-.constante,.sortie,.AND,.OR,.NOT,.Simuler{
+.constante,.sortie,.AND,.OR,.NOT,.Simuler, .Reset, .super-composant{
        display: flex;
        align-items: center;
        gap: 10px;
