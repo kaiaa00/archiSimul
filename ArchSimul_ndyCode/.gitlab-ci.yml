@@ -1,0 +1,16 @@
+
+image: alpine:latest
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r src/main/resources/web/public/. public/
+  artifacts:
+    paths:
+      -
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"

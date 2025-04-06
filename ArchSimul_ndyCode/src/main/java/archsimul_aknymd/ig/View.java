@@ -432,7 +432,7 @@ public class View extends Application {
         userGuideItem.setOnAction(e -> {
             try {
                 // Remplace par ton lien GitLab Pages réel
-                String url = "https://ndy-code.gitlab.io/ArchSimul_AKNYMD/\n";
+                String url = "https://dalya_ghaleb.gitlab.io/ArchSimul_AKNYMD/\n";
                 java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
             } catch (Exception ex) {
                 ex.printStackTrace();
