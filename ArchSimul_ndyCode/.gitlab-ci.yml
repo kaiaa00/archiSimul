@@ -1,15 +1,12 @@
 image: node:alpine
 
-stages:
-  - deploy
-
 pages:
   stage: deploy
   script:
-    # Copier le contenu de src/main/resources/web/public dans le répertoire courant
-    - cp -r src/main/resources/web/public/* ./
+    - mv ArchSimul_ndyCode/src/main/resources/web/public/ public/  # Déplace le dossier "public"
   artifacts:
     paths:
-      - .
+      - public
   only:
     - main
+
