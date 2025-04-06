@@ -1,3 +1,4 @@
+
 image: alpine:latest
 
 stages:
@@ -6,10 +7,10 @@ stages:
 pages:
   stage: deploy
   script:
-    - mkdir -p public  # Crée le dossier public à la racine
-    - cp -r ArchSimul_ndyCode/src/main/resources/web/public/. public/  # Copie récursive de tous les fichiers
+    - mkdir -p public
+    - cp -r ArchSimul_ndyCode/src/main/resources/web/public/. public/
   artifacts:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"  # Utilisez "master" si nécessaire
+    - if: $CI_COMMIT_BRANCH == "main"
