@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-
-    <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="" />
-
+    <list default="true" id="cef6b578-cb0f-4b16-9fdf-2cb7b69aed94" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ArchSimul_ndyCode/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ArchSimul_ndyCode/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/View.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -28,7 +30,7 @@
     "Application.ig.Main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Rebasing main",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/adama/archsimul_aknymd/out/production/archsimul_aknymd/lib",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -123,7 +125,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/View.java</url>
-          <line>232</line>
+          <line>237</line>
           <properties class="ig.View" method="getStringTreeView">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
@@ -132,7 +134,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/ArchSimul_ndyCode/src/main/java/archsimul_aknymd/ig/View.java</url>
-          <line>282</line>
+          <line>287</line>
           <properties class="ig.View">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
