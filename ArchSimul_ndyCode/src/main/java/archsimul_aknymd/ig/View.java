@@ -23,6 +23,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.text.Text;
+import java.awt.Desktop;
+import java.net.URI;
 
 
 
@@ -430,14 +432,13 @@ public class View extends Application {
         Button bouton = new Button("Ouvrir le site");
 
         userGuideItem.setOnAction(e -> {
-            try {
-                // Remplace par ton lien GitLab Pages réel
-                String url = "https://dalya_ghaleb.gitlab.io/ArchSimul_AKNYMD/\n";
-                java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
-            } catch (Exception ex) {
-                ex.printStackTrace();
-            }
-        });
+                try {
+                    // Remplacez par votre URL GitLab Pages
+                    Desktop.getDesktop().browse(new URI("https://ndy_code.gitlab.io/ArchSimul_AKNYMD/"));
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            });
 
         openItem.setOnAction(e ->{
             controller.ouvrirCircuit();

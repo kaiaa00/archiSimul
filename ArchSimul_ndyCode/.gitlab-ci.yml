@@ -1,16 +1,25 @@
 
-image: alpine:latest
+image: openjdk:11-alpine  # Image avec Java
 
 stages:
+  - build
   - deploy
+
+build:
+  stage: build
+  script:
+    - cd ArchSimul_ndyCode && ./mvnw clean package  # Compilez le projet Java
+  artifacts:
+    paths:
+      - ArchSimul_ndyCode/target/classes/web/public/  # Cible les fichiers web compilés
 
 pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp -r src/main/resources/web/public/. public/
+    - cp -r ArchSimul_ndyCode/target/classes/web/* public/  # Copie les fichiers web
   artifacts:
     paths:
-      -
+      - public
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
