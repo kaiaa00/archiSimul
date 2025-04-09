@@ -197,8 +197,8 @@ public class View extends Application {
       //  keyShorts racc=new keyShorts(scene,this,controller,composantSelect,filselect);
 
         // ajout des raccourcis (Responsable IHM)
-        KeyCombination fermerApp = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
-        KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
+        KeyCombination fermerApp = new KeyCodeCombination(KeyCode.E, KeyCombination.CONTROL_DOWN);
+        KeyCombination pleinEcran = new KeyCodeCombination(KeyCode.F, KeyCombination.CONTROL_DOWN);
         KeyCombination suppAll = new KeyCodeCombination(KeyCode.DELETE);
         KeyCombination Reset = new KeyCodeCombination(KeyCode.R, KeyCombination.CONTROL_DOWN); //R pour reset
         KeyCombination supprimerElement = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN);

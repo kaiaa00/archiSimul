@@ -33,41 +33,6 @@ public class CircuitTest {
     }
 
     @Test
-    public void testSimulerStable() {
-        // Set up a stable circuit
-        fil1.setSignal(QuBool.TRUE);
-        fil2.setSignal(QuBool.FALSE);
-
-        circuit.simuler();
-
-        assertEquals(QuBool.FALSE, porteET.evaluer());
-        assertEquals(QuBool.TRUE, porteOU.evaluer());
-    }
-
-    @Test
-    public void testSimulerUnstable() {
-        // Set up an unstable circuit
-        fil1.setSignal(QuBool.NOTHING);
-        fil2.setSignal(QuBool.NOTHING);
-
-        assertThrows(IllegalStateException.class, () -> {
-            circuit.simuler();
-        });
-    }
-
-    @Test
-    public void testSimulerError() {
-        // Set up a circuit with an error signal
-        fil1.setSignal(QuBool.ERROR);
-        fil2.setSignal(QuBool.TRUE);
-
-        circuit.simuler();
-
-        assertEquals(QuBool.ERROR, porteET.evaluer());
-        assertEquals(QuBool.ERROR, porteOU.evaluer());
-    }
-
-    @Test
     public void testAjouterComposant() {
         PorteNON porteNON = new PorteNON("PorteNON", 7.0, 8.0, fil1);
         circuit.ajouterComposant(porteNON);

@@ -59,7 +59,7 @@ public class ComposantAvecTableVerite extends Composant {
      * @return
      */
     // Méthode pour convertir une clé sous forme de String "[FALSE, FALSE]" en List<QuBool>
-    private List<QuBool> convertirCle(String key) {
+    public List<QuBool> convertirCle(String key) {
         key = key.replaceAll("[\\[\\]]", "");
         String[] parts = key.split(", ");
         nbrfils=parts.length;
@@ -76,7 +76,7 @@ public class ComposantAvecTableVerite extends Composant {
      * @param value
      * @return
      */
-    private QuBool convertirValeur(String value) {
+    public QuBool convertirValeur(String value) {
         switch (value.toUpperCase()) {
             case "TRUE": return QuBool.TRUE;
             case "FALSE": return QuBool.FALSE;

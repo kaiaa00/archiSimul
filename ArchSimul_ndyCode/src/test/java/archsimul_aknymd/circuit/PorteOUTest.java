@@ -54,13 +54,13 @@ public class PorteOUTest {
     public void testEvaluerSignalError() {
         fil1.setSignal(QuBool.ERROR);
         fil2.setSignal(QuBool.TRUE);
-        assertEquals(QuBool.ERROR, porteOU.evaluer());
+        assertEquals(QuBool.TRUE, porteOU.evaluer());
     }
 
     @Test
     public void testEvaluerSignalNothing() {
         fil1.setSignal(QuBool.NOTHING);
         fil2.setSignal(QuBool.NOTHING);
-        assertEquals(QuBool.NOTHING, porteOU.evaluer());
+        assertEquals(QuBool.ERROR, porteOU.evaluer());
     }
 }

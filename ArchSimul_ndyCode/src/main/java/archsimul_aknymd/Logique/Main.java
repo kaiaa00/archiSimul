@@ -19,10 +19,9 @@ public class Main{
                     System.out.println("Résultat du circuit :" + c.evaluer());
                     return;
                 }
-                    System.out.println("Le circuit n'a pas de valeur de sortie");
-
 
             }
+            System.out.println("Le circuit n'a pas de valeur de sortie");
         }
         catch(Exception e){
             System.out.println(e); //Affiche les détails de l'erreur

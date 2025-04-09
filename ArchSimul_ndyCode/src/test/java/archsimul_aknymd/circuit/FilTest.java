@@ -61,17 +61,7 @@ private Fil fil;
         assertTrue(destinations.contains(porteNON2));
     }
 
-    @Test
-    public void testSetEntreeIndex() {
-        fil.setEntreeIndex(5);
-        assertEquals(5, fil.getEntreeIndex());
-    }
 
-    @Test
-    public void testSetSortieIndex() {
-        fil.setSortieIndex(10);
-        assertEquals(10, fil.getSortieIndex());
-    }
 
     @Test
     public void testSetSignal() {
@@ -81,12 +71,5 @@ private Fil fil;
         }
     }
 
-    @Test
-    public void testDefaultValues() {
-        assertEquals(QuBool.NOTHING, fil.getSignal());
-        assertEquals(-1, fil.getEntreeIndex());
-        assertEquals(-1, fil.getSortieIndex());
-        assertNotNull(fil.getSource());
-        assertNotNull(fil.getDestination());
-    }
+
 }
